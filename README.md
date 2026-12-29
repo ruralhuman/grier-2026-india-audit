@@ -156,6 +156,8 @@ Full econometric specification tables (Tables 1–5) are documented in [`docs/AU
 
 ---
 
+> **WJP 2026 External Check (2015–2026, 18/18 donors):** Cross-checking [`outputs/grier_audit_wjp_rule_of_law.json`](./outputs/grier_audit_wjp_rule_of_law.json) confirms a split-screen governance record rather than a uniform collapse: India outperforms the 18-donor mean on overall Rule of Law (+0.0082 DiD), audit/review (+0.0739), executive corruption (+0.0676), and civil justice (+0.0296), while trailing on criminal-system corruption (-0.0833), judicial checks (-0.0596), criminal justice (-0.0558), and fundamental rights (-0.0285).
+
 ## Anonymized Commentary Cross-Check & Rejoinder
 
 Independent public threads raised methodological objections that align closely with our audit, alongside approximate figures that require empirical reconciliation before citation.
@@ -226,7 +228,8 @@ grier-2026-india-audit/
 │   ├── plot_grier_income_waterfall.py              # Figure 1 generator (PNG + SVG)
 │   ├── plot_grier_wgi_vs_vdem_reversal.py          # Figures 2 & 3 generator (PNG + SVG)
 │   └── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
-│   └──│   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
+│   └──│   ├── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
+│   └── grier_audit_wjp_rule_of_law.py              # WJP 2026: 18-donor Rule of Law DiD check (2015–2026)
 │   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 │   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 ├── outputs/
