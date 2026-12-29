@@ -226,7 +226,7 @@ grier-2026-india-audit/
 │   ├── plot_grier_income_waterfall.py              # Figure 1 generator (PNG + SVG)
 │   ├── plot_grier_wgi_vs_vdem_reversal.py          # Figures 2 & 3 generator (PNG + SVG)
 │   └── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
-│   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
+│   └──│   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 │   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 │   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 ├── outputs/
