@@ -158,6 +158,8 @@ Full econometric specification tables (Tables 1–7) are documented in [`docs/AU
 
 > **WJP 2026 External Check (2015–2026, 18/18 donors):** Cross-checking [`outputs/grier_audit_wjp_rule_of_law.json`](./outputs/grier_audit_wjp_rule_of_law.json) confirms a split-screen governance record rather than a uniform collapse: India outperforms the 18-donor mean on overall Rule of Law (+0.0082 DiD), audit/review (+0.0739), executive corruption (+0.0676), and civil justice (+0.0296), while trailing on criminal-system corruption (-0.0833), judicial checks (-0.0596), criminal justice (-0.0558), and fundamental rights (-0.0285).
 
+> **Phase 6 Robustness Check (WJP LOO & PWT Wedge):** [`outputs/grier_audit_phase6_extensions.json`](./outputs/grier_audit_phase6_extensions.json) shows WJP 2015–2026 leave-one-out DiD stays positive across all 18 exclusions for both `rol_score` (+0.0052 to +0.0114) and `f_2` (+0.0300 to +0.0406), while the 19-country PWT wedge (mean +7.22 pp) correlates at r = 0.411 with terms-of-trade shifts.
+
 ## Anonymized Commentary Cross-Check & Rejoinder
 
 Independent public threads raised methodological objections that align closely with our audit, alongside approximate figures that require empirical reconciliation before citation.
@@ -231,6 +233,7 @@ grier-2026-india-audit/
 │   ├── plot_grier_wgi_vs_vdem_reversal.py          # Figures 2 & 3 generator (PNG + SVG)
 │   ├── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
 │   ├── plot_grier_phase5b_wedge.py                 # Figure 5 generator (PNG + SVG)
+│   ├── grier_audit_phase6_referee_extensions.py  # Phase 6: WJP LOO/window sensitivity & PWT wedge diagnostics
 │   └── qa_check.py                                 # Pre-submission link, title & path-leak QA
 ├── outputs/
 │   ├── grier_audit_phases1_3_results.json
@@ -239,7 +242,8 @@ grier-2026-india-audit/
 │   ├── grier_audit_phase5_results.json
 │   ├── grier_audit_phase5b_pwt11_referee_check.json
 │   ├── pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv
-│   └── grier_audit_wjp_rule_of_law.json
+│   ├── grier_audit_wjp_rule_of_law.json
+│   └── grier_audit_phase6_extensions.json
 ├── archive/
 │   ├── SOURCES.md                                  # External archive provenance (binaries gitignored)
 │   └── CHECKSUMS.sha256                              # Local archive SHA-256 manifest

@@ -100,3 +100,15 @@ Independent public threads raise several methodological objections that overlap 
 | Factor 8: Criminal Justice (`f_8`) | 18/18 | 0.4880 | 0.3879 | -0.1001 | -0.0443 | -0.0558 |
 | 8.5 Criminal system corruption (`f_8_5`) | 18/18 | 0.5619 | 0.4552 | -0.1066 | -0.0233 | -0.0833 |
 | 8.6 Criminal no gov. influence (`f_8_6`) | 18/18 | 0.6243 | 0.5160 | -0.1083 | -0.0841 | -0.0242 |
+## Table 8 — Phase 6 WJP Window/LOO Sensitivity & PWT 11.0 Wedge Diagnostics
+
+| Check / Window | India Δ | 18-Donor Mean Δ | Diff-in-Diff | Abs-Delta Rank (`1/N` Floor) | LOO 2015–2026 DiD Range |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| WJP `rol_score` (`2014–2026`) | +0.0057 | -0.0302 | +0.0360 | 18/19 (0.0526) | — |
+| WJP `rol_score` (`2015–2026`) | -0.0314 | -0.0397 | +0.0082 | 13/19 (0.0526) | +0.0052 (drop MEX) to +0.0114 (drop ARG) |
+| WJP `rol_score` (`2021–2026`) | -0.0162 | -0.0119 | -0.0043 | 7/19 (0.0526) | — |
+| WJP `f_2` (`2014–2026`) | +0.0185 | -0.0357 | +0.0542 | 18/19 (0.0526) | — |
+| WJP `f_2` (`2015–2026`) | -0.0012 | -0.0347 | +0.0335 | 19/19 (0.0526) | +0.0300 (drop THA) to +0.0406 (drop BGD) |
+| WJP `f_2` (`2021–2026`) | +0.0003 | -0.0103 | +0.0106 | 19/19 (0.0526) | — |
+
+*PWT 11.0 19-country wedge (`2013–2023`, `n = 19`, `trade_detail` rows = `209`): mean `+7.22 pp`, median `+1.39 pp`, range `-10.71` to `+60.27 pp`; correlations with wedge: `tot_plx_plm_chg_13_23_pct` (`0.411`), `pl_gdpo_chg_13_23_pct` (`0.246`), `pl_c_chg_13_23_pct` (`0.173`), `pl_i_chg_13_23_pct` (`0.155`).*

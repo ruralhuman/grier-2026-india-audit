@@ -40,6 +40,9 @@ python3 scripts/plot_grier_income_waterfall.py --income-csv "$GRIER_REPO/data/in
 python3 scripts/plot_grier_wgi_vs_vdem_reversal.py --wgi-json outputs/grier_audit_phase4b_local_wgi.json --p13-json outputs/grier_audit_phases1_3_results.json --wdi-json outputs/grier_audit_phase4_external_results.json --out-dir figures
 python3 scripts/plot_grier_phase5_reversal.py --phase5-json outputs/grier_audit_phase5_results.json --p13-json outputs/grier_audit_phases1_3_results.json --out-dir figures
 
+# Phase 6 (optional): WJP window/LOO sensitivity & PWT 11.0 wedge diagnostics
+python3 scripts/grier_audit_phase6_referee_extensions.py
+
 # Refresh cryptographic SHA-256 manifest
 find scripts outputs figures docs LICENSE README.md REPLICATION.md CITATION.cff requirements.txt \
   -type f ! -name '.DS_Store' ! -name '*.pyc' ! -path '*/__pycache__/*' | sort | xargs shasum -a 256 > SHA256SUMS.txt
