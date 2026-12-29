@@ -63,3 +63,18 @@ All numbers below are verified directly against `outputs/grier_audit_phases1_3_r
 | Control of Corruption (`CC`) | `+0.235` (`0.111`) | `−0.096` (`0.684`) | `+0.031` (donors `+0.059`) | `−0.302`* (`−v2x_corr`) |
 | Voice & Accountability (`VA`) | `−0.441` (`0.056`) | `−0.515` (`0.211`) | **`−0.189`** (donors `−0.098`) | `−0.387` (`freexp`) |
 | **TI CPI (`0–100`, 2013→23)** | **India `36 → 39` (`+3.0`)** | **SDID ATT `+3.10` (`p=0.474`)** | DID `+2.78` mean / `+3.50` med | Contradicts V-Dem `+52%` |
+## Table 6 — Anonymized Public & Referee Commentary Cross-Check (Grier & Grier, 2026)
+
+Independent public threads raise several methodological objections that overlap with our audit, alongside imprecise details that require empirical reconciliation before citation.
+
+| Claim / Objection | Audit Status | Verified Ground Truth (`data/income_panel.csv` & Audit Outputs) |
+| :--- | :--- | :--- |
+| **Pre-2014 divergence & 2014 break framing** | Confirmed (minor gap drift) | Main-model gap (`IND - SYN`) is already `-$9.54` (2011), `-$96.01` (2012), `-$197.52` (2013), and `-$402.24` (2014); a `2011: +6` recall is off by ~$15.5, but the pre-Modi drift holds. |
+| **Pre-COVID growth gap is modest** | Partially confirmed | Over `2013-2019`, CAGR is `5.13%` (India) vs. `5.98%` (Synthetic India, `-0.85 pp`); the sharpest jump occurs during the 2020 COVID shock (`-$575.93`). |
+| **Donor concentration & RMSPE fragility** | Confirmed | Top three donors (`ETH 36.3%`, `BGD 31.3%`, `CHN 26.2%`) supply `93.8%` of main weights; pre-treatment RMSPE and donor-exclusion effects bear on identification, not automatically a larger true penalty. |
+| **Exact permutation floors (`p = 0.00` optics)** | Confirmed | Exact rank-based floor is `1/N`: `1/19 = 0.053` (18 donors), `1/15 = 0.067` (14 donors), `1/13 = 0.077` (12 donors). Software `0.00` output is a convention, not zero probability. |
+| **Separate synthetics & V-Dem scale limits** | Confirmed | Each V-Dem indicator uses separately optimized weights; percentage-drop claims on latent interval indices omit coder-uncertainty propagation. |
+| **Exact donor lists & approximate weights** | Imprecise (do not quote) | Social posts mix donor pools and approximate weights (`25%`/`28%`); cite `outputs/` and the replication files for exact sets. |
+| **Governance category error / welfare vs. V-Dem** | Normative (keep empirical) | Delivery metrics (DBT, UPI, infrastructure) differ conceptually from liberal-democratic indices; anchor rebuttals on WGI, TI CPI, `rgdpna`, SDID, placebos, and explicit concessions. |
+
+> **Rejoinder Draft:** Valid concerns about parliamentary committee referrals and press freedom don't require overclaiming a macroeconomic or governance "double fail" — especially when the underlying data points the other way on key checks: India's 2013-2023 gap was already opening before 2014 (from `-$9.54` in 2011 to `-$197.52` in 2013), switching to PWT 11.0's prescribed `rgdpna/pop` flips the main nested-covariate specification to `+$431` (with `2013-2019` CAGRs of `5.13%` vs. `5.98%` for synthetic India), exact permutation floors (`1/N`, such as `1/19 = 0.053`) undercut `p = 0.00` rhetoric, and World Bank WGI plus Transparency International CPI (`36` to `39`) push back against a uniform corruption surge.
