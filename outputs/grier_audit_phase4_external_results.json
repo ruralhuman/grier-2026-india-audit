@@ -1,0 +1,421 @@
+{
+  "phase4a_wdi_gdp": {
+    "NY.GDP.PCAP.PP.KD": {
+      "growth_rank_2013_2023": 5,
+      "india_cum_growth_pct": 59.9,
+      "top6_growers": [
+        [
+          "CHN",
+          73.4
+        ],
+        [
+          "BGD",
+          70.9
+        ],
+        [
+          "VNM",
+          62.6
+        ],
+        [
+          "ETH",
+          62.5
+        ],
+        [
+          "IND",
+          59.9
+        ],
+        [
+          "POL",
+          49.7
+        ]
+      ],
+      "specs": {
+        "Levels All-Lags (All 18)": {
+          "n_donors": 18,
+          "dropped_donors": [],
+          "pre_rmspe": 35.8225,
+          "gap_2013": 7.9539,
+          "gap_2019": 71.7653,
+          "gap_2023": 129.9441,
+          "mean_post_gap": 50.0588,
+          "rank": 7,
+          "n_units": 19,
+          "p_strict": 0.333,
+          "p_exact": 0.368,
+          "top_weights": [
+            [
+              "VNM",
+              0.323
+            ],
+            [
+              "ETH",
+              0.268
+            ],
+            [
+              "BGD",
+              0.223
+            ],
+            [
+              "COD",
+              0.054
+            ],
+            [
+              "MMR",
+              0.048
+            ]
+          ]
+        },
+        "Log-Income All-Lags (All 18)": {
+          "n_donors": 18,
+          "dropped_donors": [],
+          "pre_rmspe": 0.0114,
+          "gap_2013": -0.0044,
+          "gap_2019": 0.0045,
+          "gap_2023": 0.0191,
+          "mean_post_gap": 0.0052,
+          "rank": 8,
+          "n_units": 19,
+          "p_strict": 0.389,
+          "p_exact": 0.421,
+          "top_weights": [
+            [
+              "VNM",
+              0.479
+            ],
+            [
+              "BGD",
+              0.245
+            ],
+            [
+              "ETH",
+              0.103
+            ],
+            [
+              "MMR",
+              0.058
+            ],
+            [
+              "EGY",
+              0.051
+            ]
+          ]
+        },
+        "Demeaned Log (Ferman-Pinto 2021, All 18)": {
+          "n_donors": 18,
+          "dropped_donors": [],
+          "pre_rmspe": 0.0101,
+          "gap_2013": 0.0041,
+          "gap_2019": 0.0263,
+          "gap_2023": 0.0382,
+          "mean_post_gap": 0.023,
+          "rank": 10,
+          "n_units": 19,
+          "p_strict": 0.5,
+          "p_exact": 0.526,
+          "top_weights": [
+            [
+              "BGD",
+              0.313
+            ],
+            [
+              "VNM",
+              0.255
+            ],
+            [
+              "POL",
+              0.238
+            ],
+            [
+              "MMR",
+              0.063
+            ],
+            [
+              "COD",
+              0.056
+            ]
+          ]
+        },
+        "Demeaned Log Excl. BGD+ETH+MMR": {
+          "n_donors": 15,
+          "dropped_donors": [],
+          "pre_rmspe": 0.0114,
+          "gap_2013": 0.0059,
+          "gap_2019": 0.074,
+          "gap_2023": 0.079,
+          "mean_post_gap": 0.0549,
+          "rank": 6,
+          "n_units": 16,
+          "p_strict": 0.333,
+          "p_exact": 0.375,
+          "top_weights": [
+            [
+              "VNM",
+              0.286
+            ],
+            [
+              "POL",
+              0.24
+            ],
+            [
+              "CHN",
+              0.221
+            ],
+            [
+              "COD",
+              0.147
+            ],
+            [
+              "EGY",
+              0.055
+            ]
+          ]
+        },
+        "Log Symmetric COVID Pool (2020-Contracting)": {
+          "n_donors": 12,
+          "dropped_donors": [],
+          "pre_rmspe": 0.0302,
+          "gap_2013": 0.0154,
+          "gap_2019": 0.0731,
+          "gap_2023": 0.2651,
+          "mean_post_gap": 0.11,
+          "rank": 4,
+          "n_units": 13,
+          "p_strict": 0.25,
+          "p_exact": 0.308,
+          "top_weights": [
+            [
+              "PAK",
+              0.375
+            ],
+            [
+              "MMR",
+              0.364
+            ],
+            [
+              "PHL",
+              0.178
+            ],
+            [
+              "POL",
+              0.043
+            ],
+            [
+              "IDN",
+              0.041
+            ]
+          ]
+        }
+      }
+    },
+    "NY.GDP.PCAP.KD": {
+      "growth_rank_2013_2023": 5,
+      "india_cum_growth_pct": 59.9,
+      "top6_growers": [
+        [
+          "CHN",
+          73.4
+        ],
+        [
+          "BGD",
+          70.9
+        ],
+        [
+          "VNM",
+          62.6
+        ],
+        [
+          "ETH",
+          62.5
+        ],
+        [
+          "IND",
+          59.9
+        ],
+        [
+          "POL",
+          49.7
+        ]
+      ],
+      "specs": {
+        "Levels All-Lags (All 18)": {
+          "n_donors": 17,
+          "dropped_donors": [
+            "POL"
+          ],
+          "pre_rmspe": 11.5687,
+          "gap_2013": -3.5675,
+          "gap_2019": 27.1222,
+          "gap_2023": 67.0673,
+          "mean_post_gap": 20.8396,
+          "rank": 6,
+          "n_units": 18,
+          "p_strict": 0.294,
+          "p_exact": 0.333,
+          "top_weights": [
+            [
+              "BGD",
+              0.422
+            ],
+            [
+              "ETH",
+              0.296
+            ],
+            [
+              "VNM",
+              0.145
+            ],
+            [
+              "MMR",
+              0.086
+            ],
+            [
+              "PAK",
+              0.034
+            ]
+          ]
+        },
+        "Log-Income All-Lags (All 18)": {
+          "n_donors": 17,
+          "dropped_donors": [
+            "POL"
+          ],
+          "pre_rmspe": 0.0223,
+          "gap_2013": -0.0235,
+          "gap_2019": -0.0467,
+          "gap_2023": -0.0743,
+          "mean_post_gap": -0.0485,
+          "rank": 5,
+          "n_units": 18,
+          "p_strict": 0.235,
+          "p_exact": 0.278,
+          "top_weights": [
+            [
+              "BGD",
+              0.693
+            ],
+            [
+              "VNM",
+              0.185
+            ],
+            [
+              "CHN",
+              0.078
+            ],
+            [
+              "ETH",
+              0.028
+            ],
+            [
+              "MMR",
+              0.016
+            ]
+          ]
+        },
+        "Demeaned Log (Ferman-Pinto 2021, All 18)": {
+          "n_donors": 17,
+          "dropped_donors": [
+            "POL"
+          ],
+          "pre_rmspe": 0.0128,
+          "gap_2013": 0.0067,
+          "gap_2019": 0.0699,
+          "gap_2023": 0.0884,
+          "mean_post_gap": 0.0593,
+          "rank": 6,
+          "n_units": 18,
+          "p_strict": 0.294,
+          "p_exact": 0.333,
+          "top_weights": [
+            [
+              "CHN",
+              0.247
+            ],
+            [
+              "VNM",
+              0.23
+            ],
+            [
+              "EGY",
+              0.202
+            ],
+            [
+              "PHL",
+              0.173
+            ],
+            [
+              "COD",
+              0.087
+            ]
+          ]
+        },
+        "Demeaned Log Excl. BGD+ETH+MMR": {
+          "n_donors": 14,
+          "dropped_donors": [
+            "POL"
+          ],
+          "pre_rmspe": 0.0128,
+          "gap_2013": 0.007,
+          "gap_2019": 0.071,
+          "gap_2023": 0.0902,
+          "mean_post_gap": 0.0604,
+          "rank": 5,
+          "n_units": 15,
+          "p_strict": 0.286,
+          "p_exact": 0.333,
+          "top_weights": [
+            [
+              "CHN",
+              0.249
+            ],
+            [
+              "VNM",
+              0.232
+            ],
+            [
+              "EGY",
+              0.205
+            ],
+            [
+              "PHL",
+              0.177
+            ],
+            [
+              "COD",
+              0.087
+            ]
+          ]
+        },
+        "Log Symmetric COVID Pool (2020-Contracting)": {
+          "n_donors": 11,
+          "dropped_donors": [
+            "POL"
+          ],
+          "pre_rmspe": 0.0539,
+          "gap_2013": 0.0069,
+          "gap_2019": 0.085,
+          "gap_2023": 0.3038,
+          "mean_post_gap": 0.1214,
+          "rank": 3,
+          "n_units": 12,
+          "p_strict": 0.182,
+          "p_exact": 0.25,
+          "top_weights": [
+            [
+              "PAK",
+              0.466
+            ],
+            [
+              "MMR",
+              0.42
+            ],
+            [
+              "THA",
+              0.113
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "phase4b_wgi_governance": {}
+}

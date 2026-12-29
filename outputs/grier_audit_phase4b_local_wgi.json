@@ -1,0 +1,726 @@
+{
+  "vintage_shifts_2023": {
+    "CC": {
+      "india_w24": -0.366,
+      "india_w26": -0.3355,
+      "india_shift_26_minus_24": 0.0306,
+      "donor_18_median_shift": 0.0587
+    },
+    "RL": {
+      "india_w24": 0.1884,
+      "india_w26": -0.0666,
+      "india_shift_26_minus_24": -0.255,
+      "donor_18_median_shift": -0.1106
+    },
+    "GE": {
+      "india_w24": 0.4751,
+      "india_w26": 0.5084,
+      "india_shift_26_minus_24": 0.0333,
+      "donor_18_median_shift": 0.0864
+    },
+    "RQ": {
+      "india_w24": -0.137,
+      "india_w26": -0.1303,
+      "india_shift_26_minus_24": 0.0066,
+      "donor_18_median_shift": -0.0048
+    },
+    "PV": {
+      "india_w24": -0.6351,
+      "india_w26": -0.8208,
+      "india_shift_26_minus_24": -0.1858,
+      "donor_18_median_shift": -0.0554
+    },
+    "VA": {
+      "india_w24": 0.0944,
+      "india_w26": -0.0948,
+      "india_shift_26_minus_24": -0.1892,
+      "donor_18_median_shift": -0.098
+    }
+  },
+  "scm_audit": {
+    "wgi2024": {
+      "CC": {
+        "india_2013": -0.5173,
+        "india_2023": -0.366,
+        "india_delta": 0.1513,
+        "grier_vdem_proxy_2023_gap": 0.3024587454633298,
+        "levels_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0625,
+          "gap_2023": -0.0788,
+          "rank": 18,
+          "n_units": 18,
+          "p_exact": 1.0,
+          "top_weights": [
+            [
+              "IDN",
+              0.299
+            ],
+            [
+              "BEN",
+              0.179
+            ],
+            [
+              "GRC",
+              0.162
+            ],
+            [
+              "THA",
+              0.15
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0486,
+          "gap_2023": 0.2348,
+          "rank": 2,
+          "n_units": 18,
+          "p_exact": 0.111,
+          "top_weights": [
+            [
+              "ZAF",
+              0.353
+            ],
+            [
+              "ZMB",
+              0.353
+            ],
+            [
+              "GHA",
+              0.117
+            ],
+            [
+              "GRC",
+              0.116
+            ]
+          ]
+        }
+      },
+      "RL": {
+        "india_2013": -0.0459,
+        "india_2023": 0.1884,
+        "india_delta": 0.2343,
+        "grier_vdem_proxy_2023_gap": -0.2216448393290239,
+        "levels_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.049,
+          "gap_2023": 0.2688,
+          "rank": 7,
+          "n_units": 18,
+          "p_exact": 0.389,
+          "top_weights": [
+            [
+              "GRC",
+              0.393
+            ],
+            [
+              "ARG",
+              0.254
+            ],
+            [
+              "ZAF",
+              0.154
+            ],
+            [
+              "MEX",
+              0.105
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0486,
+          "gap_2023": 0.2409,
+          "rank": 14,
+          "n_units": 18,
+          "p_exact": 0.778,
+          "top_weights": [
+            [
+              "GRC",
+              0.363
+            ],
+            [
+              "ARG",
+              0.293
+            ],
+            [
+              "MEX",
+              0.16
+            ],
+            [
+              "DOM",
+              0.081
+            ]
+          ]
+        }
+      },
+      "GE": {
+        "india_2013": -0.1574,
+        "india_2023": 0.4751,
+        "india_delta": 0.6325,
+        "grier_vdem_proxy_2023_gap": -0.3522699087038959,
+        "levels_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0609,
+          "gap_2023": 0.4764,
+          "rank": 3,
+          "n_units": 18,
+          "p_exact": 0.167,
+          "top_weights": [
+            [
+              "LKA",
+              0.307
+            ],
+            [
+              "ARG",
+              0.236
+            ],
+            [
+              "PHL",
+              0.191
+            ],
+            [
+              "IDN",
+              0.165
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0608,
+          "gap_2023": 0.5091,
+          "rank": 6,
+          "n_units": 18,
+          "p_exact": 0.333,
+          "top_weights": [
+            [
+              "LKA",
+              0.302
+            ],
+            [
+              "ARG",
+              0.222
+            ],
+            [
+              "PHL",
+              0.209
+            ],
+            [
+              "IDN",
+              0.133
+            ]
+          ]
+        }
+      },
+      "RQ": {
+        "india_2013": -0.4781,
+        "india_2023": -0.137,
+        "india_delta": 0.3411,
+        "grier_vdem_proxy_2023_gap": -0.1182499292577462,
+        "levels_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.1278,
+          "gap_2023": 0.1863,
+          "rank": 11,
+          "n_units": 18,
+          "p_exact": 0.611,
+          "top_weights": [
+            [
+              "ZMB",
+              0.734
+            ],
+            [
+              "THA",
+              0.266
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0526,
+          "gap_2023": 0.315,
+          "rank": 1,
+          "n_units": 18,
+          "p_exact": 0.056,
+          "top_weights": [
+            [
+              "THA",
+              0.328
+            ],
+            [
+              "GRC",
+              0.295
+            ],
+            [
+              "BEN",
+              0.153
+            ],
+            [
+              "GHA",
+              0.135
+            ]
+          ]
+        }
+      },
+      "PV": {
+        "india_2013": -1.2292,
+        "india_2023": -0.6351,
+        "india_delta": 0.5941,
+        "grier_vdem_proxy_2023_gap": -0.0677044317175206,
+        "levels_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.1765,
+          "gap_2023": -0.1311,
+          "rank": 13,
+          "n_units": 18,
+          "p_exact": 0.722,
+          "top_weights": [
+            [
+              "COL",
+              0.607
+            ],
+            [
+              "GRC",
+              0.197
+            ],
+            [
+              "MEX",
+              0.106
+            ],
+            [
+              "PHL",
+              0.05
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0784,
+          "gap_2023": 0.4502,
+          "rank": 3,
+          "n_units": 18,
+          "p_exact": 0.167,
+          "top_weights": [
+            [
+              "GRC",
+              0.401
+            ],
+            [
+              "ARG",
+              0.257
+            ],
+            [
+              "IDN",
+              0.155
+            ],
+            [
+              "MYS",
+              0.094
+            ]
+          ]
+        }
+      },
+      "VA": {
+        "india_2013": 0.4327,
+        "india_2023": 0.0944,
+        "india_delta": -0.3383,
+        "grier_vdem_proxy_2023_gap": -0.3874786682682306,
+        "levels_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0258,
+          "gap_2023": -0.3947,
+          "rank": 1,
+          "n_units": 18,
+          "p_exact": 0.056,
+          "top_weights": [
+            [
+              "ZAF",
+              0.297
+            ],
+            [
+              "ZMB",
+              0.238
+            ],
+            [
+              "BRA",
+              0.191
+            ],
+            [
+              "GRC",
+              0.135
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 17,
+          "pre_rmspe": 0.0231,
+          "gap_2023": -0.4409,
+          "rank": 1,
+          "n_units": 18,
+          "p_exact": 0.056,
+          "top_weights": [
+            [
+              "ZMB",
+              0.329
+            ],
+            [
+              "GRC",
+              0.194
+            ],
+            [
+              "MYS",
+              0.147
+            ],
+            [
+              "BRA",
+              0.133
+            ]
+          ]
+        }
+      }
+    },
+    "wgi2026": {
+      "CC": {
+        "india_2013": -0.4705,
+        "india_2023": -0.3355,
+        "india_delta": 0.135,
+        "grier_vdem_proxy_2023_gap": 0.3024587454633298,
+        "levels_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.053,
+          "gap_2023": -0.1617,
+          "rank": 13,
+          "n_units": 19,
+          "p_exact": 0.684,
+          "top_weights": [
+            [
+              "GRC",
+              0.309
+            ],
+            [
+              "IDN",
+              0.26
+            ],
+            [
+              "BEN",
+              0.152
+            ],
+            [
+              "DOM",
+              0.075
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.0411,
+          "gap_2023": -0.0956,
+          "rank": 13,
+          "n_units": 19,
+          "p_exact": 0.684,
+          "top_weights": [
+            [
+              "GRC",
+              0.354
+            ],
+            [
+              "BEN",
+              0.199
+            ],
+            [
+              "IDN",
+              0.17
+            ],
+            [
+              "THA",
+              0.141
+            ]
+          ]
+        }
+      },
+      "RL": {
+        "india_2013": -0.1045,
+        "india_2023": -0.0666,
+        "india_delta": 0.0379,
+        "grier_vdem_proxy_2023_gap": -0.2216448393290239,
+        "levels_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.0666,
+          "gap_2023": -0.0636,
+          "rank": 11,
+          "n_units": 19,
+          "p_exact": 0.579,
+          "top_weights": [
+            [
+              "GRC",
+              0.353
+            ],
+            [
+              "ARG",
+              0.287
+            ],
+            [
+              "GHA",
+              0.133
+            ],
+            [
+              "ZMB",
+              0.116
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.065,
+          "gap_2023": -0.0707,
+          "rank": 13,
+          "n_units": 19,
+          "p_exact": 0.684,
+          "top_weights": [
+            [
+              "ARG",
+              0.291
+            ],
+            [
+              "GRC",
+              0.278
+            ],
+            [
+              "ZMB",
+              0.224
+            ],
+            [
+              "ZAF",
+              0.149
+            ]
+          ]
+        }
+      },
+      "GE": {
+        "india_2013": 0.1072,
+        "india_2023": 0.5084,
+        "india_delta": 0.4013,
+        "grier_vdem_proxy_2023_gap": -0.3522699087038959,
+        "levels_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.0645,
+          "gap_2023": 0.5183,
+          "rank": 2,
+          "n_units": 19,
+          "p_exact": 0.105,
+          "top_weights": [
+            [
+              "ZMB",
+              0.298
+            ],
+            [
+              "COL",
+              0.203
+            ],
+            [
+              "GHA",
+              0.199
+            ],
+            [
+              "MYS",
+              0.153
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.0402,
+          "gap_2023": 0.4642,
+          "rank": 1,
+          "n_units": 19,
+          "p_exact": 0.053,
+          "top_weights": [
+            [
+              "ZMB",
+              0.404
+            ],
+            [
+              "COL",
+              0.263
+            ],
+            [
+              "GRC",
+              0.174
+            ],
+            [
+              "GHA",
+              0.142
+            ]
+          ]
+        }
+      },
+      "RQ": {
+        "india_2013": -0.3917,
+        "india_2023": -0.1303,
+        "india_delta": 0.2613,
+        "grier_vdem_proxy_2023_gap": -0.1182499292577462,
+        "levels_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.1206,
+          "gap_2023": 0.2221,
+          "rank": 10,
+          "n_units": 19,
+          "p_exact": 0.526,
+          "top_weights": [
+            [
+              "ZMB",
+              0.635
+            ],
+            [
+              "LKA",
+              0.192
+            ],
+            [
+              "THA",
+              0.173
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.0425,
+          "gap_2023": 0.2397,
+          "rank": 4,
+          "n_units": 19,
+          "p_exact": 0.211,
+          "top_weights": [
+            [
+              "THA",
+              0.599
+            ],
+            [
+              "ROU",
+              0.211
+            ],
+            [
+              "GRC",
+              0.157
+            ]
+          ]
+        }
+      },
+      "PV": {
+        "india_2013": -1.1389,
+        "india_2023": -0.8208,
+        "india_delta": 0.318,
+        "grier_vdem_proxy_2023_gap": -0.0677044317175206,
+        "levels_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.1634,
+          "gap_2023": -0.4004,
+          "rank": 14,
+          "n_units": 19,
+          "p_exact": 0.737,
+          "top_weights": [
+            [
+              "COL",
+              0.511
+            ],
+            [
+              "GRC",
+              0.278
+            ],
+            [
+              "PER",
+              0.102
+            ],
+            [
+              "THA",
+              0.071
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.1057,
+          "gap_2023": 0.0195,
+          "rank": 12,
+          "n_units": 19,
+          "p_exact": 0.632,
+          "top_weights": [
+            [
+              "GRC",
+              0.433
+            ],
+            [
+              "IDN",
+              0.319
+            ],
+            [
+              "ARG",
+              0.141
+            ],
+            [
+              "ZAF",
+              0.107
+            ]
+          ]
+        }
+      },
+      "VA": {
+        "india_2013": 0.4682,
+        "india_2023": -0.0948,
+        "india_delta": -0.563,
+        "grier_vdem_proxy_2023_gap": -0.3874786682682306,
+        "levels_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.0369,
+          "gap_2023": -0.5088,
+          "rank": 3,
+          "n_units": 19,
+          "p_exact": 0.158,
+          "top_weights": [
+            [
+              "PER",
+              0.44
+            ],
+            [
+              "GRC",
+              0.326
+            ],
+            [
+              "GHA",
+              0.098
+            ],
+            [
+              "ROU",
+              0.08
+            ]
+          ]
+        },
+        "demeaned_scm": {
+          "n_donors": 18,
+          "pre_rmspe": 0.0339,
+          "gap_2023": -0.5147,
+          "rank": 4,
+          "n_units": 19,
+          "p_exact": 0.211,
+          "top_weights": [
+            [
+              "PER",
+              0.377
+            ],
+            [
+              "LKA",
+              0.183
+            ],
+            [
+              "GRC",
+              0.167
+            ],
+            [
+              "ZMB",
+              0.162
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

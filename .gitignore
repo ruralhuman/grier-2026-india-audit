@@ -1,0 +1,13 @@
+# Python & macOS
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Raw third-party datasets & large binaries (kept out of Git history)
+archive/
+pwt110.dta
+pwt110.xlsx
+*.dta
+*.xlsx
+releases/

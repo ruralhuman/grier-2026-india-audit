@@ -1,0 +1,339 @@
+{
+  "phase1_main_decomposition": {
+    "gap_2013": -197.51654690000032,
+    "gap_2019": -646.8056904000014,
+    "gap_2020": -1222.7311294,
+    "gap_2023": -1095.491222300001,
+    "pre_modi_share_pct": 18.02995248883065,
+    "covid_2020_share_pct": 52.57234629327602,
+    "post_covid_2021_2023_delta": 127.23990709999907
+  },
+  "phase1_stress_tests": {
+    "1. Levels All-Lags (All 18 \u2014 Grier Fig 4)": {
+      "n_donors": 18,
+      "pre_rmspe": 47.428,
+      "gap_2013": -62.0376,
+      "gap_2019": -427.1523,
+      "gap_2020": -965.1725,
+      "gap_2023": -595.9769,
+      "mean_post_gap": -498.0398,
+      "ratio": 11.347,
+      "rank": 2,
+      "n_units": 19,
+      "p_strict": 0.056,
+      "p_exact": 0.105,
+      "top_weights": [
+        [
+          "ETH",
+          0.471
+        ],
+        [
+          "VNM",
+          0.205
+        ],
+        [
+          "CHN",
+          0.153
+        ],
+        [
+          "BGD",
+          0.079
+        ],
+        [
+          "PAK",
+          0.054
+        ],
+        [
+          "MMR",
+          0.023
+        ],
+        [
+          "KOR",
+          0.015
+        ]
+      ]
+    },
+    "2. Log-Income All-Lags (All 18 \u2014 Growth Scale)": {
+      "n_donors": 18,
+      "pre_rmspe": 0.026,
+      "gap_2013": -0.0445,
+      "gap_2019": -0.1099,
+      "gap_2020": -0.1828,
+      "gap_2023": -0.153,
+      "mean_post_gap": -0.1296,
+      "ratio": 5.119,
+      "rank": 2,
+      "n_units": 19,
+      "p_strict": 0.056,
+      "p_exact": 0.105,
+      "top_weights": [
+        [
+          "CHN",
+          0.524
+        ],
+        [
+          "ETH",
+          0.257
+        ],
+        [
+          "BGD",
+          0.14
+        ],
+        [
+          "PAK",
+          0.066
+        ],
+        [
+          "MMR",
+          0.013
+        ]
+      ]
+    },
+    "3. Demeaned Log-Income (Ferman-Pinto 2021, All 18)": {
+      "n_donors": 18,
+      "pre_rmspe": 0.0158,
+      "gap_2013": -0.0048,
+      "gap_2019": -0.0045,
+      "gap_2020": -0.0635,
+      "gap_2023": 0.0326,
+      "mean_post_gap": -0.009,
+      "ratio": 1.833,
+      "rank": 11,
+      "n_units": 19,
+      "p_strict": 0.556,
+      "p_exact": 0.579,
+      "top_weights": [
+        [
+          "VNM",
+          0.581
+        ],
+        [
+          "PAK",
+          0.212
+        ],
+        [
+          "CHN",
+          0.086
+        ],
+        [
+          "KOR",
+          0.064
+        ],
+        [
+          "COD",
+          0.034
+        ],
+        [
+          "MMR",
+          0.024
+        ]
+      ]
+    },
+    "4. Levels Excl. BGD + ETH + MMR (Data/War Outliers)": {
+      "n_donors": 15,
+      "pre_rmspe": 216.0966,
+      "gap_2013": -325.1796,
+      "gap_2019": -910.6962,
+      "gap_2020": -1479.2209,
+      "gap_2023": -885.0997,
+      "mean_post_gap": -815.0695,
+      "ratio": 3.97,
+      "rank": 6,
+      "n_units": 16,
+      "p_strict": 0.333,
+      "p_exact": 0.375,
+      "top_weights": [
+        [
+          "VNM",
+          0.649
+        ],
+        [
+          "COD",
+          0.243
+        ],
+        [
+          "PAK",
+          0.108
+        ]
+      ]
+    },
+    "5. Log-Income Excl. BGD + ETH + MMR": {
+      "n_donors": 15,
+      "pre_rmspe": 0.064,
+      "gap_2013": -0.1117,
+      "gap_2019": -0.1804,
+      "gap_2020": -0.252,
+      "gap_2023": -0.1782,
+      "mean_post_gap": -0.175,
+      "ratio": 2.774,
+      "rank": 5,
+      "n_units": 16,
+      "p_strict": 0.267,
+      "p_exact": 0.312,
+      "top_weights": [
+        [
+          "VNM",
+          0.89
+        ],
+        [
+          "COD",
+          0.11
+        ]
+      ]
+    },
+    "6. Demeaned Log Excl. BGD + ETH + MMR": {
+      "n_donors": 15,
+      "pre_rmspe": 0.0159,
+      "gap_2013": -0.0053,
+      "gap_2019": -0.0066,
+      "gap_2020": -0.0671,
+      "gap_2023": 0.0248,
+      "mean_post_gap": -0.0121,
+      "ratio": 1.866,
+      "rank": 6,
+      "n_units": 16,
+      "p_strict": 0.333,
+      "p_exact": 0.375,
+      "top_weights": [
+        [
+          "VNM",
+          0.584
+        ],
+        [
+          "PAK",
+          0.207
+        ],
+        [
+          "CHN",
+          0.118
+        ],
+        [
+          "KOR",
+          0.048
+        ],
+        [
+          "COD",
+          0.044
+        ]
+      ]
+    },
+    "7. Symmetric COVID Pool (Only 2020-Contracting Donors, n=12)": {
+      "n_donors": 12,
+      "pre_rmspe": 0.0848,
+      "gap_2013": -0.0606,
+      "gap_2019": 0.0035,
+      "gap_2020": 0.006,
+      "gap_2023": 0.0868,
+      "mean_post_gap": -0.0004,
+      "ratio": 0.492,
+      "rank": 13,
+      "n_units": 13,
+      "p_strict": 1.0,
+      "p_exact": 1.0,
+      "top_weights": [
+        [
+          "MMR",
+          0.611
+        ],
+        [
+          "PAK",
+          0.236
+        ],
+        [
+          "ARG",
+          0.114
+        ],
+        [
+          "PHL",
+          0.039
+        ]
+      ]
+    }
+  },
+  "phase2_corruption_check": {
+    "all18": {
+      "n_donors": 18,
+      "pre_rmspe": 0.0137,
+      "gap_2013": 0.0296,
+      "gap_2019": 0.2263,
+      "gap_2020": 0.2411,
+      "gap_2023": 0.3214,
+      "mean_post_gap": 0.1992,
+      "ratio": 16.071,
+      "rank": 1,
+      "n_units": 19,
+      "p_strict": 0.0,
+      "p_exact": 0.053,
+      "top_weights": [
+        [
+          "MYS",
+          0.378
+        ],
+        [
+          "LKA",
+          0.219
+        ],
+        [
+          "BEN",
+          0.207
+        ],
+        [
+          "PER",
+          0.066
+        ],
+        [
+          "ZMB",
+          0.057
+        ],
+        [
+          "MEX",
+          0.034
+        ],
+        [
+          "ROU",
+          0.026
+        ],
+        [
+          "POL",
+          0.013
+        ]
+      ]
+    },
+    "no_mys_ben": {
+      "n_donors": 16,
+      "pre_rmspe": 0.0176,
+      "gap_2013": 0.0266,
+      "gap_2019": 0.1291,
+      "gap_2020": 0.1666,
+      "gap_2023": 0.1797,
+      "mean_post_gap": 0.1315,
+      "ratio": 8.012,
+      "rank": 1,
+      "n_units": 17,
+      "p_strict": 0.0,
+      "p_exact": 0.059,
+      "top_weights": [
+        [
+          "LKA",
+          0.284
+        ],
+        [
+          "ZAF",
+          0.276
+        ],
+        [
+          "ROU",
+          0.19
+        ],
+        [
+          "PER",
+          0.159
+        ],
+        [
+          "DOM",
+          0.092
+        ]
+      ]
+    }
+  }
+}

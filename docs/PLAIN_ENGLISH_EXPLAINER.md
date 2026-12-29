@@ -1,0 +1,116 @@
+# Plain-English Explainer: Auditing Grier & Grier (2026) on India's Economy and Governance
+
+When a viral economics paper claims India lost **$1,095 per person** and suffered a **"double fail"** in both growth and governance after 2014, most readers have no way to check the math behind the headlines. They see academic charts, Greek letters, and `p`-values, and assume the verdict is settled.
+
+This plain-English guide walks through all **four audit figures** we built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
+
+---
+
+## First, What Is a "Synthetic Control"? The Patchwork Body Double
+
+![The Patchwork Body Double](../figures/illustrations/00_patchwork_body_double.jpg)
+
+We do not have a time machine to watch a parallel universe where Narendra Modi never became Prime Minister in May 2014. To guess what *would* have happened, economists use a method called **Synthetic Control**: they stitch together a **"Body Double" ("Synthetic India")** by blending a weighted cocktail of other countries whose numbers moved like India’s before 2014, and then compare real India against that Body Double from 2014 onward.
+
+That trick works **only** if four common-sense rules hold:
+1. The Body Double is stitched from credible, comparable countries.
+2. Both real India and its Body Double start the race at the same line and face the same weather.
+3. You measure both using the right instrument—not a warped ruler.
+4. You check more than one independent witness.
+
+Our four audit figures test each of those four rules one by one.
+
+---
+
+## Figure 1: The Unfair Relay Race
+
+![The Unfair Relay Race](../figures/illustrations/01_unfair_relay_race.jpg)
+
+**What Grier & Grier claim:** By 2023, real India fell **$1,095 per person** behind Synthetic India—proof of a decade-long economic underperformance.
+
+**The everyday metaphor:** Imagine a relay race. Your runner is handed the baton in 2014 **already trailing** the ghost runner. Halfway through the race, a **freak thunderstorm** dumps torrential rain strictly onto your runner’s lane while the ghost runner’s lane stays sunny and dry. Once the rain stops, your runner **sprints faster than the ghost runner for the final three laps in a row**. Calling the final distance at the finish line a "ten-year collapse by the runner" completely hides what actually happened on the track.
+
+![Figure 1 — Income Waterfall 2011–2023](../figures/fig_grier_income_waterfall_2011_2023.png)
+
+**What Figure 1 shows when you break their $1,095 gap down year by year:**
+* **18.0% of the gap (`−$197.52`) already existed in 2013—before Modi took office.** Because of the late-UPA economic slowdown, the Body Double was already nearly $200 ahead before voters went to the polls in May 2014. Trick Grier & Grier’s model into pretending Modi took office in **2013** (when Manmohan Singh was still Prime Minister), and their model *still* flashes a "statistically significant" `−$195` collapse—like a smoke alarm that rings before anyone turns on the stove.
+* **52.6% of the gap (`−$575.93`) happened in one single lockdown year (2020).** Grier & Grier built **93.8%** of Synthetic India from just three countries: **Ethiopia (36.3%), Bangladesh (31.3%), and China (26.2%)**. In 2020, India imposed one of the strictest COVID-19 lockdowns on Earth (`−3.99%`), while Ethiopia (`+5.35%`), Bangladesh (`+6.96%`), and China (`+2.20%`) all reported *positive* growth. More than half of the entire ten-year "loss" appeared overnight during that single asymmetric shock.
+* **India beat its Body Double three years straight after COVID (`+$127.24` in 2021–2023).** Once economies reopened, India outgrew Synthetic India in 2021, 2022, and 2023.
+* **The "Year 1" optical illusion:** Modi took office on May 26, 2014, and India’s growth actually *sped up* that year (`+1.72%` to `+2.91%`). The gap only widened in 2014 because Ethiopia (`+15.6%`) and Bangladesh (`+8.9%`) posted extreme official surges—and two separate official government-appointed audits in Bangladesh later concluded that its 2014–2019 GDP numbers were systematically inflated.
+
+> **Plain-English translation of Figure 1:** **70.6%** of Grier & Grier’s headline income loss (`$773` out of `$1,095`) comes from a pre-2014 deficit they inherited plus one localized 2020 lockdown year.
+
+---
+
+## Figure 2: A Warped Scale and Loaded Dice
+
+![A Warped Scale and Loaded Dice](../figures/illustrations/02_warped_scale_loaded_dice.jpg)
+
+**What Grier & Grier claim:** Their negative economic gap is statistically robust and proves India lagged comparable peers.
+
+**The everyday metaphor:** Suppose you try to match a 6-foot-tall athlete’s *speed* by blending a 7-foot basketball player with a 5-foot gymnast just so their *average height* equals 6 feet—and then you roll a 20-sided die and call landing on #2 "beyond a reasonable doubt." The moment you switch to comparing actual *growth rates* on an official World Bank scale, the loss vanishes and flips into a gain.
+
+![Figure 2 — PWT 11.0 vs World Bank WDI](../figures/fig_grier_income_pwt_vs_wdi.png)
+
+**What Figure 2 shows:**
+* **India beat 14 of Grier & Grier’s own 18 peer countries.** On the **World Bank’s official WDI** real GDP per capita dataset (2013–2023), India grew **`+59.9%`**, finishing **#5 out of 19 countries**.
+* **Matching trajectories flips the sign positive.** When you apply modern **demeaned growth matching** (Ferman & Pinto, 2021—matching how fast economies grow rather than forcing rich China and poor Ethiopia to average out to India’s dollar level), India’s 2023 result flips from negative to **`+3.3%`** on Grier’s own data, **`+3.8%`** on World Bank PPP dollars, and **`+8.8%`** on World Bank constant USD.
+* **Compare apples to apples on COVID:** If you build the Body Double strictly from the **12 peer countries that also shrank during COVID-19**, India outperforms its Body Double by **`+8.7%` to `+30.4%`**.
+* **The `p`-value dice trick:** Scientists use a `p`-value to ask, *"Could this result just be random luck?"*—usually demanding less than a **5% chance** (`p < 0.05`). With 19 countries total, even finishing **#1 out of 19** has an exact random chance of `1/19 = 5.3%` (`p = 0.053`). On World Bank data, India’s `p`-values sit between **`0.25` and `0.53`**—meaning the difference is statistically indistinguishable from flipping a coin.
+
+> **Plain-English translation of Figure 2:** A finding that flips from a `−$1,095` loss to a `+3.3%` to `+30.4%` gain the moment you use World Bank data or match growth rates instead of raw dollars is a math artifact, not an economic collapse.
+
+---
+
+## Figure 3: One Red Magnifying Glass vs. the Full Inspection Team
+
+![One Red Magnifying Glass vs. the Full Inspection Team](../figures/illustrations/03_red_lens_vs_inspection_team.jpg)
+
+**What Grier & Grier claim:** India suffered an across-the-board institutional meltdown—including a **`+52%` surge in political corruption**—based exclusively on one expert-survey dataset (**V-Dem**).
+
+**The everyday metaphor:** Imagine inspecting a giant civic headquarters. On the left, one small club of critics peering through a **red-tinted magnifying glass** gives the entire building a failing grade—while grading a 1.4-billion-person federal republic against a Body Double made **74% to 90% out of Eurozone-crisis Greece**. On the right, a broader inspection team (**World Bank WGI** and **Transparency International**, pooling business surveys, risk agencies, and citizen polls) checks the exact same building against the exact same 18 countries—and finds the plumbing, administration, and anti-corruption controls actually **improved**. Meanwhile, someone on a ladder behind them quietly erases and redraws the old chart on the wall.
+
+![Figure 3 — WGI vs V-Dem Governance Reversal](../figures/fig_grier_wgi_vs_vdem_reversal.png)
+
+**What Figure 3 shows:**
+* **State capacity moved in the *opposite* direction.** Using Grier & Grier’s exact 18 governance peers on the World Bank’s **Worldwide Governance Indicators (WGI)**, India strongly *beat* its Body Double on **Government Effectiveness (`+0.46` to `+0.51`)** and **Regulatory Quality (`+0.24` to `+0.32`)**, and stayed positive on **Political Stability (`+0.02` to `+0.45`)**.
+* **Three witnesses vs. one on corruption:** Grier & Grier’s V-Dem chart claims corruption exploded `+52%`. Yet on **World Bank Control of Corruption**, India’s own score *improved* (`+0.14` to `+0.15`), and on **Transparency International’s Corruption Perceptions Index (CPI)**, India climbed from **36 in 2013 to 39 in 2023**—beating the 18-donor pool by **`+3.1` points**. Nearly **two-thirds (`65.6%`)** of Grier & Grier’s corruption gap wasn't India getting worse—it was two Body Double countries (**Malaysia** and **Benin**) suddenly dropping steeply in V-Dem corruption scores after 2014.
+* **The Greece distortion:** Greece only qualified for their governance donor pool because the Eurozone debt crisis temporarily pushed it under their cutoff. Removing Greece flips **Judicial Constraints** from negative (`−0.069`) to **positive (`+0.034`)**.
+* **The eraser on the wall (retroactive vintage drift):** Between WGI 2024 and WGI 2026, the World Bank changed its math and retroactively revised India’s *already-finished* 2023 **Rule of Law** score from positive (`+0.188`) to negative (`−0.067`)—more than double the revision applied to the 18 peer countries.
+* **The honest concession (what *is* real):** Both V-Dem and World Bank **Voice & Accountability** show declines (`−0.51` in WGI 2026, though statistically insignificant at `p = 0.211`), alongside genuine drops in Indian parliamentary bills sent to committees (`60%–71%` down to `16%–28%`). Admitting what is genuinely concerning separates real debate from bad math.
+
+> **Plain-English translation of Figure 3:** India’s institutional record is a **split screen**—stronger administrative delivery alongside genuine debates over media freedom and executive checks—not the across-the-board institutional collapse Grier & Grier advertise.
+
+---
+
+## Figure 4: The Speedometer vs. Price-Tag Gauge & Stopping the Clock Early
+
+![The Speedometer vs Price-Tag Gauge and Frozen Clock](../figures/illustrations/04_speedometer_and_frozen_clock.jpg)
+
+**What Figure 4 tests:** What happens if you keep **Grier & Grier’s exact same Penn World Table 11.0 database**, their **exact same 18 countries**, and their **exact same 1984–2023 timeline**—and simply fix two technical mistakes they made?
+
+**The everyday metaphor (two halves):**
+1. **Reading the wrong gauge in the cockpit:** Imagine judging how fast a train is accelerating by staring at a **price-tag dial** that wobbles whenever fuel prices or exchange rates bounce around, while ignoring the actual **speedometer** sitting right next to it—even though the train’s own owner’s manual has a warning sticker saying *"Use the speedometer to measure speed over time!"*
+2. **Freezing the stopwatch two laps early:** Imagine stopping a marathon clock right after your rival tripped in a puddle, two laps before the finish line—just before they surge past the competitor you were comparing them against.
+
+![Figure 4 — Phase 5 Reversal: PWT rgdpna, TFP, SDID & WDI 2025](../figures/fig_grier_phase5_rgdpna_sdid_weo2025.png)
+
+**What Figure 4 proves directly from the numbers:**
+* **Same database, right gauge → a `+$1,648` reversal:** Inside Penn World Table 11.0, Grier & Grier grabbed **`rgdpe`** (an expenditure/price-level measure meant for comparing static living standards in one year) and mislabeled its 2021 US dollars as `"2017 PPP USD"` (`ratio = 1.0000`). PWT’s own creators explicitly instruct researchers to use **`rgdpna`** (constant national-accounts GDP) to compare growth over time. Swapping strictly from `rgdpe` to `rgdpna` inside the **exact same PWT 11.0 file** flips India’s 2023 result from a **`−$1,095` loss** to a **`+$552` gain**—while fitting pre-2014 India **23% to 37% more accurately** (`RMSPE` drops to `36.3`).
+* **Modern gold-standard math & real engine efficiency (`TFP`) both turn positive:** Even if you *keep* Grier & Grier’s wrong `rgdpe` variable, running **Synthetic Difference-in-Differences (SDID)**—published in the *American Economic Review*—flips India positive (**`+$426` average / `+$970` in 2023**). On the right `rgdpna` variable, SDID shows **`+7.5%` average (`+13.6%` in 2023)**, and India’s underlying economic engine efficiency (**Total Factor Productivity, `rtfpna`**) beats its Body Double by **`+6.4%`**.
+* **Unfreezing the clock from 2023 to 2025:** Grier & Grier stopped their clock in **2023**, catching India right after COVID and right before Bangladesh’s growth stalled. Extending official **World Bank data** by just two years to **2025**, India’s cumulative growth hits **`+81.5%`**, **overtaking Bangladesh (`+79.9%`)** to rank **#4 out of 19**. India’s lead over its Body Double nearly triples in standard log matching (**`+1.9%` → `+5.6%`**), hits **`+9.0%`** in demeaned matching, and surges to **`+10.6%` average (`+23.1%` in 2025)** under SDID.
+
+> **Plain-English translation of Figure 4:** You do not even have to leave Grier & Grier’s own dataset to overturn their economic conclusion. Reading the right gauge (`rgdpna`) flips a `$1,095` loss into a `$552` gain—and letting the clock run to 2025 turns it into a clear outperformance.
+
+---
+
+## One-Glance Reader Cheat Sheet
+
+| Audit Figure | Everyday Metaphor | Grier & Grier Claim | What the Verified Data Actually Show |
+| :--- | :--- | :--- | :--- |
+| **Figure 1** (`income_waterfall`) | **The Unfair Relay Race** | `−$1,095` decade-long loss | **70.6%** is pre-Modi 2013 (`18.0%`) + one 2020 COVID year (`52.6%`); India beat its Body Double in **2021, 2022 & 2023 (`+$127`)** |
+| **Figure 2** (`income_pwt_vs_wdi`) | **Warped Scale & Loaded Dice** | Statistically proven lag | India ranks **#5/19 (`+59.9%`)** on World Bank WDI; growth-rate matching flips positive (**`+3.3%` to `+30.4%`**); zero specs hit exact `p < 0.05` |
+| **Figure 3** (`wgi_vs_vdem_reversal`) | **Red Lens vs. Inspection Team** | Across-the-board collapse & `+52%` corruption | World Bank **Gov. Effectiveness (`+0.46`)**, **Reg. Quality (`+0.24`)**, **WGI Corruption**, and **TI CPI (`36 → 39`)** all move the *opposite* way; Voice/committees genuinely declined |
+| **Figure 4** (`phase5_rgdpna_sdid_weo2025`) | **Wrong Gauge & Frozen Clock** | PWT 11.0 proves underperformance | Switching to PWT’s prescribed **`rgdpna`** flips `−$1,095` to **`+$552`** (tighter fit); **TFP `+6.4%`**; extending to **2025** puts India **#4/19 (`+81.5%`)**, overtaking Bangladesh (`+79.9%`) |
+
+Healthy democracies need tough, independent scrutiny of their economic policies and public institutions. Questioning a flawed statistical model does not mean ignoring genuine concerns over press freedom, executive accountability, or parliamentary oversight—it means insisting that serious claims about a country of 1.4 billion people rest on calibrated gauges, fair comparators, and honest math.
