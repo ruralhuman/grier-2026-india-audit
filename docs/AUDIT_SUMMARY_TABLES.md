@@ -78,3 +78,25 @@ Independent public threads raise several methodological objections that overlap 
 | **Governance category error / welfare vs. V-Dem** | Normative (keep empirical) | Delivery metrics (DBT, UPI, infrastructure) differ conceptually from liberal-democratic indices; anchor rebuttals on WGI, TI CPI, `rgdpna`, SDID, placebos, and explicit concessions. |
 
 > **Rejoinder Draft:** Valid concerns about parliamentary committee referrals and press freedom don't require overclaiming a macroeconomic or governance "double fail" — especially when the underlying data points the other way on key checks: India's 2013-2023 gap was already opening before 2014 (from `-$9.54` in 2011 to `-$197.52` in 2013), switching to PWT 11.0's prescribed `rgdpna/pop` flips the main nested-covariate specification to `+$431` (with `2013-2019` CAGRs of `5.13%` vs. `5.98%` for synthetic India), exact permutation floors (`1/N`, such as `1/19 = 0.053`) undercut `p = 0.00` rhetoric, and World Bank WGI plus Transparency International CPI (`36` to `39`) push back against a uniform corruption surge.
+## Table 7 — WJP Rule of Law Index 2026 (18-Donor External Cross-Check)
+
+> **Window & Vintage Caveat:** The WJP 2026 `Historical Data` workbook (`2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`, `18/18` donors matched) spans `2014–2026` with `2015–2026` as the balanced comparison window here. Do **not** conflate these `2015–2026` deltas with `2013–2023` WGI/TI CPI checks or Grier & Grier's `1984–2023` panel; WJP 2026 also reflects a broad global rule-of-law recession (India overall score `0.48`, rank `88/143`).
+
+| Metric | Donors | India 2015 | India 2026 | Δ India | 18-Donor Mean Δ | Diff-in-Diff |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| WJP Rule of Law Index: Overall Score (`rol_score`) | 18/18 | 0.5142 | 0.4828 | -0.0314 | -0.0397 | +0.0082 |
+| Factor 1: Constraints on Government Powers (`f_1`) | 18/18 | 0.6175 | 0.5385 | -0.0791 | -0.0689 | -0.0102 |
+| 1.1 Legislative checks (`f_1_1`) | 18/18 | 0.6950 | 0.6236 | -0.0714 | -0.0697 | -0.0017 |
+| 1.2 Judicial checks (`f_1_2`) | 18/18 | 0.7029 | 0.5840 | -0.1189 | -0.0592 | -0.0596 |
+| 1.3 Audit & review (`f_1_3`) | 18/18 | 0.5072 | 0.5084 | +0.0012 | -0.0727 | +0.0739 |
+| Factor 2: Absence of Corruption (`f_2`) | 18/18 | 0.4056 | 0.4044 | -0.0012 | -0.0347 | +0.0335 |
+| 2.1 Executive corruption (`f_2_1`) | 18/18 | 0.4095 | 0.4222 | +0.0126 | -0.0549 | +0.0676 |
+| 2.2 Judicial corruption (`f_2_2`) | 18/18 | 0.4587 | 0.4704 | +0.0117 | -0.0139 | +0.0256 |
+| Factor 3: Open Government (`f_3`) | 18/18 | 0.6313 | 0.5798 | -0.0516 | -0.0363 | -0.0153 |
+| Factor 4: Fundamental Rights (`f_4`) | 18/18 | 0.5424 | 0.4433 | -0.0991 | -0.0707 | -0.0285 |
+| Factor 7: Civil Justice (`f_7`) | 18/18 | 0.4121 | 0.4163 | +0.0042 | -0.0254 | +0.0296 |
+| 7.3 Civil justice corruption (`f_7_3`) | 18/18 | 0.4680 | 0.4678 | -0.0002 | +0.0029 | -0.0031 |
+| 7.4 Civil no gov. influence (`f_7_4`) | 18/18 | 0.6262 | 0.5579 | -0.0683 | -0.0667 | -0.0016 |
+| Factor 8: Criminal Justice (`f_8`) | 18/18 | 0.4880 | 0.3879 | -0.1001 | -0.0443 | -0.0558 |
+| 8.5 Criminal system corruption (`f_8_5`) | 18/18 | 0.5619 | 0.4552 | -0.1066 | -0.0233 | -0.0833 |
+| 8.6 Criminal no gov. influence (`f_8_6`) | 18/18 | 0.6243 | 0.5160 | -0.1083 | -0.0841 | -0.0242 |
