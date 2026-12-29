@@ -2,25 +2,144 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de)
-[![Status](https://img.shields.io/badge/Audit-Phases%201--5%20Verified-00539B.svg)](#headline-findings)
+[![Status](https://img.shields.io/badge/Audit-Phases%201--5%20Verified-00539B.svg)](#for-researchers-six-verified-headline-findings)
 
-Open-science replication repository for the independent forensic methodological re-audit of **Grier & Grier (2026)**, *"Populism in Power: Governance and Income in Modi's India"* (formerly *"Promises, Promises"*, SSRN 7248338).
+Open-science replication repository and plain-English visual guide for the independent forensic methodological re-audit of **Grier & Grier (2026)**, *"Populism in Power: Governance and Income in Modi's India"* (formerly *"Promises, Promises"*, SSRN 7248338). Companion to the [V-Dem Forensic Methodological Audit Trilogy](https://github.com/ruralhuman/vdem-v16-audit-india) and the [WGI 2026 Sovereign Audit](https://github.com/ruralhuman/wgi-sovereign-audit).
 
-Companion to the [V-Dem Forensic Methodological Audit Trilogy](https://github.com/ruralhuman/vdem-v16-audit-india) and the [WGI 2026 Sovereign Audit](https://github.com/ruralhuman/wgi-sovereign-audit).
+**Jump to:** [Plain-English Visual Guide](#plain-english-visual-guide-auditing-grier--grier-2026) · [One-Glance Cheat Sheet](#one-glance-reader-cheat-sheet) · [For Researchers: Headline Findings](#for-researchers-six-verified-headline-findings) · [Quick Start Replication](#quick-start-replication) · [Repository Structure](#repository-structure) · [Citation & License](#ai-transparency--citation)
 
-> **Epistemic Boundary & Scientific Integrity Note:** This audit finds **no evidence of data fabrication or fraud** in Grier & Grier (2026). Their primary `rgdpe/pop` series matches official Penn World Table 11.0 to four decimal places, and their Stata logs reproduce their reported tables. Our critique is strictly methodological, econometric, and cross-index: we show that their headline "double fail" narrative reverses once PWT's own prescribed growth variable (`rgdpna/pop`), modern two-way estimators (Ferman–Pinto demeaned SCM; Arkhangelsky et al. SDID), external benchmarks (World Bank WDI, World Bank WGI, Transparency International CPI), and 2024–2025 outturns are tested. We explicitly concede genuine post-2014 declines in Lok Sabha committee referrals and Voice/Expression indicators.
-
----
-
-## Plain-English Reader Guide & Core Tables
-
-* **For General Readers & Journalists:** [`docs/PLAIN_ENGLISH_EXPLAINER.md`](./docs/PLAIN_ENGLISH_EXPLAINER.md) — Metaphor-driven walkthrough of all four audit figures with editorial illustrations and a one-glance cheat sheet.
-* **For Econometricians & Referees:** [`docs/AUDIT_SUMMARY_TABLES.md`](./docs/AUDIT_SUMMARY_TABLES.md) — Complete verified Tables 1–6 across Phases 1–5.
-* **Developer Runbook:** [`REPLICATION.md`](./REPLICATION.md) — Step-by-step instructions to reproduce every JSON artifact and 300-DPI figure locally.
+> **Epistemic Boundary & Scientific Integrity Note:** This audit finds **no evidence of data fabrication or fraud** in Grier & Grier (2026). Their primary `rgdpe/pop` series matches official Penn World Table 11.0 to four decimal places, and their Stata logs reproduce their reported tables. Our critique is strictly methodological, econometric, and cross-index: their headline "double fail" narrative reverses once PWT's own prescribed growth variable (`rgdpna/pop`), modern two-way estimators (Ferman–Pinto demeaned SCM; Arkhangelsky et al. SDID), external benchmarks (World Bank WDI, World Bank WGI, Transparency International CPI), and 2024–2025 outturns are tested. We explicitly concede genuine post-2014 declines in Lok Sabha committee referrals and Voice/Expression indicators.
 
 ---
 
-## Headline Findings
+## Plain-English Visual Guide: Auditing Grier & Grier (2026)
+
+*(Standalone reader copy also archived in [`docs/PLAIN_ENGLISH_EXPLAINER.md`](./docs/PLAIN_ENGLISH_EXPLAINER.md); full econometric tables in [`docs/AUDIT_SUMMARY_TABLES.md`](./docs/AUDIT_SUMMARY_TABLES.md).)*
+
+When a viral economics paper claims India lost **$1,095 per person** and suffered a **"double fail"** in both growth and governance after 2014, most readers have no way to check the math behind the headlines. They see academic charts, Greek letters, and `p`-values, and assume the verdict is settled.
+
+This plain-English guide walks through all **four audit figures** built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
+
+---
+
+### First, What Is a "Synthetic Control"? The Patchwork Body Double
+
+![The Patchwork Body Double](./figures/illustrations/00_patchwork_body_double.jpg)
+
+We do not have a time machine to watch a parallel universe where Narendra Modi never became Prime Minister in May 2014. To guess what *would* have happened, economists use a method called **Synthetic Control**: they stitch together a **"Body Double" ("Synthetic India")** by blending a weighted cocktail of other countries whose numbers moved like India’s before 2014, and then compare real India against that Body Double from 2014 onward.
+
+That trick works **only** if four common-sense rules hold:
+1. The Body Double is stitched from credible, comparable countries.
+2. Both real India and its Body Double start the race at the same line and face the same weather.
+3. You measure both using the right instrument—not a warped ruler.
+4. You check more than one independent witness.
+
+Our four audit figures test each of those four rules one by one.
+
+---
+
+### Figure 1 — The Unfair Relay Race
+
+![The Unfair Relay Race](./figures/illustrations/01_unfair_relay_race.jpg)
+
+**What Grier & Grier claim:** By 2023, real India fell **$1,095 per person** behind Synthetic India—proof of a decade-long economic underperformance.
+
+**The everyday metaphor:** Imagine a relay race. Your runner is handed the baton in 2014 **already trailing** the ghost runner. Halfway through the race, a **freak thunderstorm** dumps torrential rain strictly onto your runner’s lane while the ghost runner’s lane stays sunny and dry. Once the rain stops, your runner **sprints faster than the ghost runner for the final three laps in a row**. Calling the final distance at the finish line a "ten-year collapse by the runner" completely hides what actually happened on the track.
+
+![Figure 1 — Anatomy of the -$1,095 Income Shortfall (2011–2023)](./figures/fig_grier_income_waterfall_2011_2023.png)
+*Figure 1 — Exact year-by-year reconstruction from Grier & Grier's `data/income_panel.csv` ([PNG](./figures/fig_grier_income_waterfall_2011_2023.png) · [Vector SVG](./figures/fig_grier_income_waterfall_2011_2023.svg) · [Generator Script](./scripts/plot_grier_income_waterfall.py)).*
+
+**What Figure 1 shows when you break their $1,095 gap down year by year:**
+* **18.0% of the gap (`−$197.52`) already existed in 2013—before Modi took office.** Because of the late-UPA economic slowdown, the Body Double was already nearly $200 ahead before voters went to the polls in May 2014. Trick Grier & Grier’s model into pretending Modi took office in **2013** (when Manmohan Singh was still Prime Minister), and their model *still* flashes a "statistically significant" `−$195` collapse (`Rank 1/19`, `p_strict = 0.000`)—like a smoke alarm that rings before anyone turns on the stove.
+* **52.6% of the gap (`−$575.93`) happened in one single lockdown year (2020).** Grier & Grier built **93.8%** of Synthetic India from just three countries: **Ethiopia (36.3%), Bangladesh (31.3%), and China (26.2%)**. In 2020, India imposed one of the strictest COVID-19 lockdowns on Earth (`−3.99%`), while Ethiopia (`+5.35%`), Bangladesh (`+6.96%`), and China (`+2.20%`) all reported *positive* growth. More than half of the entire ten-year "loss" appeared overnight during that single asymmetric shock.
+* **India beat its Body Double three years straight after COVID (`+$127.24` in 2021–2023).** Once economies reopened, India outgrew Synthetic India in 2021, 2022, and 2023.
+* **The "Year 1" optical illusion:** Modi took office on May 26, 2014, and India’s growth actually *sped up* that year (`+1.72%` to `+2.91%`). The gap only widened in 2014 because Ethiopia (`+15.6%`) and Bangladesh (`+8.9%`) posted extreme official surges—and two separate official government-appointed audits in Bangladesh later concluded that its 2014–2019 GDP numbers were systematically inflated.
+
+> **Plain-English translation of Figure 1:** **70.6%** of Grier & Grier’s headline income loss (`$773` out of `$1,095`) comes from a pre-2014 deficit they inherited plus one localized 2020 lockdown year.
+
+---
+
+### Figure 2 — A Warped Scale and Loaded Dice
+
+![A Warped Scale and Loaded Dice](./figures/illustrations/02_warped_scale_loaded_dice.jpg)
+
+**What Grier & Grier claim:** Their negative economic gap is statistically robust and proves India lagged comparable peers.
+
+**The everyday metaphor:** Suppose you try to match a 6-foot-tall athlete’s *speed* by blending a 7-foot basketball player with a 5-foot gymnast just so their *average height* equals 6 feet—and then you roll a 20-sided die and call landing on #2 "beyond a reasonable doubt." The moment you switch to comparing actual *growth rates* on an official World Bank scale, the loss vanishes and flips into a gain.
+
+![Figure 2 — Income Counterfactual Refutation: PWT 11.0 vs. World Bank WDI (2023)](./figures/fig_grier_income_pwt_vs_wdi.png)
+*Figure 2 — Exact 18-donor income pool across PWT 11.0 and World Bank WDI benchmarks ([PNG](./figures/fig_grier_income_pwt_vs_wdi.png) · [Vector SVG](./figures/fig_grier_income_pwt_vs_wdi.svg) · [Generator Script](./scripts/plot_grier_wgi_vs_vdem_reversal.py)).*
+
+**What Figure 2 shows:**
+* **India beat 14 of Grier & Grier’s own 18 peer countries.** On the **World Bank’s official WDI** real GDP per capita dataset (2013–2023), India grew **`+59.9%`**, finishing **#5 out of 19 countries**.
+* **Matching trajectories flips the sign positive.** When you apply modern **demeaned growth matching** (Ferman & Pinto, 2021—matching how fast economies grow rather than forcing rich China and poor Ethiopia to average out to India’s dollar level), India’s 2023 result flips from negative to **`+3.3%`** on Grier’s own data, **`+3.8%`** on World Bank PPP dollars, and **`+8.8%`** on World Bank constant USD.
+* **Compare apples to apples on COVID:** If you build the Body Double strictly from the **12 peer countries that also shrank during COVID-19**, India outperforms its Body Double by **`+8.7%` to `+30.4%`**.
+* **The `p`-value dice trick:** Scientists use a `p`-value to ask, *"Could this result just be random luck?"*—usually demanding less than a **5% chance** (`p < 0.05`). With 19 countries total, even finishing **#1 out of 19** has an exact random chance of `1/19 = 5.3%` (`p = 0.053`). On World Bank data, India’s `p`-values sit between **`0.25` and `0.53`**—meaning the difference is statistically indistinguishable from flipping a coin.
+
+> **Plain-English translation of Figure 2:** A finding that flips from a `−$1,095` loss to a `+3.3%` to `+30.4%` gain the moment you use World Bank data or match growth rates instead of raw dollars is a math artifact, not an economic collapse.
+
+---
+
+### Figure 3 — One Red Magnifying Glass vs. the Full Inspection Team
+
+![One Red Magnifying Glass vs. the Full Inspection Team](./figures/illustrations/03_red_lens_vs_inspection_team.jpg)
+
+**What Grier & Grier claim:** India suffered an across-the-board institutional meltdown—including a **`+52%` surge in political corruption**—based exclusively on one expert-survey dataset (**V-Dem**).
+
+**The everyday metaphor:** Imagine inspecting India’s Parliament (*Sansad Bhavan*). On the left, one small club of critics peering through a **red-tinted magnifying glass** gives the entire institution a failing grade—while grading a 1.4-billion-person federal republic against a Body Double made **74% to 90% out of Eurozone-crisis Greece**. On the right, a broader inspection team (**World Bank WGI** and **Transparency International**, pooling business surveys, risk agencies, and citizen polls) checks the exact same republic against the exact same 18 countries—and finds administrative capacity, regulatory quality, and anti-corruption controls actually **improved**. Meanwhile, someone on a ladder behind them quietly erases and redraws the old chart on the wall.
+
+![Figure 3 — Cross-Index Governance Reversal: World Bank WGI vs. Grier V-Dem (2023)](./figures/fig_grier_wgi_vs_vdem_reversal.png)
+*Figure 3 — World Bank WGI (2024 & 2026 vintages) vs. Grier & Grier V-Dem PPSYNTH proxies on the exact 18-donor governance pool ([PNG](./figures/fig_grier_wgi_vs_vdem_reversal.png) · [Vector SVG](./figures/fig_grier_wgi_vs_vdem_reversal.svg) · [Generator Script](./scripts/plot_grier_wgi_vs_vdem_reversal.py)).*
+
+**What Figure 3 shows:**
+* **State capacity moved in the *opposite* direction.** Using Grier & Grier’s exact 18 governance peers on the World Bank’s **Worldwide Governance Indicators (WGI)**, India strongly *beat* its Body Double on **Government Effectiveness (`+0.46` to `+0.51`)** and **Regulatory Quality (`+0.24` to `+0.32`)**, and stayed positive on **Political Stability (`+0.02` to `+0.45`)**.
+* **Three witnesses vs. one on corruption:** Grier & Grier’s V-Dem chart claims corruption exploded `+52%`. Yet on **World Bank Control of Corruption**, India’s own score *improved* (`+0.14` to `+0.15`), and on **Transparency International’s Corruption Perceptions Index (CPI)**, India climbed from **36 in 2013 to 39 in 2023**—beating the 18-donor pool by **`+3.1` points** (`SDID ATT`, `p = 0.474`). Nearly **two-thirds (`65.6%`)** of Grier & Grier’s corruption gap wasn't India getting worse—it was two Body Double countries (**Malaysia** and **Benin**) suddenly dropping steeply in V-Dem corruption scores after 2014.
+* **The Greece distortion:** Greece only qualified for their governance donor pool because the Eurozone debt crisis temporarily pushed it under their cutoff. Removing Greece flips **Judicial Constraints** from negative (`−0.069`) to **positive (`+0.034`)**.
+* **The eraser on the wall (retroactive vintage drift):** Between WGI 2024 and WGI 2026, the World Bank changed its math and retroactively revised India’s *already-finished* 2023 **Rule of Law** score from positive (`+0.188`) to negative (`−0.067`)—more than double the revision applied to the 18 peer countries.
+* **The honest concession (what *is* real):** Both V-Dem and World Bank **Voice & Accountability** show declines (`−0.51` in WGI 2026, though statistically insignificant at `p = 0.211`), alongside genuine drops in Indian parliamentary bills sent to committees (`60%–71%` down to `16%–28%`). Admitting what is genuinely concerning separates real debate from bad math.
+
+> **Plain-English translation of Figure 3:** India’s institutional record is a **split screen**—stronger administrative delivery alongside genuine debates over media freedom and executive checks—not the across-the-board institutional collapse Grier & Grier advertise.
+
+---
+
+### Figure 4 — The Speedometer vs. Price-Tag Gauge & Stopping the Clock Early
+
+![The Speedometer vs Price-Tag Gauge and Frozen Clock](./figures/illustrations/04_speedometer_and_frozen_clock.jpg)
+
+**What Figure 4 tests:** What happens if you keep **Grier & Grier’s exact same Penn World Table 11.0 database**, their **exact same 18 countries**, and their **exact same 1984–2023 timeline**—and simply fix two technical mistakes they made?
+
+**The everyday metaphor (two halves):**
+1. **Reading the wrong gauge in the cockpit:** Imagine judging how fast a train is accelerating by staring at a **price-tag dial** that wobbles whenever fuel prices or exchange rates bounce around, while ignoring the actual **speedometer** sitting right next to it—even though the train’s own owner’s manual has a warning sticker saying *"Use the speedometer to measure speed over time!"*
+2. **Freezing the stopwatch two laps early:** Imagine stopping a marathon clock right after your rival tripped in a puddle, two laps before the finish line—just before they surge past the competitor you were comparing them against.
+
+![Figure 4 — Phase 5 Reversal: PWT 11.0 rgdpna vs. rgdpe, TFP (rtfpna), SDID & the 2025 Endpoint Trap](./figures/fig_grier_phase5_rgdpna_sdid_weo2025.png)
+*Figure 4 — Same-dataset PWT 11.0 `rgdpna/pop` & `rtfpna` reversal, Arkhangelsky et al. (2021) SDID, and 2024–2025 World Bank WDI extension ([PNG](./figures/fig_grier_phase5_rgdpna_sdid_weo2025.png) · [Vector SVG](./figures/fig_grier_phase5_rgdpna_sdid_weo2025.svg) · [Generator Script](./scripts/plot_grier_phase5_reversal.py)).*
+
+**What Figure 4 proves directly from the numbers:**
+* **Same database, right gauge → a `+$1,648` reversal:** Inside Penn World Table 11.0, Grier & Grier grabbed **`rgdpe`** (an expenditure/price-level measure meant for comparing static living standards in one year) and mislabeled its 2021 US dollars as `"2017 PPP USD"` (`ratio = 1.0000`). PWT’s own creators explicitly instruct researchers to use **`rgdpna`** (constant national-accounts GDP) to compare growth over time. Swapping strictly from `rgdpe` to `rgdpna` inside the **exact same PWT 11.0 file** flips India’s 2023 result from a **`−$1,095` loss** to a **`+$552` gain**—while fitting pre-2014 India **23% to 37% more accurately** (`RMSPE` drops to `36.3`).
+* **Modern gold-standard math & real engine efficiency (`TFP`) both turn positive:** Even if you *keep* Grier & Grier’s wrong `rgdpe` variable, running **Synthetic Difference-in-Differences (SDID)**—published in the *American Economic Review*—flips India positive (**`+$426` average / `+$970` in 2023**). On the right `rgdpna` variable, SDID shows **`+7.5%` average (`+13.6%` in 2023)**, and India’s underlying economic engine efficiency (**Total Factor Productivity, `rtfpna`**) beats its Body Double by **`+6.4%`**.
+* **Unfreezing the clock from 2023 to 2025:** Grier & Grier stopped their clock in **2023**, catching India right after COVID and right before Bangladesh’s growth stalled. Extending official **World Bank data** by just two years to **2025**, India’s cumulative growth hits **`+81.5%`**, **overtaking Bangladesh (`+79.9%`)** to rank **#4 out of 19**. India’s lead over its Body Double nearly triples in standard log matching (**`+1.9%` → `+5.6%`**), hits **`+9.0%`** in demeaned matching, and surges to **`+10.6%` average (`+23.1%` in 2025)** under SDID.
+
+> **Plain-English translation of Figure 4:** You do not even have to leave Grier & Grier’s own dataset to overturn their economic conclusion. Reading the right gauge (`rgdpna`) flips a `$1,095` loss into a `$552` gain—and letting the clock run to 2025 turns it into a clear outperformance.
+
+---
+
+### One-Glance Reader Cheat Sheet
+
+| Audit Figure | Everyday Metaphor | Grier & Grier Claim | What the Verified Data Actually Show |
+| :--- | :--- | :--- | :--- |
+| **Figure 1** (`income_waterfall`) | **The Unfair Relay Race** | `−$1,095` decade-long loss | **70.6%** is pre-Modi 2013 (`18.0%`) + one 2020 COVID year (`52.6%`); India beat its Body Double in **2021, 2022 & 2023 (`+$127`)** |
+| **Figure 2** (`income_pwt_vs_wdi`) | **Warped Scale & Loaded Dice** | Statistically proven lag | India ranks **#5/19 (`+59.9%`)** on World Bank WDI; growth-rate matching flips positive (**`+3.3%` to `+30.4%`**); zero specs hit exact `p < 0.05` |
+| **Figure 3** (`wgi_vs_vdem_reversal`) | **Red Lens vs. Inspection Team** | Across-the-board collapse & `+52%` corruption | World Bank **Gov. Effectiveness (`+0.46`)**, **Reg. Quality (`+0.24`)**, **WGI Corruption**, and **TI CPI (`36 → 39`)** all move the *opposite* way; Voice/committees genuinely declined |
+| **Figure 4** (`phase5_rgdpna_sdid_weo2025`) | **Wrong Gauge & Frozen Clock** | PWT 11.0 proves underperformance | Switching to PWT’s prescribed **`rgdpna`** flips `−$1,095` to **`+$552`** (tighter fit); **TFP `+6.4%`**; extending to **2025** puts India **#4/19 (`+81.5%`)**, overtaking Bangladesh (`+79.9%`) |
+
+Healthy democracies need tough, independent scrutiny of their economic policies and public institutions. Questioning a flawed statistical model does not mean ignoring genuine concerns over press freedom, executive accountability, or parliamentary oversight—it means insisting that serious claims about a country of 1.4 billion people rest on calibrated gauges, fair comparators, and honest math.
+
+---
+
+## For Researchers: Six Verified Headline Findings
+
+Full econometric specification tables (Tables 1–5) are documented in [`docs/AUDIT_SUMMARY_TABLES.md`](./docs/AUDIT_SUMMARY_TABLES.md).
 
 | # | Audit Dimension | Grier & Grier (2026) Headline Claim | Verified Re-Audit Finding (Phases 1–5) |
 | :-: | :--- | :--- | :--- |
@@ -33,23 +152,9 @@ Companion to the [V-Dem Forensic Methodological Audit Trilogy](https://github.co
 
 ---
 
-## Visual Gallery (300-DPI Audit Figures)
+## Quick Start Replication
 
-### Figure 1 — Anatomy of the `−$1,095` Income Shortfall (2011–2023 Waterfall & YoY Growth)
-![Figure 1 — Income Waterfall 2011-2023](./figures/fig_grier_income_waterfall_2011_2023.png)
-
-### Figure 2 — Income Counterfactual Refutation: PWT 11.0 vs. World Bank WDI (2023)
-![Figure 2 — PWT vs WDI Income Refutation](./figures/fig_grier_income_pwt_vs_wdi.png)
-
-### Figure 3 — Cross-Index Governance Reversal: World Bank WGI (2024 & 2026) vs. Grier V-Dem
-![Figure 3 — WGI vs V-Dem Governance Reversal](./figures/fig_grier_wgi_vs_vdem_reversal.png)
-
-### Figure 4 — Phase 5 Reversal: PWT 11.0 `rgdpna` vs. `rgdpe`, TFP (`rtfpna`), SDID & the 2025 Endpoint Trap
-![Figure 4 — Phase 5 Reversal](./figures/fig_grier_phase5_rgdpna_sdid_weo2025.png)
-
----
-
-## Quick Start
+> **Full Developer Runbook:** See [`REPLICATION.md`](./REPLICATION.md) for prerequisites, external archive instructions, and SHA-256 verification commands.
 
 ```bash
 git clone https://github.com/ruralhuman/grier-2026-india-audit.git
@@ -58,16 +163,23 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# Point --grier-repo to Grier & Grier's replication folder (contains data/income_panel.csv & data/governance_panel.csv)
-python3 scripts/grier_audit_phases1_3.py --repo-dir /path/to/modi-promises-replication --out-json outputs/grier_audit_phases1_3_results.json
-python3 scripts/grier_audit_phase4_external.py --out-json outputs/grier_audit_phase4_external_results.json
-python3 scripts/grier_audit_phase4b_local_wgi.py --grier-dir /path/to/modi-promises-replication --wgi-archive /path/to/wgi/archive --out-json outputs/grier_audit_phase4b_local_wgi.json
-python3 scripts/grier_audit_phase5_sdid_external.py --repo-dir /path/to/modi-promises-replication --out-json outputs/grier_audit_phase5_results.json
+# Point GRIER_REPO to Grier & Grier's replication folder (contains data/income_panel.csv & data/governance_panel.csv)
+GRIER_REPO="/path/to/modi-promises-replication"
+WGI_ARCHIVE="/path/to/wgi-sovereign-audit/archive"
 
-# Regenerate all 4 publication figures (PNG + SVG)
-python3 scripts/plot_grier_income_waterfall.py --income-csv /path/to/modi-promises-replication/data/income_panel.csv --out-dir figures
+# 1. Run Phases 1–5 Quantitative Audits
+python3 scripts/grier_audit_phases1_3.py --repo-dir "$GRIER_REPO" --out-json outputs/grier_audit_phases1_3_results.json
+python3 scripts/grier_audit_phase4_external.py --out-json outputs/grier_audit_phase4_external_results.json
+python3 scripts/grier_audit_phase4b_local_wgi.py --grier-dir "$GRIER_REPO" --wgi-archive "$WGI_ARCHIVE" --out-json outputs/grier_audit_phase4b_local_wgi.json
+python3 scripts/grier_audit_phase5_sdid_external.py --repo-dir "$GRIER_REPO" --out-json outputs/grier_audit_phase5_results.json
+
+# 2. Regenerate All 4 Publication Figures (300-DPI PNG + Vector SVG)
+python3 scripts/plot_grier_income_waterfall.py --income-csv "$GRIER_REPO/data/income_panel.csv" --out-dir figures
 python3 scripts/plot_grier_wgi_vs_vdem_reversal.py --wgi-json outputs/grier_audit_phase4b_local_wgi.json --p13-json outputs/grier_audit_phases1_3_results.json --wdi-json outputs/grier_audit_phase4_external_results.json --out-dir figures
 python3 scripts/plot_grier_phase5_reversal.py --phase5-json outputs/grier_audit_phase5_results.json --p13-json outputs/grier_audit_phases1_3_results.json --out-dir figures
+
+# 3. Verify Cryptographic Checksums
+shasum -a 256 -c SHA256SUMS.txt
 ```
 
 ---
@@ -76,16 +188,16 @@ python3 scripts/plot_grier_phase5_reversal.py --phase5-json outputs/grier_audit_
 
 ```text
 grier-2026-india-audit/
-├── README.md                                       # Project overview, findings & Visual Gallery
+├── README.md                                       # Landing page: Plain-English Visual Guide, Findings & Replication
 ├── LICENSE                                         # CC BY-SA 4.0 license & data attributions
 ├── CITATION.cff                                    # Machine-readable citation manifest
 ├── REPLICATION.md                                  # Sequential Phases 1–5 replication runbook
 ├── SHA256SUMS.txt                                  # Tracked-artifact SHA-256 checksum manifest
 ├── requirements.txt                                # Python dependencies
-├── .gitignore                                      # Excludes .venv/, raw third-party .dta/.xlsx archives
+├── .gitignore                                      # Excludes .venv/ & raw third-party .dta/.xlsx archives
 ├── docs/
-│   ├── PLAIN_ENGLISH_EXPLAINER.md                  # Non-expert visual explainer with metaphors
-│   └── AUDIT_SUMMARY_TABLES.md                     # Core econometric tables (Tables 1–6)
+│   ├── PLAIN_ENGLISH_EXPLAINER.md                  # Standalone copy of the non-expert visual explainer
+│   └── AUDIT_SUMMARY_TABLES.md                     # Complete verified econometric tables (Tables 1–5)
 ├── scripts/
 │   ├── grier_audit_phases1_3.py                    # Phases 1–3: Income decomposition, stress tests, V-Dem & Section 4A
 │   ├── grier_audit_phase4_external.py              # Phase 4A: World Bank WDI real GDP (PPP & const USD)
@@ -132,3 +244,5 @@ This audit pipeline, econometric checks, visual explainers, and figures were dir
   note        = {Licensed under CC BY-SA 4.0}
 }
 ```
+
+Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** (see [`LICENSE`](./LICENSE)).
