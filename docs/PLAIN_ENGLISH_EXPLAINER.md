@@ -2,7 +2,7 @@
 
 When a viral economics paper claims India lost **$1,095 per person** and suffered a **"double fail"** in both growth and governance after 2014, most readers have no way to check the math behind the headlines. They see academic charts, Greek letters, and `p`-values, and assume the verdict is settled.
 
-This plain-English guide walks through the audit figures (Figures 1–4; see `README.md` for Figure 5) we built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
+This plain-English guide walks through all **six audit figures (Figures 1–6)** we built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
 
 ---
 
@@ -18,7 +18,7 @@ That trick works **only** if four common-sense rules hold:
 3. You measure both using the right instrument—not a warped ruler.
 4. You check more than one independent witness.
 
-Our four audit figures test each of those four rules one by one.
+Our six audit figures test those rules, check Grier & Grier's exact 10-predictor specification on `rgdpna/pop`, and triangulate governance with the WJP 2026 Rule of Law Index.
 
 ---
 
@@ -104,6 +104,40 @@ Our four audit figures test each of those four rules one by one.
 
 ---
 
+## Figure 5 — The Valuation Funhouse Mirror
+
+![The Valuation Funhouse Mirror](../figures/illustrations/05_valuation_funhouse_mirror.jpg)
+
+**What Figure 5 tests:** Critics often ask whether swapping `rgdpe/pop` for `rgdpna/pop` still reverses Grier & Grier's result when you preserve their **exact 10-predictor nested-V specification** (6 outcome lags plus 4 macroeconomic covariates) rather than outcome lags alone.
+
+**The everyday metaphor:** Put the exact same measurements in front of a wavy funhouse mirror (`rgdpe`, which absorbs cross-country price-level and terms-of-trade swings) and two peer countries stretch wildly upward while another shrinks. Place the exact same measurements in front of a calibrated flat mirror (`rgdpna`, constant national-accounts volume) and the distortion disappears.
+
+![Figure 5 — Phase 5B Covariate Reversal & 19-Country Valuation Wedge](../figures/fig_grier_phase5b_covariate_and_wedge.png)
+*Figure 5 — Exact 10-predictor nested-V reversal on PWT 11.0 (`-$1,070` to `+$431`) and 19-country `rgdpe% − rgdpna%` wedge decomposition ([PNG](../figures/fig_grier_phase5b_covariate_and_wedge.png) · [Vector SVG](../figures/fig_grier_phase5b_covariate_and_wedge.svg) · [Generator Script](../scripts/plot_grier_phase5b_wedge.py)).*
+
+**What Figure 5 proves directly from the numbers:**
+* **Exact 10-predictor reversal:** Keeping Grier & Grier's exact predictor recipe and swapping only from `rgdpe/pop` to `rgdpna/pop` flips the 2023 gap from **`-$1,070`** to **`+$431`** while cutting pre-2014 RMSPE from **`57.45`** to **`40.74`**.
+* **Where the gap came from:** Over 2013–2023, `rgdpe` inflated growth relative to `rgdpna` by **`+60.3 pp`** in **Ethiopia** (`36.3%` donor weight) and **`+20.6 pp`** in **Bangladesh** (`31.3%` weight), while deflating **China** (`-9.2 pp`) and leaving **India** nearly unchanged (`-0.4 pp`). Across all 19 countries, this valuation wedge correlates at **`r = 0.411`** with terms-of-trade shifts (`pl_x / pl_m`).
+
+---
+
+## Figure 6 — The Split-Screen Courthouse
+
+![The Split-Screen Courthouse](../figures/illustrations/06_split_screen_courthouse.jpg)
+
+**What Figure 6 tests:** Adding a fourth independent governance benchmark—the **World Justice Project (WJP) Rule of Law Index 2026** (`Historical Data`, `18/18` governance donors matched)—to test whether India's institutional record is a uniform collapse or a split screen, and whether removing any single donor changes the verdict.
+
+**The everyday metaphor:** Walk into a two-wing courthouse. On the left, the civil-justice and independent-audit wing is bright and orderly, anchored by an 18-block stone arch that holds firm even when any single block is pulled out. On the right, the criminal-justice wing is dim and buried under leaning towers of red-ribbon case files. Calling both wings "equally collapsed" misses what actually works and what actually needs reform.
+
+![Figure 6 — WJP Rule of Law Index 2026: 18-Donor Split Screen & Phase 6 Robustness](../figures/fig_grier_wjp2026_18donor_did_and_loo.png)
+*Figure 6 — WJP 2026 16-metric 18-donor difference-in-differences (`2015–2026`) and Phase 6 multi-window / leave-one-out stability ([PNG](../figures/fig_grier_wjp2026_18donor_did_and_loo.png) · [Vector SVG](../figures/fig_grier_wjp2026_18donor_did_and_loo.svg) · [Generator Script](../scripts/plot_grier_wjp2026_split_screen.py)).*
+
+**What Figure 6 shows:**
+* **Split-screen governance (`2015–2026`, distinct from `2013–2023` WGI/CPI):** India outperforms the 18-donor mean on **Audit & Review (`+0.0739` DiD)**, **Executive Corruption (`+0.0676`)**, **Absence of Corruption (`+0.0335`)**, **Civil Justice (`+0.0296`)**, **Judicial Corruption (`+0.0256`)**, and **Overall Rule of Law (`+0.0082`)**, while trailing on **Criminal System Corruption (`-0.0833`)**, **Judicial Checks (`-0.0596`)**, **Criminal Justice (`-0.0558`)**, and **Fundamental Rights (`-0.0285`)**.
+* **Leave-one-out stability:** Dropping any one of the 18 donors leaves India's `2015–2026` DiD strictly positive on both **Overall Rule of Law (`+0.0052` to `+0.0114`)** and **Absence of Corruption (`+0.0300` to `+0.0406`)**, with exact `1/19 = 0.0526` rank floors applying across every window.
+
+---
+
 ## One-Glance Reader Cheat Sheet
 
 | Audit Figure | Everyday Metaphor | Grier & Grier Claim | What the Verified Data Actually Show |
@@ -112,5 +146,7 @@ Our four audit figures test each of those four rules one by one.
 | **Figure 2** (`income_pwt_vs_wdi`) | **Warped Scale & Loaded Dice** | Statistically proven lag | India ranks **#5/19 (`+59.9%`)** on World Bank WDI; growth-rate matching flips positive (**`+3.3%` to `+30.4%`**); zero specs hit exact `p < 0.05` |
 | **Figure 3** (`wgi_vs_vdem_reversal`) | **Red Lens vs. Inspection Team** | Across-the-board collapse & `+52%` corruption | World Bank **Gov. Effectiveness (`+0.46`)**, **Reg. Quality (`+0.24`)**, **WGI Corruption**, and **TI CPI (`36 → 39`)** all move the *opposite* way; Voice/committees genuinely declined |
 | **Figure 4** (`phase5_rgdpna_sdid_weo2025`) | **Wrong Gauge & Frozen Clock** | PWT 11.0 proves underperformance | Switching to PWT’s prescribed **`rgdpna`** flips `−$1,095` to **`+$552`** (tighter fit); **TFP `+6.4%`**; extending to **2025** puts India **#4/19 (`+81.5%`)**, overtaking Bangladesh (`+79.9%`) |
+| **Figure 5** (`phase5b_covariate_and_wedge`) | **The Valuation Funhouse Mirror** | Exact 10-predictor SCM proves lag (`-$1,070`) | Swapping to **`rgdpna/pop`** with the *exact* 10 predictors flips 2023 to **`+$431`** (`RMSPE 40.74 vs 57.45`); ETH (`+60.3 pp`) & BGD (`+20.6 pp`) wedges drive the gap |
+| **Figure 6** (`wjp2026_18donor_did_and_loo`) | **The Split-Screen Courthouse** | Uniform institutional collapse | On **WJP 2026 (`2015–2026`, `18/18` donors)**, India leads on **Audit (`+0.0739`)**, **Exec. Corruption (`+0.0676`)**, & **Civil Justice (`+0.0296`)**, while trailing on **Criminal Justice (`-0.0558`)** & **Judicial Checks (`-0.0596`)**; 18/18 LOO checks stay positive on ROL & Corruption |
 
 Healthy democracies need tough, independent scrutiny of their economic policies and public institutions. Questioning a flawed statistical model does not mean ignoring genuine concerns over press freedom, executive accountability, or parliamentary oversight—it means insisting that serious claims about a country of 1.4 billion people rest on calibrated gauges, fair comparators, and honest math.

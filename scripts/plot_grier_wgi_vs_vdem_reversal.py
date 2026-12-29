@@ -52,7 +52,7 @@ plt.rcParams.update({
     "axes.edgecolor": "#B8CFE2",
     "axes.linewidth": 0.9,
     "pdf.fonttype": 42,
-    "svg.fonttype": "none",
+    "svg.fonttype": "path",
 })
 
 

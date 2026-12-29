@@ -65,7 +65,7 @@ plt.rcParams.update({
     "axes.edgecolor": "#B8CFE2",
     "axes.linewidth": 0.9,
     "pdf.fonttype": 42,
-    "svg.fonttype": "none",
+    "svg.fonttype": "path",
 })
 
 
@@ -297,8 +297,8 @@ def plot_income_waterfall(income_csv: Path, out_dir: Path, dpi: int = 300) -> li
     # Clean non-overlapping annotations
     ax3.annotate(
         "2014: India accelerates (+1.7% to +2.9%),\nwhile ETH (+15.6%) & BGD (+8.9%)\npull Synthetic to +6.4%",
-        xy=(2014, float(s.loc[2014, "syn_yoy"])), xytext=(2014.3, 12.1),
-        fontsize=7.5, color=TEXT, ha="left", va="center",
+        xy=(2014, float(s.loc[2014, "syn_yoy"])), xytext=(2014.5, 11.8),
+        fontsize=7.5, color=TEXT, ha="left", va="top",
         bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#B8CFE2", lw=0.8),
         arrowprops=dict(arrowstyle="->", color=SLATE, lw=0.9),
     )
@@ -319,7 +319,7 @@ def plot_income_waterfall(income_csv: Path, out_dir: Path, dpi: int = 300) -> li
     ax3.set_xticklabels([str(y)[2:] for y in years], fontsize=8.3, fontweight="bold")
     ax3.set_xlabel("Calendar Year (2011–2023)", fontsize=8.5, color=MUTED)
     ax3.set_ylabel("Real GDP/cap YoY Growth (%)", fontsize=8.5, color=MUTED)
-    ax3.set_ylim(-6.5, 16.8)
+    ax3.set_ylim(-6.5, 18.2)
     ax3.set_title("C. Annual YoY Growth: Asymmetric 2020 Drop & 2021–2023 Outperformance",
                   fontsize=9.5, fontweight="bold", color=NAVY, loc="left", pad=8)
     ax3.legend(loc="upper left", frameon=True, facecolor=BG, edgecolor="#C8DBEC", fontsize=7.6)

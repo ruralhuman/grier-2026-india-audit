@@ -1,6 +1,6 @@
 # Core Econometric Tables — Forensic Re-Audit of Grier & Grier (2026)
 
-All numbers below are verified directly against `outputs/grier_audit_phases1_3_results.json`, `outputs/grier_audit_phase4_external_results.json`, `outputs/grier_audit_phase4b_local_wgi.json`, and `outputs/grier_audit_phase5_results.json`.
+All numbers below are verified directly against `outputs/grier_audit_phases1_3_results.json`, `outputs/grier_audit_phase4_external_results.json`, `outputs/grier_audit_phase4b_local_wgi.json`, `outputs/grier_audit_phase5_results.json`, `outputs/grier_audit_phase5b_pwt11_referee_check.json`, `outputs/pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv`, `outputs/grier_audit_wjp_rule_of_law.json`, and `outputs/grier_audit_phase6_extensions.json`.
 
 ## Table 1 — Temporal Decomposition of Grier & Grier's Headline PWT Income Gap (`−$1,095.49`)
 

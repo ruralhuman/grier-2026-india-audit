@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this forensic audit repository, scripts, tables, or visual explainers, please cite it as below."
 type: software
 title: "Beyond Level-Anchored Synthetics and Uncalibrated Expert Silos: A Forensic Methodological Re-Audit of Grier & Grier (2026) on India's Growth and Governance (1984–2025)"
-version: "1.0.0"
+version: "1.2.0"
 date-released: "2026-12-29"
 license: "CC-BY-SA-4.0"
 repository-code: "https://github.com/ruralhuman/grier-2026-india-audit"
@@ -15,6 +15,7 @@ keywords:
   - "v-dem"
   - "india"
   - "econometrics"
+  - "wjp-rule-of-law"
   - "open-science"
 authors:
   - family-names: "Kumar"

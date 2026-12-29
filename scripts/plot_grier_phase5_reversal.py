@@ -59,7 +59,7 @@ plt.rcParams.update({
     "axes.edgecolor": "#B8CFE2",
     "axes.linewidth": 0.9,
     "pdf.fonttype": 42,
-    "svg.fonttype": "none",
+    "svg.fonttype": "path",
 })
 
 
@@ -261,6 +261,7 @@ def plot_phase5_reversal(
         fontsize=9.3, fontweight="bold", color=NAVY, loc="left", pad=8,
     )
     ax2.legend(loc="lower left", ncol=2, frameon=True, facecolor=BG, edgecolor="#C8DBEC", fontsize=7.3)
+    ax2.set_ylim(len(b_rows) + 0.85, -0.65)
 
     # =========================================================================
     # PANEL C: THE 2024–2025 ENDPOINT TRAP (WDI CONSTANT 2021 PPP $)
