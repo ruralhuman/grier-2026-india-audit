@@ -22,7 +22,7 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 
 ---
 
-## Figure 1: The Unfair Relay Race
+## Figure 1 — The Unfair Relay Race
 
 ![The Unfair Relay Race](../figures/illustrations/01_unfair_relay_race.jpg)
 
@@ -31,6 +31,7 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 **The everyday metaphor:** Imagine a relay race. Your runner is handed the baton in 2014 **already trailing** the ghost runner. Halfway through the race, a **freak thunderstorm** dumps torrential rain strictly onto your runner’s lane while the ghost runner’s lane stays sunny and dry. Once the rain stops, your runner **sprints faster than the ghost runner for the final three laps in a row**. Calling the final distance at the finish line a "ten-year collapse by the runner" completely hides what actually happened on the track.
 
 ![Figure 1 — Income Waterfall 2011–2023](../figures/fig_grier_income_waterfall_2011_2023.png)
+*Figure 1 — Exact year-by-year reconstruction from Grier & Grier's `data/income_panel.csv` ([PNG](../figures/fig_grier_income_waterfall_2011_2023.png) · [Vector SVG](../figures/fig_grier_income_waterfall_2011_2023.svg) · [Generator Script](../scripts/plot_grier_income_waterfall.py)).*
 
 **What Figure 1 shows when you break their $1,095 gap down year by year:**
 * **18.0% of the gap (`−$197.52`) already existed in 2013—before Modi took office.** Because of the late-UPA economic slowdown, the Body Double was already nearly $200 ahead before voters went to the polls in May 2014. Trick Grier & Grier’s model into pretending Modi took office in **2013** (when Manmohan Singh was still Prime Minister), and their model *still* flashes a "statistically significant" `−$195` collapse—like a smoke alarm that rings before anyone turns on the stove.
@@ -42,7 +43,7 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 
 ---
 
-## Figure 2: A Warped Scale and Loaded Dice
+## Figure 2 — A Warped Scale and Loaded Dice
 
 ![A Warped Scale and Loaded Dice](../figures/illustrations/02_warped_scale_loaded_dice.jpg)
 
@@ -51,6 +52,7 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 **The everyday metaphor:** Suppose you try to match a 6-foot-tall athlete’s *speed* by blending a 7-foot basketball player with a 5-foot gymnast just so their *average height* equals 6 feet—and then you roll a 20-sided die and call landing on #2 "beyond a reasonable doubt." The moment you switch to comparing actual *growth rates* on an official World Bank scale, the loss vanishes and flips into a gain.
 
 ![Figure 2 — PWT 11.0 vs World Bank WDI](../figures/fig_grier_income_pwt_vs_wdi.png)
+*Figure 2 — Exact 18-donor income pool across PWT 11.0 and World Bank WDI benchmarks ([PNG](../figures/fig_grier_income_pwt_vs_wdi.png) · [Vector SVG](../figures/fig_grier_income_pwt_vs_wdi.svg) · [Generator Script](../scripts/plot_grier_wgi_vs_vdem_reversal.py)).*
 
 **What Figure 2 shows:**
 * **India beat 14 of Grier & Grier’s own 18 peer countries.** On the **World Bank’s official WDI** real GDP per capita dataset (2013–2023), India grew **`+59.9%`**, finishing **#5 out of 19 countries**.
@@ -62,19 +64,20 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 
 ---
 
-## Figure 3: One Red Magnifying Glass vs. the Full Inspection Team
+## Figure 3 — One Red Magnifying Glass vs. the Full Inspection Team
 
 ![One Red Magnifying Glass vs. the Full Inspection Team](../figures/illustrations/03_red_lens_vs_inspection_team.jpg)
 
 **What Grier & Grier claim:** India suffered an across-the-board institutional meltdown—including a **`+52%` surge in political corruption**—based exclusively on one expert-survey dataset (**V-Dem**).
 
-**The everyday metaphor:** Imagine inspecting India’s Parliament (*Sansad Bhavan*). On the left, one small club of critics peering through a **red-tinted magnifying glass** gives the entire institution a failing grade—while grading a 1.4-billion-person federal republic against a Body Double made **74% to 90% out of Eurozone-crisis Greece**. On the right, a broader inspection team (**World Bank WGI** and **Transparency International**, pooling business surveys, risk agencies, and citizen polls) checks the exact same republic against the exact same 18 countries—and finds the plumbing, administration, and anti-corruption controls actually **improved**. Meanwhile, someone on a ladder behind them quietly erases and redraws the old chart on the wall.
+**The everyday metaphor:** Imagine inspecting India’s Parliament (*Sansad Bhavan*). On the left, one small club of critics peering through a **red-tinted magnifying glass** gives the entire institution a failing grade—while grading a 1.4-billion-person federal republic against a Body Double made **74% to 90% out of Eurozone-crisis Greece**. On the right, a broader inspection team (**World Bank WGI** and **Transparency International**, pooling business surveys, risk agencies, and citizen polls) checks the exact same republic against the exact same 18 countries—and finds administrative capacity, regulatory quality, and anti-corruption controls actually **improved**. Meanwhile, someone on a ladder behind them quietly erases and redraws the old chart on the wall.
 
 ![Figure 3 — WGI vs V-Dem Governance Reversal](../figures/fig_grier_wgi_vs_vdem_reversal.png)
+*Figure 3 — World Bank WGI (2024 & 2026 vintages) vs. Grier & Grier V-Dem PPSYNTH proxies on the exact 18-donor governance pool ([PNG](../figures/fig_grier_wgi_vs_vdem_reversal.png) · [Vector SVG](../figures/fig_grier_wgi_vs_vdem_reversal.svg) · [Generator Script](../scripts/plot_grier_wgi_vs_vdem_reversal.py)).*
 
 **What Figure 3 shows:**
 * **State capacity moved in the *opposite* direction.** Using Grier & Grier’s exact 18 governance peers on the World Bank’s **Worldwide Governance Indicators (WGI)**, India strongly *beat* its Body Double on **Government Effectiveness (`+0.46` to `+0.51`)** and **Regulatory Quality (`+0.24` to `+0.32`)**, and stayed positive on **Political Stability (`+0.02` to `+0.45`)**.
-* **Three witnesses vs. one on corruption:** Grier & Grier’s V-Dem chart claims corruption exploded `+52%`. Yet on **World Bank Control of Corruption**, India’s own score *improved* (`+0.14` to `+0.15`), and on **Transparency International’s Corruption Perceptions Index (CPI)**, India climbed from **36 in 2013 to 39 in 2023**—beating the 18-donor pool by **`+3.1` points**. Nearly **two-thirds (`65.6%`)** of Grier & Grier’s corruption gap wasn't India getting worse—it was two Body Double countries (**Malaysia** and **Benin**) suddenly dropping steeply in V-Dem corruption scores after 2014.
+* **Three witnesses vs. one on corruption:** Grier & Grier’s V-Dem chart claims corruption exploded `+52%`. Yet on **World Bank Control of Corruption**, India’s own score *improved* (`+0.14` to `+0.15`), and on **Transparency International’s Corruption Perceptions Index (CPI)**, India climbed from **36 in 2013 to 39 in 2023**—beating the 18-donor pool by **`+3.1` points** (`SDID ATT`, `p = 0.474`). Nearly **two-thirds (`65.6%`)** of Grier & Grier’s corruption gap wasn't India getting worse—it was two Body Double countries (**Malaysia** and **Benin**) suddenly dropping steeply in V-Dem corruption scores after 2014.
 * **The Greece distortion:** Greece only qualified for their governance donor pool because the Eurozone debt crisis temporarily pushed it under their cutoff. Removing Greece flips **Judicial Constraints** from negative (`−0.069`) to **positive (`+0.034`)**.
 * **The eraser on the wall (retroactive vintage drift):** Between WGI 2024 and WGI 2026, the World Bank changed its math and retroactively revised India’s *already-finished* 2023 **Rule of Law** score from positive (`+0.188`) to negative (`−0.067`)—more than double the revision applied to the 18 peer countries.
 * **The honest concession (what *is* real):** Both V-Dem and World Bank **Voice & Accountability** show declines (`−0.51` in WGI 2026, though statistically insignificant at `p = 0.211`), alongside genuine drops in Indian parliamentary bills sent to committees (`60%–71%` down to `16%–28%`). Admitting what is genuinely concerning separates real debate from bad math.
@@ -83,7 +86,7 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 
 ---
 
-## Figure 4: The Speedometer vs. Price-Tag Gauge & Stopping the Clock Early
+## Figure 4 — The Speedometer vs. Price-Tag Gauge & Stopping the Clock Early
 
 ![The Speedometer vs Price-Tag Gauge and Frozen Clock](../figures/illustrations/04_speedometer_and_frozen_clock.jpg)
 
@@ -94,6 +97,7 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 2. **Freezing the stopwatch two laps early:** Imagine stopping a marathon clock right after your rival tripped in a puddle, two laps before the finish line—just before they surge past the competitor you were comparing them against.
 
 ![Figure 4 — Phase 5 Reversal: PWT rgdpna, TFP, SDID & WDI 2025](../figures/fig_grier_phase5_rgdpna_sdid_weo2025.png)
+*Figure 4 — Same-dataset PWT 11.0 `rgdpna/pop` & `rtfpna` reversal, Arkhangelsky et al. (2021) SDID, and 2024–2025 World Bank WDI extension ([PNG](../figures/fig_grier_phase5_rgdpna_sdid_weo2025.png) · [Vector SVG](../figures/fig_grier_phase5_rgdpna_sdid_weo2025.svg) · [Generator Script](../scripts/plot_grier_phase5_reversal.py)).*
 
 **What Figure 4 proves directly from the numbers:**
 * **Same database, right gauge → a `+$1,648` reversal:** Inside Penn World Table 11.0, Grier & Grier grabbed **`rgdpe`** (an expenditure/price-level measure meant for comparing static living standards in one year) and mislabeled its 2021 US dollars as `"2017 PPP USD"` (`ratio = 1.0000`). PWT’s own creators explicitly instruct researchers to use **`rgdpna`** (constant national-accounts GDP) to compare growth over time. Swapping strictly from `rgdpe` to `rgdpna` inside the **exact same PWT 11.0 file** flips India’s 2023 result from a **`−$1,095` loss** to a **`+$552` gain**—while fitting pre-2014 India **23% to 37% more accurately** (`RMSPE` drops to `36.3`).
@@ -135,8 +139,6 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 **What Figure 6 shows:**
 * **Split-screen governance (`2015–2026`, distinct from `2013–2023` WGI/CPI):** India outperforms the 18-donor mean on **Audit & Review (`+0.0739` DiD)**, **Executive Corruption (`+0.0676`)**, **Absence of Corruption (`+0.0335`)**, **Civil Justice (`+0.0296`)**, **Judicial Corruption (`+0.0256`)**, and **Overall Rule of Law (`+0.0082`)**, while trailing on **Criminal System Corruption (`-0.0833`)**, **Judicial Checks (`-0.0596`)**, **Criminal Justice (`-0.0558`)**, and **Fundamental Rights (`-0.0285`)**.
 * **Leave-one-out stability:** Dropping any one of the 18 donors leaves India's `2015–2026` DiD strictly positive on both **Overall Rule of Law (`+0.0052` to `+0.0114`)** and **Absence of Corruption (`+0.0300` to `+0.0406`)**, with exact `1/19 = 0.0526` rank floors applying across every window.
-
----
 
 ---
 

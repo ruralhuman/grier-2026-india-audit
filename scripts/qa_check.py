@@ -17,6 +17,7 @@ md_files = [
     ROOT / "REPLICATION.md",
     ROOT / "docs/PLAIN_ENGLISH_EXPLAINER.md",
     ROOT / "docs/AUDIT_SUMMARY_TABLES.md",
+    ROOT / "docs/GRIER_2026_FORENSIC_REAUDIT_COUNTERPAPER.md",
     ROOT / "archive/SOURCES.md",
 ]
 

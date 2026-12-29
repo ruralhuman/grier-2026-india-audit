@@ -156,6 +156,26 @@ Our seven audit figures test those rules, check Grier & Grier's exact 10-predict
 * **Split-screen governance (`2015–2026`, distinct from `2013–2023` WGI/CPI):** India outperforms the 18-donor mean on **Audit & Review (`+0.0739` DiD)**, **Executive Corruption (`+0.0676`)**, **Absence of Corruption (`+0.0335`)**, **Civil Justice (`+0.0296`)**, **Judicial Corruption (`+0.0256`)**, and **Overall Rule of Law (`+0.0082`)**, while trailing on **Criminal System Corruption (`-0.0833`)**, **Judicial Checks (`-0.0596`)**, **Criminal Justice (`-0.0558`)**, and **Fundamental Rights (`-0.0285`)**.
 * **Leave-one-out stability:** Dropping any one of the 18 donors leaves India's `2015–2026` DiD strictly positive on both **Overall Rule of Law (`+0.0052` to `+0.0114`)** and **Absence of Corruption (`+0.0300` to `+0.0406`)**, with exact `1/19 = 0.0526` rank floors applying across every window.
 
+---
+
+### Figure 7 — The Valuation Prism & The False-Alarm Bell
+
+![The Valuation Prism and The False-Alarm Bell](./figures/illustrations/07_valuation_prism_and_false_alarm.jpg)
+
+**What Figure 7 tests:** Two final referee questions from Phases 5B and 6: (1) visually, how sharply does PWT's expenditure-PPP measure (`rgdpe`) bend donor growth away from real national-accounts growth (`rgdpna`), and (2) does Grier & Grier's exact 10-predictor nested-V recipe pass leave-one-out donor drops and a **2004 UPA in-time placebo**?
+
+**The everyday metaphor:** Shine one steady beam of real economic growth through a glass valuation prism (`rgdpe`), and relative price shifts refract Ethiopia (`+60.3 pp`) and Bangladesh (`+20.6 pp`) wildly upward while India passes straight through (`-0.4 pp`). Next door, test the same synthetic-control smoke alarm on a quiet, unlit stove—the **2004–2013 Manmohan Singh decade**, ten years before Modi entered office—and the alarm still screams at full volume (`-$788`, rank `2/19`, `p_strict = 0.056`).
+
+![Figure 7 — PWT 11.0 Valuation Prism & Phase 5B LOO / 2004 Placebo Stress Test](./figures/fig_grier_phase5b_6_prism_and_placebo.png)
+*Figure 7 — 19-country `rgdpna` vs. `rgdpe` growth prism (2013–2023) alongside Phase 5B nested-V leave-one-out checks and the 2004 UPA in-time placebo ([PNG](./figures/fig_grier_phase5b_6_prism_and_placebo.png) · [Vector SVG](./figures/fig_grier_phase5b_6_prism_and_placebo.svg) · [Generator Script](./scripts/plot_grier_phase5b_6_prism_and_placebo.py)).*
+
+**What Figure 7 proves directly from the JSON ledger:**
+* **India rises from `#6` to `#4` in real growth:** On `rgdpna` (`2013–2023`), India grows **`+59.8%`** (virtually identical to its `+59.4%` `rgdpe` figure), tying Ethiopia's real **`+59.8%`** once Ethiopia's `+60.3 pp` valuation inflation is removed.
+* **Nested-V ignores the 4 macro covariates:** Grier & Grier's own nested optimizer assigns only **`0.05%`** combined V-weight to `csh_g`, `hc`, `csh_x`, and `csh_i` (`0.09%` on `rgdpna`), placing **`>99.9%`** of weight on the 6 outcome lags.
+* **LOO & 2004 false-alarm placebo:** On `rgdpna/pop`, dropping Pakistan (`+$816`), Bangladesh (`+$641`), or China (`+$470`) strengthens India's lead; dropping Ethiopia yields `-$25` (`+$57` net of its `-$81` pre-2014 gap); log nested-V yields **`+5.9%`** (`p_exact = 0.474`); and running the exact spec on **2004–2013 (UPA era)** triggers a **`-$788`** false alarm at the exact same **`rank 2/19`** (`p_strict = 0.056`, `p_exact = 0.105`) as Grier's Modi headline.
+
+---
+
 ## One-Glance Reader Cheat Sheet
 
 | Audit Figure | Everyday Metaphor | Grier & Grier Claim | What the Verified Data Actually Show |
@@ -222,7 +242,7 @@ pip install -r requirements.txt
 GRIER_REPO="/path/to/modi-promises-replication"
 WGI_ARCHIVE="/path/to/wgi-sovereign-audit/archive"
 
-# 1. Run Phases 1–5 Quantitative Audits
+# 1. Run Phases 1–6 & WJP 2026 Quantitative Audits
 python3 scripts/grier_audit_phases1_3.py --repo-dir "$GRIER_REPO" --out-json outputs/grier_audit_phases1_3_results.json
 python3 scripts/grier_audit_phase4_external.py --out-json outputs/grier_audit_phase4_external_results.json
 python3 scripts/grier_audit_phase4b_local_wgi.py --grier-dir "$GRIER_REPO" --wgi-archive "$WGI_ARCHIVE" --out-json outputs/grier_audit_phase4b_local_wgi.json
@@ -252,12 +272,15 @@ grier-2026-india-audit/
 ├── README.md                                       # Landing page: Plain-English Visual Guide, Findings & Replication
 ├── LICENSE                                         # CC BY-SA 4.0 license & data attributions
 ├── CITATION.cff                                    # Machine-readable citation manifest
-├── REPLICATION.md                                  # Sequential Phases 1–5 replication runbook
+├── REPLICATION.md                                  # Sequential Phases 1–6 + WJP 2026 replication runbook
 ├── SHA256SUMS.txt                                  # Tracked-artifact SHA-256 checksum manifest
 ├── requirements.txt                                # Python dependencies
 ├── .gitignore                                      # Excludes .venv/ & raw third-party .dta/.xlsx archives
 ├── docs/
+│   ├── GRIER_2026_FORENSIC_REAUDIT_COUNTERPAPER.md # Formal academic counter-paper + illustrated guide + appendix
+│   ├── Grier_2026_Forensic_ReAudit_CounterPaper_mutursprache-v1.2.pdf
 │   ├── PLAIN_ENGLISH_EXPLAINER.md                  # Standalone copy of the non-expert visual explainer
+│   ├── Grier_2026_Plain_English_Explainer_mutursprache-v1.2.pdf
 │   └── AUDIT_SUMMARY_TABLES.md                     # Complete verified econometric tables (Tables 1–8)
 ├── scripts/
 │   ├── grier_audit_phases1_3.py                    # Phases 1–3: Income decomposition, stress tests, V-Dem & Section 4A
@@ -273,6 +296,7 @@ grier-2026-india-audit/
 │   ├── plot_grier_wjp2026_split_screen.py          # Figure 6 generator (PNG + SVG)
 │   ├── plot_grier_phase5b_6_prism_and_placebo.py   # Figure 7 generator (PNG + SVG)
 │   ├── grier_audit_phase6_referee_extensions.py  # Phase 6: WJP LOO/window sensitivity & PWT wedge diagnostics
+│   ├── build_publication_pdfs.py                   # Publication PDF renderer (mutursprache WeasyPrint house style)
 │   └── qa_check.py                                 # Pre-submission link, title & path-leak QA
 ├── outputs/
 │   ├── grier_audit_phases1_3_results.json

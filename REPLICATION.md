@@ -35,7 +35,7 @@ python3 scripts/grier_audit_phase4b_local_wgi.py --grier-dir "$GRIER_REPO" --wgi
 # Phase 5: Arkhangelsky et al. SDID, 2011–13 in-time placebos, No-Greece, WDI-2025, TI CPI & PWT 11.0 rgdpna/rtfpna
 python3 scripts/grier_audit_phase5_sdid_external.py --repo-dir "$GRIER_REPO" --out-json outputs/grier_audit_phase5_results.json
 
-# Phase 5B, WJP 2026 & Phase 6 (must run before Figures 5 & 6)
+# Phase 5B, WJP 2026 & Phase 6 (must run before Figures 5–7)
 python3 scripts/grier_audit_phase5b_pwt11_referee_check.py --pwt-file archive/pwt-11.0/pwt110.xlsx --out-json outputs/grier_audit_phase5b_pwt11_referee_check.json --out-csv outputs/pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv
 python3 scripts/grier_audit_wjp_rule_of_law.py --wjp-file archive/wjp-2026/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx --out-json outputs/grier_audit_wjp_rule_of_law.json
 python3 scripts/grier_audit_phase6_referee_extensions.py
@@ -47,6 +47,9 @@ python3 scripts/plot_grier_phase5_reversal.py --phase5-json outputs/grier_audit_
 python3 scripts/plot_grier_phase5b_wedge.py
 python3 scripts/plot_grier_wjp2026_split_screen.py
 python3 scripts/plot_grier_phase5b_6_prism_and_placebo.py
+
+# Optional: Render Publication-Grade PDFs (requires markdown & weasyprint)
+python3 scripts/build_publication_pdfs.py
 
 # Refresh cryptographic SHA-256 manifest
 find scripts outputs figures docs LICENSE README.md REPLICATION.md CITATION.cff requirements.txt \
