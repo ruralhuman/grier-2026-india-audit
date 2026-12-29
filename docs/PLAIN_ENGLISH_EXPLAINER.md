@@ -2,7 +2,7 @@
 
 When a viral economics paper claims India lost **$1,095 per person** and suffered a **"double fail"** in both growth and governance after 2014, most readers have no way to check the math behind the headlines. They see academic charts, Greek letters, and `p`-values, and assume the verdict is settled.
 
-This plain-English guide walks through all **four audit figures** we built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
+This plain-English guide walks through the audit figures (Figures 1–4; see `README.md` for Figure 5) we built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
 
 ---
 
@@ -68,7 +68,7 @@ Our four audit figures test each of those four rules one by one.
 
 **What Grier & Grier claim:** India suffered an across-the-board institutional meltdown—including a **`+52%` surge in political corruption**—based exclusively on one expert-survey dataset (**V-Dem**).
 
-**The everyday metaphor:** Imagine inspecting India’s Parliament (*Sansad Bhavan*). On the left, one small club of critics peering through a **red-tinted magnifying glass** gives the entire institution a failing grade—while grading a 1.4-billion-person federal republic against a Body Double made **74% to 90% out of Eurozone-crisis Greece**. On the right, a broader inspection team (**World Bank WGI** and **Transparency International**, pooling business surveys, risk agencies, and citizen polls) checks the exact same building against the exact same 18 countries—and finds the plumbing, administration, and anti-corruption controls actually **improved**. Meanwhile, someone on a ladder behind them quietly erases and redraws the old chart on the wall.
+**The everyday metaphor:** Imagine inspecting India’s Parliament (*Sansad Bhavan*). On the left, one small club of critics peering through a **red-tinted magnifying glass** gives the entire institution a failing grade—while grading a 1.4-billion-person federal republic against a Body Double made **74% to 90% out of Eurozone-crisis Greece**. On the right, a broader inspection team (**World Bank WGI** and **Transparency International**, pooling business surveys, risk agencies, and citizen polls) checks the exact same republic against the exact same 18 countries—and finds the plumbing, administration, and anti-corruption controls actually **improved**. Meanwhile, someone on a ladder behind them quietly erases and redraws the old chart on the wall.
 
 ![Figure 3 — WGI vs V-Dem Governance Reversal](../figures/fig_grier_wgi_vs_vdem_reversal.png)
 

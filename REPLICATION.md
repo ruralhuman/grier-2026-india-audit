@@ -1,10 +1,11 @@
+# Replication Runbook — Grier & Grier (2026) Forensic Re-Audit
+
 ## Step 0 — Stage & Verify External Archives
 
 1. Place third-party files under `archive/` (see `archive/SOURCES.md`), including `pwt110.dta` (or `archive/pwt-11.0/pwt110.xlsx`), `archive/wjp-2026/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`, WJP 2026 PDFs, and local WDI/CPI caches.
 2. Generate local archive checksums: `find archive -type f ! -name 'CHECKSUMS.sha256' ! -name 'SOURCES.md' ! -name '.DS_Store' | sort | xargs shasum -a 256 > archive/CHECKSUMS.sha256`
 3. Verify: `shasum -a 256 -c archive/CHECKSUMS.sha256`
 
-# Replication Runbook — Grier & Grier (2026) Forensic Re-Audit
 
 ## Prerequisites
 - Python 3.10+ (`numpy`, `pandas`, `scipy`, `matplotlib`, `openpyxl`)

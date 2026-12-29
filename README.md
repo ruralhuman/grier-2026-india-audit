@@ -18,7 +18,7 @@ Open-science replication repository and plain-English visual guide for the indep
 
 When a viral economics paper claims India lost **$1,095 per person** and suffered a **"double fail"** in both growth and governance after 2014, most readers have no way to check the math behind the headlines. They see academic charts, Greek letters, and `p`-values, and assume the verdict is settled.
 
-This plain-English guide walks through all **four audit figures** built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
+This plain-English guide walks through the audit figures (Figures 1–5) built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
 
 ---
 
@@ -143,7 +143,7 @@ Healthy democracies need tough, independent scrutiny of their economic policies 
 
 ## For Researchers: Six Verified Headline Findings
 
-Full econometric specification tables (Tables 1–5) are documented in [`docs/AUDIT_SUMMARY_TABLES.md`](./docs/AUDIT_SUMMARY_TABLES.md).
+Full econometric specification tables (Tables 1–7) are documented in [`docs/AUDIT_SUMMARY_TABLES.md`](./docs/AUDIT_SUMMARY_TABLES.md).
 
 | # | Audit Dimension | Grier & Grier (2026) Headline Claim | Verified Re-Audit Finding (Phases 1–5) |
 | :-: | :--- | :--- | :--- |
@@ -195,7 +195,7 @@ python3 scripts/grier_audit_phase4_external.py --out-json outputs/grier_audit_ph
 python3 scripts/grier_audit_phase4b_local_wgi.py --grier-dir "$GRIER_REPO" --wgi-archive "$WGI_ARCHIVE" --out-json outputs/grier_audit_phase4b_local_wgi.json
 python3 scripts/grier_audit_phase5_sdid_external.py --repo-dir "$GRIER_REPO" --out-json outputs/grier_audit_phase5_results.json
 
-# 2. Regenerate All 4 Publication Figures (300-DPI PNG + Vector SVG)
+# 2. Regenerate Publication Figures (Figures 1–4; see scripts/plot_grier_phase5b_wedge.py for Figure 5) (300-DPI PNG + Vector SVG)
 python3 scripts/plot_grier_income_waterfall.py --income-csv "$GRIER_REPO/data/income_panel.csv" --out-dir figures
 python3 scripts/plot_grier_wgi_vs_vdem_reversal.py --wgi-json outputs/grier_audit_phase4b_local_wgi.json --p13-json outputs/grier_audit_phases1_3_results.json --wdi-json outputs/grier_audit_phase4_external_results.json --out-dir figures
 python3 scripts/plot_grier_phase5_reversal.py --phase5-json outputs/grier_audit_phase5_results.json --p13-json outputs/grier_audit_phases1_3_results.json --out-dir figures
@@ -219,24 +219,30 @@ grier-2026-india-audit/
 ├── .gitignore                                      # Excludes .venv/ & raw third-party .dta/.xlsx archives
 ├── docs/
 │   ├── PLAIN_ENGLISH_EXPLAINER.md                  # Standalone copy of the non-expert visual explainer
-│   └── AUDIT_SUMMARY_TABLES.md                     # Complete verified econometric tables (Tables 1–5)
+│   └── AUDIT_SUMMARY_TABLES.md                     # Complete verified econometric tables (Tables 1–7)
 ├── scripts/
 │   ├── grier_audit_phases1_3.py                    # Phases 1–3: Income decomposition, stress tests, V-Dem & Section 4A
 │   ├── grier_audit_phase4_external.py              # Phase 4A: World Bank WDI real GDP (PPP & const USD)
 │   ├── grier_audit_phase4b_local_wgi.py            # Phase 4B: Local WGI 2024 & WGI 2026 cross-index & vintage audit
 │   ├── grier_audit_phase5_sdid_external.py         # Phase 5: SDID, 2011–13 placebos, No-Greece, PWT 11.0 rgdpna/rtfpna, WDI 2025, TI CPI
+│   ├── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
+│   ├── grier_audit_wjp_rule_of_law.py              # WJP 2026: 18-donor Rule of Law DiD check (2015–2026)
 │   ├── plot_grier_income_waterfall.py              # Figure 1 generator (PNG + SVG)
 │   ├── plot_grier_wgi_vs_vdem_reversal.py          # Figures 2 & 3 generator (PNG + SVG)
-│   └── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
-│   └──│   ├── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
-│   └── grier_audit_wjp_rule_of_law.py              # WJP 2026: 18-donor Rule of Law DiD check (2015–2026)
-│   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
-│   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
+│   ├── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
+│   ├── plot_grier_phase5b_wedge.py                 # Figure 5 generator (PNG + SVG)
+│   └── qa_check.py                                 # Pre-submission link, title & path-leak QA
 ├── outputs/
 │   ├── grier_audit_phases1_3_results.json
 │   ├── grier_audit_phase4_external_results.json
 │   ├── grier_audit_phase4b_local_wgi.json
 │   ├── grier_audit_phase5_results.json
+│   ├── grier_audit_phase5b_pwt11_referee_check.json
+│   ├── pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv
+│   └── grier_audit_wjp_rule_of_law.json
+├── archive/
+│   ├── SOURCES.md                                  # External archive provenance (binaries gitignored)
+│   └── CHECKSUMS.sha256                              # Local archive SHA-256 manifest
 └── figures/
     ├── fig_grier_income_waterfall_2011_2023.{png,svg}
     ├── fig_grier_income_pwt_vs_wdi.{png,svg}
