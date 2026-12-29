@@ -18,7 +18,7 @@ Open-science replication repository and plain-English visual guide for the indep
 
 When a viral economics paper claims India lost **$1,095 per person** and suffered a **"double fail"** in both growth and governance after 2014, most readers have no way to check the math behind the headlines. They see academic charts, Greek letters, and `p`-values, and assume the verdict is settled.
 
-This plain-English guide walks through all **six audit figures (Figures 1–6)** built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
+This plain-English guide walks through all **seven audit figures (Figures 1–7)** built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
 
 ---
 
@@ -34,7 +34,7 @@ That trick works **only** if four common-sense rules hold:
 3. You measure both using the right instrument—not a warped ruler.
 4. You check more than one independent witness.
 
-Our six audit figures test those rules, check Grier & Grier's exact 10-predictor specification on `rgdpna/pop`, and triangulate governance with the WJP 2026 Rule of Law Index.
+Our seven audit figures test those rules, check Grier & Grier's exact 10-predictor specification on `rgdpna/pop`, and triangulate governance with the WJP 2026 Rule of Law Index.
 
 ---
 
@@ -166,6 +166,7 @@ Our six audit figures test those rules, check Grier & Grier's exact 10-predictor
 | **Figure 4** (`phase5_rgdpna_sdid_weo2025`) | **Wrong Gauge & Frozen Clock** | PWT 11.0 proves underperformance | Switching to PWT’s prescribed **`rgdpna`** flips `−$1,095` to **`+$552`** (tighter fit); **TFP `+6.4%`**; extending to **2025** puts India **#4/19 (`+81.5%`)**, overtaking Bangladesh (`+79.9%`) |
 | **Figure 5** (`phase5b_covariate_and_wedge`) | **The Valuation Funhouse Mirror** | Exact 10-predictor SCM proves lag (`-$1,070`) | Swapping to **`rgdpna/pop`** with the *exact* 10 predictors flips 2023 to **`+$431`** (`RMSPE 40.74 vs 57.45`); ETH (`+60.3 pp`) & BGD (`+20.6 pp`) wedges drive the gap |
 | **Figure 6** (`wjp2026_18donor_did_and_loo`) | **The Split-Screen Courthouse** | Uniform institutional collapse | On **WJP 2026 (`2015–2026`, `18/18` donors)**, India leads on **Audit (`+0.0739`)**, **Exec. Corruption (`+0.0676`)**, & **Civil Justice (`+0.0296`)**, while trailing on **Criminal Justice (`-0.0558`)** & **Judicial Checks (`-0.0596`)**; 18/18 LOO checks stay positive on ROL & Corruption |
+| **Figure 7** (`phase5b_6_prism_and_placebo`) | **The Valuation Prism & False-Alarm Bell** | Macro covariates & placebo rigor validate `-$1,095` | `>99.9%` of nested-V weight sits on GDP lags (`0.05%` on macro covariates); India jumps `#6 → #4` in real growth (`+59.8%`); `rgdpna` LOO stays positive (`+$470` to `+$816`; drop ETH `-$25`); and the **2004 UPA placebo** rings the exact same **`rank 2/19` (`p_strict = 0.056`, `-$788`)** false alarm |
 
 Healthy democracies need tough, independent scrutiny of their economic policies and public institutions. Questioning a flawed statistical model does not mean ignoring genuine concerns over press freedom, executive accountability, or parliamentary oversight—it means insisting that serious claims about a country of 1.4 billion people rest on calibrated gauges, fair comparators, and honest math.
 
@@ -230,12 +231,13 @@ python3 scripts/grier_audit_phase5b_pwt11_referee_check.py --pwt-file archive/pw
 python3 scripts/grier_audit_wjp_rule_of_law.py --wjp-file archive/wjp-2026/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx --out-json outputs/grier_audit_wjp_rule_of_law.json
 python3 scripts/grier_audit_phase6_referee_extensions.py
 
-# 2. Regenerate All 6 Publication Figures (300-DPI PNG + Vector SVG)
+# 2. Regenerate All 7 Publication Figures (300-DPI PNG + Vector SVG)
 python3 scripts/plot_grier_income_waterfall.py --income-csv "$GRIER_REPO/data/income_panel.csv" --out-dir figures
 python3 scripts/plot_grier_wgi_vs_vdem_reversal.py --wgi-json outputs/grier_audit_phase4b_local_wgi.json --p13-json outputs/grier_audit_phases1_3_results.json --wdi-json outputs/grier_audit_phase4_external_results.json --out-dir figures
 python3 scripts/plot_grier_phase5_reversal.py --phase5-json outputs/grier_audit_phase5_results.json --p13-json outputs/grier_audit_phases1_3_results.json --out-dir figures
 python3 scripts/plot_grier_phase5b_wedge.py
 python3 scripts/plot_grier_wjp2026_split_screen.py
+python3 scripts/plot_grier_phase5b_6_prism_and_placebo.py
 
 # 3. Verify Cryptographic Checksums
 shasum -a 256 -c SHA256SUMS.txt
@@ -269,6 +271,7 @@ grier-2026-india-audit/
 │   ├── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
 │   ├── plot_grier_phase5b_wedge.py                 # Figure 5 generator (PNG + SVG)
 │   ├── plot_grier_wjp2026_split_screen.py          # Figure 6 generator (PNG + SVG)
+│   ├── plot_grier_phase5b_6_prism_and_placebo.py   # Figure 7 generator (PNG + SVG)
 │   ├── grier_audit_phase6_referee_extensions.py  # Phase 6: WJP LOO/window sensitivity & PWT wedge diagnostics
 │   └── qa_check.py                                 # Pre-submission link, title & path-leak QA
 ├── outputs/
@@ -290,6 +293,7 @@ grier-2026-india-audit/
     ├── fig_grier_phase5_rgdpna_sdid_weo2025.{png,svg}
     ├── fig_grier_phase5b_covariate_and_wedge.{png,svg}
     ├── fig_grier_wjp2026_18donor_did_and_loo.{png,svg}
+    ├── fig_grier_phase5b_6_prism_and_placebo.{png,svg}
     └── illustrations/
         ├── 00_patchwork_body_double.jpg
         ├── 01_unfair_relay_race.jpg
@@ -297,7 +301,8 @@ grier-2026-india-audit/
         ├── 03_red_lens_vs_inspection_team.jpg
         ├── 04_speedometer_and_frozen_clock.jpg
         ├── 05_valuation_funhouse_mirror.jpg
-        └── 06_split_screen_courthouse.jpg
+        ├── 06_split_screen_courthouse.jpg
+        └── 07_valuation_prism_and_false_alarm.jpg
 ```
 
 ---

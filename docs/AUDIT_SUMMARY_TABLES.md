@@ -34,8 +34,16 @@ All numbers below are verified directly against `outputs/grier_audit_phases1_3_r
 
 | Nested-V 10-Predictor Specification (`1984–2023`) | Pre-RMSPE | 2013 Pre-Modi Gap | 2023 Headline Gap |
 | :--- | :---: | :---: | :---: |
-| Calibration on Grier's `rgdpe/pop` | `57.45` | `$-185` | `$-1,070` |
-| **Exact Same 10 Predictors on `rgdpna/pop`** | **`40.74`** | **`$-17`** | **`$+431`** |
+| Calibration on Grier's `rgdpe/pop` | `57.45` | `-$185` | `-$1,070` |
+| **Exact Same 10 Predictors on `rgdpna/pop`** | **`40.74`** | **`-$17`** | **`+$431`** (`p_exact = 0.211`) |
+| `rgdpna/pop` Log Nested-V (10 predictors) | `0.0137` | `-0.35%` | **`+5.89%`** (`p_exact = 0.474`) |
+| `rgdpna/pop` Nested-V — Drop Pakistan (`PAK`) | `55.21` | `-$41` | **`+$816`** (`mean +$348`) |
+| `rgdpna/pop` Nested-V — Drop Bangladesh (`BGD`) | `40.89` | `-$3` | **`+$641`** (`mean +$255`) |
+| `rgdpna/pop` Nested-V — Drop China (`CHN`) | `40.07` | `+$10` | **`+$470`** (`mean +$187`) |
+| `rgdpna/pop` Nested-V — Drop Ethiopia (`ETH`) | `44.34` | `-$81` | `-$25` (`+$57` net of 2013) |
+| `rgdpna/pop` Regression-V (10 predictors) | `48.32` | `-$122` | `-$89` (`+$32` net; `p_exact = 0.211`) |
+| `rgdpna/pop` Equal-V *(pre-fit failure)* | `364.17` | `-$1,112` | `-$2,424` *(9× worse pre-RMSPE)* |
+| **2004 UPA In-Time Placebo (`rgdpna/pop`, 2004–2013)** | `40.62` | `-$8` (2003) | **`-$788`** (2013; **`rank 2/19`, `p_strict = 0.056`**) |
 
 *Key weighted donors & India in `outputs/pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv` (`2013–2023` growth wedge = `rgdpe% − rgdpna%`):*
 

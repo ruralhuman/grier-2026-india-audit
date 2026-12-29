@@ -46,7 +46,7 @@ assert not broken, f"Broken relative links: {broken}"
 print(f"[OK] All relative markdown/image links resolve on disk across {len(md_files)} markdown files.")
 
 svgs = sorted((ROOT / "figures").glob("*.svg"))
-assert len(svgs) >= 6, f"Expected >= 6 SVGs in figures/, found {len(svgs)}"
+assert len(svgs) >= 7, f"Expected >= 6 SVGs in figures/, found {len(svgs)}"
 bad_svgs = [s.name for s in svgs if "<path" not in s.read_text(encoding="utf-8")]
 assert not bad_svgs, f"SVGs missing vector <path> glyphs: {bad_svgs}"
 print(f"[OK] All {len(svgs)} SVGs verified with vector <path> elements.")

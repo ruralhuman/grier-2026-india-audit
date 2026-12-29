@@ -2,7 +2,7 @@
 
 When a viral economics paper claims India lost **$1,095 per person** and suffered a **"double fail"** in both growth and governance after 2014, most readers have no way to check the math behind the headlines. They see academic charts, Greek letters, and `p`-values, and assume the verdict is settled.
 
-This plain-English guide walks through all **six audit figures (Figures 1–6)** we built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
+This plain-English guide walks through all **seven audit figures (Figures 1–7)** we built to test Grier & Grier’s (2026) study—translating the econometrics into everyday analogies so anyone can see *why* their headline conclusions fall apart once you look under the hood.
 
 ---
 
@@ -18,7 +18,7 @@ That trick works **only** if four common-sense rules hold:
 3. You measure both using the right instrument—not a warped ruler.
 4. You check more than one independent witness.
 
-Our six audit figures test those rules, check Grier & Grier's exact 10-predictor specification on `rgdpna/pop`, and triangulate governance with the WJP 2026 Rule of Law Index.
+Our seven audit figures test those rules, check Grier & Grier's exact 10-predictor specification on `rgdpna/pop`, and triangulate governance with the WJP 2026 Rule of Law Index.
 
 ---
 
@@ -138,6 +138,26 @@ Our six audit figures test those rules, check Grier & Grier's exact 10-predictor
 
 ---
 
+---
+
+## Figure 7 — The Valuation Prism & The False-Alarm Bell
+
+![The Valuation Prism and The False-Alarm Bell](../figures/illustrations/07_valuation_prism_and_false_alarm.jpg)
+
+**What Figure 7 tests:** Two final referee questions from Phases 5B and 6: (1) visually, how sharply does PWT's expenditure-PPP measure (`rgdpe`) bend donor growth away from real national-accounts growth (`rgdpna`), and (2) does Grier & Grier's exact 10-predictor nested-V recipe pass leave-one-out donor drops and a **2004 UPA in-time placebo**?
+
+**The everyday metaphor:** Shine one steady beam of real economic growth through a glass valuation prism (`rgdpe`), and relative price shifts refract Ethiopia (`+60.3 pp`) and Bangladesh (`+20.6 pp`) wildly upward while India passes straight through (`-0.4 pp`). Next door, test the same synthetic-control smoke alarm on a quiet, unlit stove — the **2004–2013 Manmohan Singh decade**, ten years before Modi entered office — and the alarm still screams at full volume (`-$788`, rank `2/19`, `p_strict = 0.056`).
+
+![Figure 7 — PWT 11.0 Valuation Prism & Phase 5B LOO / 2004 Placebo Stress Test](../figures/fig_grier_phase5b_6_prism_and_placebo.png)
+*Figure 7 — 19-country `rgdpna` vs. `rgdpe` growth prism (2013–2023) alongside Phase 5B nested-V leave-one-out checks and the 2004 UPA in-time placebo ([PNG](../figures/fig_grier_phase5b_6_prism_and_placebo.png) · [Vector SVG](../figures/fig_grier_phase5b_6_prism_and_placebo.svg) · [Generator Script](../scripts/plot_grier_phase5b_6_prism_and_placebo.py)).*
+
+**What Figure 7 proves directly from the JSON ledger:**
+* **India rises from `#6` to `#4` in real growth:** On `rgdpna` (`2013–2023`), India grows **`+59.8%`** (virtually identical to its `+59.4%` `rgdpe` figure), tying Ethiopia's real **`+59.8%`** once Ethiopia's `+60.3 pp` valuation inflation is removed.
+* **Nested-V ignores the 4 macro covariates:** Grier & Grier's own nested optimizer assigns only **`0.05%`** combined V-weight to `csh_g`, `hc`, `csh_x`, and `csh_i` (`0.09%` on `rgdpna`), placing **`>99.9%`** of weight on the 6 outcome lags.
+* **LOO & 2004 false-alarm placebo:** On `rgdpna/pop`, dropping Pakistan (`+$816`), Bangladesh (`+$641`), or China (`+$470`) strengthens India's lead; dropping Ethiopia yields `-$25` (`+$57` net of its `-$81` pre-2014 gap); log nested-V yields **`+5.9%`** (`p_exact = 0.474`); and running the exact spec on **2004–2013 (UPA era)** triggers a **`-$788`** false alarm at the exact same **`rank 2/19`** (`p_strict = 0.056`, `p_exact = 0.105`) as Grier's Modi headline.
+
+---
+
 ## One-Glance Reader Cheat Sheet
 
 | Audit Figure | Everyday Metaphor | Grier & Grier Claim | What the Verified Data Actually Show |
@@ -148,5 +168,6 @@ Our six audit figures test those rules, check Grier & Grier's exact 10-predictor
 | **Figure 4** (`phase5_rgdpna_sdid_weo2025`) | **Wrong Gauge & Frozen Clock** | PWT 11.0 proves underperformance | Switching to PWT’s prescribed **`rgdpna`** flips `−$1,095` to **`+$552`** (tighter fit); **TFP `+6.4%`**; extending to **2025** puts India **#4/19 (`+81.5%`)**, overtaking Bangladesh (`+79.9%`) |
 | **Figure 5** (`phase5b_covariate_and_wedge`) | **The Valuation Funhouse Mirror** | Exact 10-predictor SCM proves lag (`-$1,070`) | Swapping to **`rgdpna/pop`** with the *exact* 10 predictors flips 2023 to **`+$431`** (`RMSPE 40.74 vs 57.45`); ETH (`+60.3 pp`) & BGD (`+20.6 pp`) wedges drive the gap |
 | **Figure 6** (`wjp2026_18donor_did_and_loo`) | **The Split-Screen Courthouse** | Uniform institutional collapse | On **WJP 2026 (`2015–2026`, `18/18` donors)**, India leads on **Audit (`+0.0739`)**, **Exec. Corruption (`+0.0676`)**, & **Civil Justice (`+0.0296`)**, while trailing on **Criminal Justice (`-0.0558`)** & **Judicial Checks (`-0.0596`)**; 18/18 LOO checks stay positive on ROL & Corruption |
+| **Figure 7** (`phase5b_6_prism_and_placebo`) | **The Valuation Prism & False-Alarm Bell** | Macro covariates & placebo rigor validate `-$1,095` | `>99.9%` of nested-V weight sits on GDP lags (`0.05%` on macro covariates); India jumps `#6 → #4` in real growth (`+59.8%`); `rgdpna` LOO stays positive (`+$470` to `+$816`; drop ETH `-$25`); and the **2004 UPA placebo** rings the exact same **`rank 2/19` (`p_strict = 0.056`, `-$788`)** false alarm |
 
 Healthy democracies need tough, independent scrutiny of their economic policies and public institutions. Questioning a flawed statistical model does not mean ignoring genuine concerns over press freedom, executive accountability, or parliamentary oversight—it means insisting that serious claims about a country of 1.4 billion people rest on calibrated gauges, fair comparators, and honest math.
