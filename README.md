@@ -124,7 +124,11 @@ Our four audit figures test each of those four rules one by one.
 
 ---
 
-### One-Glance Reader Cheat Sheet
+#### Figure 5 — Exact Covariate Reversal & 19-Country Valuation Wedge
+
+![Figure 5 — Covariate Reversal & 19-Country Wedge](./figures/fig_grier_phase5b_covariate_and_wedge.png)
+
+## One-Glance Reader Cheat Sheet
 
 | Audit Figure | Everyday Metaphor | Grier & Grier Claim | What the Verified Data Actually Show |
 | :--- | :--- | :--- | :--- |
@@ -222,6 +226,7 @@ grier-2026-india-audit/
 │   ├── plot_grier_income_waterfall.py              # Figure 1 generator (PNG + SVG)
 │   ├── plot_grier_wgi_vs_vdem_reversal.py          # Figures 2 & 3 generator (PNG + SVG)
 │   └── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
+│   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 │   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 │   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 ├── outputs/
