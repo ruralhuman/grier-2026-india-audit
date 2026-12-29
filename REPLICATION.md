@@ -11,7 +11,7 @@
 - Python 3.10+ (`numpy`, `pandas`, `scipy`, `matplotlib`, `openpyxl`)
 - Local copy of Grier & Grier's replication repository (`modi-promises-replication`, containing `data/income_panel.csv`, `data/governance_panel.csv`, `data/descriptive_figures_A11_A12.csv`, and `output/governance_ppsynth/paths_india_synthetic.csv`)
 - Optional local WGI archive (`wgidataset.dta` for WGI 2024 and `wgidataset_with_sourcedata-2026.dta` for WGI 2026) for Phase 4B
-- Internet access for World Bank WDI API (`NY.GDP.PCAP.PP.KD`, `NY.GDP.PCAP.KD`), Our World in Data TI CPI mirror, and Penn World Table 11.0 (or supply `--pwt-file` / `--cpi-file`)
+- Internet access for World Bank WDI API (`NY.GDP.PCAP.PP.KD`, `NY.GDP.PCAP.KD`), Our World in Data TI CPI mirror, and Penn World Table 11.0 (or stage `archive/pwt-11.0/pwt110.xlsx` & `pwt110_trade_detail.dta` plus `archive/wjp-2026/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`)
 
 ## Sequential Execution
 
@@ -35,17 +35,17 @@ python3 scripts/grier_audit_phase4b_local_wgi.py --grier-dir "$GRIER_REPO" --wgi
 # Phase 5: Arkhangelsky et al. SDID, 2011–13 in-time placebos, No-Greece, WDI-2025, TI CPI & PWT 11.0 rgdpna/rtfpna
 python3 scripts/grier_audit_phase5_sdid_external.py --repo-dir "$GRIER_REPO" --out-json outputs/grier_audit_phase5_results.json
 
-# Publication Figures (300-DPI PNG + Vector SVG)
+# Phase 5B, WJP 2026 & Phase 6 (must run before Figures 5 & 6)
+python3 scripts/grier_audit_phase5b_pwt11_referee_check.py --pwt-file archive/pwt-11.0/pwt110.xlsx --out-json outputs/grier_audit_phase5b_pwt11_referee_check.json --out-csv outputs/pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv
+python3 scripts/grier_audit_wjp_rule_of_law.py --wjp-file archive/wjp-2026/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx --out-json outputs/grier_audit_wjp_rule_of_law.json
+python3 scripts/grier_audit_phase6_referee_extensions.py
+
+# Publication Figures 1–6 (300-DPI PNG + Vector SVG)
 python3 scripts/plot_grier_income_waterfall.py --income-csv "$GRIER_REPO/data/income_panel.csv" --out-dir figures
 python3 scripts/plot_grier_wgi_vs_vdem_reversal.py --wgi-json outputs/grier_audit_phase4b_local_wgi.json --p13-json outputs/grier_audit_phases1_3_results.json --wdi-json outputs/grier_audit_phase4_external_results.json --out-dir figures
 python3 scripts/plot_grier_phase5_reversal.py --phase5-json outputs/grier_audit_phase5_results.json --p13-json outputs/grier_audit_phases1_3_results.json --out-dir figures
-python3 scripts/grier_audit_phase5b_pwt11_referee_check.py --pwt-file archive/pwt-11.0/pwt110.xlsx --out-json outputs/grier_audit_phase5b_pwt11_referee_check.json --out-csv outputs/pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv
-python3 scripts/grier_audit_wjp_rule_of_law.py --wjp-file archive/wjp-2026/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx --out-json outputs/grier_audit_wjp_rule_of_law.json
 python3 scripts/plot_grier_phase5b_wedge.py
 python3 scripts/plot_grier_wjp2026_split_screen.py
-
-# Phase 6 (optional): WJP window/LOO sensitivity & PWT 11.0 wedge diagnostics
-python3 scripts/grier_audit_phase6_referee_extensions.py
 
 # Refresh cryptographic SHA-256 manifest
 find scripts outputs figures docs LICENSE README.md REPLICATION.md CITATION.cff requirements.txt \

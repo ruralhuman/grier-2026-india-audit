@@ -30,6 +30,24 @@ All numbers below are verified directly against `outputs/grier_audit_phases1_3_r
 
 *Base-year checksum: `PWT 11.0 rgdpe/pop (2021 USD) / Grier CSV = 1.0000` (`5,473.42` in 2013; `8,723.44` in 2023).*
 
+## Table 2B — Phase 5B Exact 10-Predictor Nested-V Reversal & Key Valuation Wedges (PWT 11.0)
+
+| Nested-V 10-Predictor Specification (`1984–2023`) | Pre-RMSPE | 2013 Pre-Modi Gap | 2023 Headline Gap |
+| :--- | :---: | :---: | :---: |
+| Calibration on Grier's `rgdpe/pop` | `57.45` | `$-185` | `$-1,070` |
+| **Exact Same 10 Predictors on `rgdpna/pop`** | **`40.74`** | **`$-17`** | **`$+431`** |
+
+*Key weighted donors & India in `outputs/pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv` (`2013–2023` growth wedge = `rgdpe% − rgdpna%`):*
+
+| Country (`ISO3`) | Grier Main Donor Weight | 2013–2023 Wedge (`rgdpe% − rgdpna%`) |
+| :---: | :---: | :---: |
+| `ETH` | `36.3%` | `+60.3 pp` |
+| `BGD` | `31.3%` | `+20.6 pp` |
+| `KOR` | `0.6%` | `+5.0 pp` |
+| `IND` | `0.0%` | `-0.4 pp` |
+| `PAK` | `5.6%` | `-7.6 pp` |
+| `CHN` | `26.2%` | `-9.2 pp` |
+
 ## Table 3 — World Bank WDI (2023 & 2025 Extended) Counterfactuals
 
 | WDI Series & Specification | End Year | Avg. Post / ATT | Final Gap | Rank (`N`) | `p_exact` |
@@ -63,6 +81,7 @@ All numbers below are verified directly against `outputs/grier_audit_phases1_3_r
 | Control of Corruption (`CC`) | `+0.235` (`0.111`) | `−0.096` (`0.684`) | `+0.031` (donors `+0.059`) | `−0.302`* (`−v2x_corr`) |
 | Voice & Accountability (`VA`) | `−0.441` (`0.056`) | `−0.515` (`0.211`) | **`−0.189`** (donors `−0.098`) | `−0.387` (`freexp`) |
 | **TI CPI (`0–100`, 2013→23)** | **India `36 → 39` (`+3.0`)** | **SDID ATT `+3.10` (`p=0.474`)** | DID `+2.78` mean / `+3.50` med | Contradicts V-Dem `+52%` |
+
 ## Table 6 — Anonymized Public & Referee Commentary Cross-Check (Grier & Grier, 2026)
 
 Independent public threads raise several methodological objections that overlap with our audit, alongside imprecise details that require empirical reconciliation before citation.
@@ -78,6 +97,7 @@ Independent public threads raise several methodological objections that overlap 
 | **Governance category error / welfare vs. V-Dem** | Normative (keep empirical) | Delivery metrics (DBT, UPI, infrastructure) differ conceptually from liberal-democratic indices; anchor rebuttals on WGI, TI CPI, `rgdpna`, SDID, placebos, and explicit concessions. |
 
 > **Rejoinder Draft:** Valid concerns about parliamentary committee referrals and press freedom don't require overclaiming a macroeconomic or governance "double fail" — especially when the underlying data points the other way on key checks: India's 2013-2023 gap was already opening before 2014 (from `-$9.54` in 2011 to `-$197.52` in 2013), switching to PWT 11.0's prescribed `rgdpna/pop` flips the main nested-covariate specification to `+$431` (with `2013-2019` CAGRs of `5.13%` vs. `5.98%` for synthetic India), exact permutation floors (`1/N`, such as `1/19 = 0.053`) undercut `p = 0.00` rhetoric, and World Bank WGI plus Transparency International CPI (`36` to `39`) push back against a uniform corruption surge.
+
 ## Table 7 — WJP Rule of Law Index 2026 (18-Donor External Cross-Check)
 
 > **Window & Vintage Caveat:** The WJP 2026 `Historical Data` workbook (`2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`, `18/18` donors matched) spans `2014–2026` with `2015–2026` as the balanced comparison window here. Do **not** conflate these `2015–2026` deltas with `2013–2023` WGI/TI CPI checks or Grier & Grier's `1984–2023` panel; WJP 2026 also reflects a broad global rule-of-law recession (India overall score `0.48`, rank `88/143`).
@@ -100,6 +120,7 @@ Independent public threads raise several methodological objections that overlap 
 | Factor 8: Criminal Justice (`f_8`) | 18/18 | 0.4880 | 0.3879 | -0.1001 | -0.0443 | -0.0558 |
 | 8.5 Criminal system corruption (`f_8_5`) | 18/18 | 0.5619 | 0.4552 | -0.1066 | -0.0233 | -0.0833 |
 | 8.6 Criminal no gov. influence (`f_8_6`) | 18/18 | 0.6243 | 0.5160 | -0.1083 | -0.0841 | -0.0242 |
+
 ## Table 8 — Phase 6 WJP Window/LOO Sensitivity & PWT 11.0 Wedge Diagnostics
 
 | Check / Window | India Δ | 18-Donor Mean Δ | Diff-in-Diff | Abs-Delta Rank (`1/N` Floor) | LOO 2015–2026 DiD Range |

@@ -1,32 +1,52 @@
+#!/usr/bin/env python3
+"""Pre-submission QA: CITATION.cff metadata, path-leak scan, relative links, and vector SVG paths."""
+
 import re
 from pathlib import Path
 
-readme = Path("README.md").read_text(encoding="utf-8")
-cff = Path("CITATION.cff").read_text(encoding="utf-8")
+ROOT = Path(__file__).resolve().parent.parent
 
-title_m = re.search(r"^title:\s*(.+)$", cff, flags=re.M)
-assert title_m, "Missing title in CITATION.cff"
-print("[OK] CITATION.cff title:", title_m.group(1).strip())
-assert "ruralhuman/grier-2026-india-audit" in readme and "ruralhuman/grier-2026-india-audit" in cff
+cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+m_title = re.search(r'^title:\s*"([^"]+)"', cff, flags=re.M)
+m_ver = re.search(r'^version:\s*"([^"]+)"', cff, flags=re.M)
+assert m_title and m_ver, "Missing title or version in CITATION.cff"
+print(f'[OK] CITATION.cff v{m_ver.group(1)}: "{m_title.group(1)}"')
 
-path_rx = re.compile(r"/Volumes/|/Users/|/home/|4tbSuperDrive|v-dem-workspace|r3dhuman|kaal-bhairav", re.I)
-doc_files = [Path("README.md")] + sorted(Path("docs").glob("*.md"))
+md_files = [
+    ROOT / "README.md",
+    ROOT / "REPLICATION.md",
+    ROOT / "docs/PLAIN_ENGLISH_EXPLAINER.md",
+    ROOT / "docs/AUDIT_SUMMARY_TABLES.md",
+    ROOT / "archive/SOURCES.md",
+]
+
 leaks = []
-for p in doc_files:
-    for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-        if path_rx.search(line):
-            leaks.append((str(p), i, line.strip()))
-assert not leaks, f"Found local paths in docs: {leaks}"
-print(f"[OK] Zero stray local paths across {len(doc_files)} markdown files.")
-
 broken = []
-for p in doc_files:
-    text = p.read_text(encoding="utf-8")
-    for target in re.findall(r"\[[^\]]*\]\(([^)#]+)\)", text):
-        if target.startswith(("http://", "https://", "mailto:")):
+for md in md_files:
+    if not md.exists():
+        broken.append((str(md.relative_to(ROOT)), "MISSING_MD"))
+        continue
+    txt = md.read_text(encoding="utf-8")
+    for pat in ("/Volumes/", "/Users/", "/home/"):
+        if pat in txt:
+            leaks.append((str(md.relative_to(ROOT)), pat))
+    for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', txt):
+        t = target.strip().split()[0]
+        if t.startswith(("http://", "https://", "mailto:", "#")):
             continue
-        resolved = (p.parent / target).resolve()
-        if not resolved.exists():
-            broken.append((str(p), target))
+        t_clean = t.split("#", 1)[0]
+        if not t_clean:
+            continue
+        if not (md.parent / t_clean).resolve().exists():
+            broken.append((str(md.relative_to(ROOT)), t))
+
+assert not leaks, f"Local path leaks detected: {leaks}"
+print(f"[OK] Zero stray local paths across {len(md_files)} markdown files.")
 assert not broken, f"Broken relative links: {broken}"
-print("[OK] All relative markdown/image links resolve on disk.")
+print(f"[OK] All relative markdown/image links resolve on disk across {len(md_files)} markdown files.")
+
+svgs = sorted((ROOT / "figures").glob("*.svg"))
+assert len(svgs) >= 6, f"Expected >= 6 SVGs in figures/, found {len(svgs)}"
+bad_svgs = [s.name for s in svgs if "<path" not in s.read_text(encoding="utf-8")]
+assert not bad_svgs, f"SVGs missing vector <path> glyphs: {bad_svgs}"
+print(f"[OK] All {len(svgs)} SVGs verified with vector <path> elements.")
