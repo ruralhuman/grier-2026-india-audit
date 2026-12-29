@@ -8,7 +8,7 @@
 
 
 ## Prerequisites
-- Python 3.10+ (`numpy`, `pandas`, `scipy`, `matplotlib`, `openpyxl`)
+- Python 3.10+ (`numpy`, `pandas`, `scipy`, `statsmodels`, `matplotlib`, `openpyxl`)
 - Local copy of Grier & Grier's replication repository (`modi-promises-replication`, containing `data/income_panel.csv`, `data/governance_panel.csv`, `data/descriptive_figures_A11_A12.csv`, and `output/governance_ppsynth/paths_india_synthetic.csv`)
 - Optional local WGI archive (`wgidataset.dta` for WGI 2024 and `wgidataset_with_sourcedata-2026.dta` for WGI 2026) for Phase 4B
 - Internet access for World Bank WDI API (`NY.GDP.PCAP.PP.KD`, `NY.GDP.PCAP.KD`), Our World in Data TI CPI mirror, and Penn World Table 11.0 (or stage `archive/pwt-11.0/pwt110.xlsx` & `pwt110_trade_detail.dta` plus `archive/wjp-2026/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`)
@@ -50,6 +50,12 @@ python3 scripts/plot_grier_phase5b_6_prism_and_placebo.py
 
 # Optional: Render Publication-Grade PDFs (requires markdown & weasyprint)
 python3 scripts/build_publication_pdfs.py
+
+# Optional: Cross-Study Synthesis (Tests 1-3 across V-Dem, WGI & Grier)
+python3 scripts/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/meta_cross_audit
+
+# Pre-submission link, title & path-leak QA
+python3 scripts/qa_check.py
 
 # Refresh cryptographic SHA-256 manifest
 find scripts outputs figures docs LICENSE README.md REPLICATION.md CITATION.cff requirements.txt \

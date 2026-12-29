@@ -6,7 +6,7 @@
 
 Open-science replication repository and plain-English visual guide for the independent forensic methodological re-audit of **Grier & Grier (2026)**, *"Populism in Power: Governance and Income in Modi's India"* (formerly *"Promises, Promises"*, SSRN 7248338). Companion to the [V-Dem Forensic Methodological Audit Trilogy](https://github.com/ruralhuman/vdem-v16-audit-india) and the [WGI 2026 Sovereign Audit](https://github.com/ruralhuman/wgi-sovereign-audit).
 
-**Jump to:** [Plain-English Visual Guide](#plain-english-visual-guide-auditing-grier--grier-2026) · [One-Glance Cheat Sheet](#one-glance-reader-cheat-sheet) · [For Researchers: Headline Findings](#for-researchers-six-verified-headline-findings) · [Quick Start Replication](#quick-start-replication) · [Repository Structure](#repository-structure) · [Citation & License](#ai-transparency--citation)
+**Jump to:** [Plain-English Visual Guide](#plain-english-visual-guide-auditing-grier--grier-2026) · [One-Glance Cheat Sheet](#one-glance-reader-cheat-sheet) · [For Researchers: Headline Findings](#for-researchers-six-verified-headline-findings) · [Quick Start Replication](#quick-start-replication) · [Repository Structure](#repository-structure) · [Cross-Study Context](#cross-study-context-connecting-grier--grier-2026-to-the-v-dem--wgi-2026-audits) · [Citation & License](#ai-transparency--citation)
 
 > **Epistemic Boundary & Scientific Integrity Note:** This audit finds **no evidence of data fabrication or fraud** in Grier & Grier (2026). Their primary `rgdpe/pop` series matches official Penn World Table 11.0 to four decimal places, and their Stata logs reproduce their reported tables. Our critique is strictly methodological, econometric, and cross-index: their headline "double fail" narrative reverses once PWT's own prescribed growth variable (`rgdpna/pop`), modern two-way estimators (Ferman–Pinto demeaned SCM; Arkhangelsky et al. SDID), external benchmarks (World Bank WDI, World Bank WGI, Transparency International CPI, and WJP Rule of Law Index 2026), and 2024–2025 outturns are tested. We explicitly concede genuine post-2014 declines in Lok Sabha committee referrals, Voice/Expression indicators, and WJP criminal-justice and judicial-checks sub-factors.
 
@@ -327,6 +327,7 @@ grier-2026-india-audit/
         ├── 05_valuation_funhouse_mirror.jpg
         ├── 06_split_screen_courthouse.jpg
         └── 07_valuation_prism_and_false_alarm.jpg
+    └── cross_audit/                                # 4 cross-study editorial plates (01-04)
 ```
 
 ---
