@@ -203,17 +203,15 @@ grier-2026-india-audit/
 │   ├── grier_audit_phase4_external.py              # Phase 4A: World Bank WDI real GDP (PPP & const USD)
 │   ├── grier_audit_phase4b_local_wgi.py            # Phase 4B: Local WGI 2024 & WGI 2026 cross-index & vintage audit
 │   ├── grier_audit_phase5_sdid_external.py         # Phase 5: SDID, 2011–13 placebos, No-Greece, PWT 11.0 rgdpna/rtfpna, WDI 2025, TI CPI
-├── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 │   ├── plot_grier_income_waterfall.py              # Figure 1 generator (PNG + SVG)
 │   ├── plot_grier_wgi_vs_vdem_reversal.py          # Figures 2 & 3 generator (PNG + SVG)
 │   └── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
+│   └── grier_audit_phase5b_pwt11_referee_check.py  # Phase 5B: Exact 10-predictor covariate spec on rgdpna/pop & 19-country wedge
 ├── outputs/
 │   ├── grier_audit_phases1_3_results.json
 │   ├── grier_audit_phase4_external_results.json
 │   ├── grier_audit_phase4b_local_wgi.json
 │   ├── grier_audit_phase5_results.json
-├── grier_audit_phase5b_pwt11_referee_check.json
-└── pwt11_19country_rgdpe_vs_rgdpna_decomposition.csv
 └── figures/
     ├── fig_grier_income_waterfall_2011_2023.{png,svg}
     ├── fig_grier_income_pwt_vs_wdi.{png,svg}
