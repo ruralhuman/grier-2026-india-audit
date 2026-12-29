@@ -2,7 +2,7 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de)
-[![Status](https://img.shields.io/badge/Audit-Phases%201--6%20%2B%20WJP%202026-00539B-00539B.svg)](#for-researchers-six-verified-headline-findings)
+[![Status](https://img.shields.io/badge/Audit-Phases%201--6%20%2B%20WJP%202026-00539B.svg)](#for-researchers-six-verified-headline-findings)
 
 Open-science replication repository and plain-English visual guide for the independent forensic methodological re-audit of **Grier & Grier (2026)**, *"Populism in Power: Governance and Income in Modi's India"* (formerly *"Promises, Promises"*, SSRN 7248338). Companion to the [V-Dem Forensic Methodological Audit Trilogy](https://github.com/ruralhuman/vdem-v16-audit-india) and the [WGI 2026 Sovereign Audit](https://github.com/ruralhuman/wgi-sovereign-audit).
 
@@ -227,10 +227,12 @@ python3 scripts/grier_audit_phase4_external.py --out-json outputs/grier_audit_ph
 python3 scripts/grier_audit_phase4b_local_wgi.py --grier-dir "$GRIER_REPO" --wgi-archive "$WGI_ARCHIVE" --out-json outputs/grier_audit_phase4b_local_wgi.json
 python3 scripts/grier_audit_phase5_sdid_external.py --repo-dir "$GRIER_REPO" --out-json outputs/grier_audit_phase5_results.json
 
-# 2. Regenerate Publication Figures (Figures 1–4; see scripts/plot_grier_phase5b_wedge.py for Figure 5) (300-DPI PNG + Vector SVG)
+# 2. Regenerate All 6 Publication Figures (300-DPI PNG + Vector SVG)
 python3 scripts/plot_grier_income_waterfall.py --income-csv "$GRIER_REPO/data/income_panel.csv" --out-dir figures
 python3 scripts/plot_grier_wgi_vs_vdem_reversal.py --wgi-json outputs/grier_audit_phase4b_local_wgi.json --p13-json outputs/grier_audit_phases1_3_results.json --wdi-json outputs/grier_audit_phase4_external_results.json --out-dir figures
 python3 scripts/plot_grier_phase5_reversal.py --phase5-json outputs/grier_audit_phase5_results.json --p13-json outputs/grier_audit_phases1_3_results.json --out-dir figures
+python3 scripts/plot_grier_phase5b_wedge.py
+python3 scripts/plot_grier_wjp2026_split_screen.py
 
 # 3. Verify Cryptographic Checksums
 shasum -a 256 -c SHA256SUMS.txt
@@ -263,6 +265,7 @@ grier-2026-india-audit/
 │   ├── plot_grier_wgi_vs_vdem_reversal.py          # Figures 2 & 3 generator (PNG + SVG)
 │   ├── plot_grier_phase5_reversal.py               # Figure 4 generator (PNG + SVG)
 │   ├── plot_grier_phase5b_wedge.py                 # Figure 5 generator (PNG + SVG)
+│   ├── plot_grier_wjp2026_split_screen.py          # Figure 6 generator (PNG + SVG)
 │   ├── grier_audit_phase6_referee_extensions.py  # Phase 6: WJP LOO/window sensitivity & PWT wedge diagnostics
 │   └── qa_check.py                                 # Pre-submission link, title & path-leak QA
 ├── outputs/
