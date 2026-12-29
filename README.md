@@ -351,3 +351,36 @@ This audit pipeline, econometric checks, visual explainers, and figures were dir
 ```
 
 Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** (see [`LICENSE`](./LICENSE)).
+
+<!-- CROSS_AUDIT_SYNTHESIS_START -->
+---
+
+## Cross-Study Context: Connecting Grier & Grier (2026) to the V-Dem & WGI 2026 Audits
+
+Placing this re-audit alongside our companion **V-Dem Audit Trilogy** ([`ruralhuman/vdem-v16-audit-india`](https://github.com/ruralhuman/vdem-v16-audit-india)) and **WGI 2026 Sovereign Audit** ([`ruralhuman/wgi-sovereign-audit`](https://github.com/ruralhuman/wgi-sovereign-audit)) via [`scripts/meta_audit_tests_1_to_3.py`](./scripts/meta_audit_tests_1_to_3.py) (outputs in [`outputs/meta_cross_audit/`](./outputs/meta_cross_audit/)) reveals that the econometric flaws in Grier & Grier (2026) are part of a broader global measurement cascade.
+
+### 1. The Wrong-Gauge Pair — PWT `rgdpe` vs. `rgdpna` & WGI's Sovereign Scale-Swap Shock
+
+![The Wrong-Gauge Pair](./figures/cross_audit/02_wrong_gauge_pair.jpg)
+
+* **Plain-English Explainer:** Reading the wrong gauge inside a public dataset produces mirror-image illusions across macroeconomics and sovereign finance. In **Plate II**, Grier & Grier read Penn World Table 11.0's expenditure level dial (`rgdpe`) instead of its growth speedometer (`rgdpna`), inflating Ethiopia (`+60.3 pp`) and Bangladesh (`+20.6 pp`) and turning a `+$431` gain into a `-$1,070` loss. In **Plate I**, plugging WGI 2026's new `0–100` absolute score into Fitch Ratings' `+0.079` percentile-rank formula shifts **64.6%** (`133/206`) of sovereigns past a `0.50`-notch credit cliff.
+
+### 2. The Self-Erasing Ledger — Pure V-Dem Vintage Drift Flips Causal SCM Significance (`Test 1`)
+
+![The Self-Erasing Ledger](./figures/cross_audit/03_self_erasing_ledger.jpg)
+
+* **Plain-English Explainer:** Even if you freeze the donor countries and freeze the calendar years (`1984–2019`), simply swapping an older V-Dem download (`v10`) for a newer one (`v16`) shifts the synthetic-control result because V-Dem retroactively revises past years downward.
+* **Verified Cross-Study Checksum (`outputs/meta_cross_audit/test1_vdem_vintage_grier_scm.csv`):** On Grier & Grier's 18-donor emerging-market governance pool (fixed `1984–2019` window), switching purely from V-Dem `v10` to `v16` deepens India's `v2x_polyarchy` gap by **-27.9%** (`-0.1055` → `-0.1350`), flipping exact permutation rank from **#3/19 (`p = 0.158`, null)** to **#1/19 (`p = 0.0526`)** (Demeaned SCM: `#4 → #1`), and deepens `v2x_rule` by **-51.3%** (`-0.0431` → `-0.0652`). *(Editorial note: Exact CSV-verified figures for India are V-Dem 2016 `v7.0 → v16` `0.6484 → 0.5240`, 2025 EDI `0.377`, WGI 2023 vintage shifts RL `-0.255` / VA `-0.189`.)*
+
+### 3. The Measurement Cascade — Why Upstream Expert Fragility Matters Beyond Headlines
+
+![The Measurement Cascade](./figures/cross_audit/01_measurement_cascade.jpg)
+
+* **Plain-English Explainer:** The same V-Dem expert-panel fragility (`Kish N_eff < 5`, raw inter-coder polarization, and retroactive downward drift) that distorts single-index synthetic-control papers also propagates through the World Bank's WGI into U.S. foreign-aid cliffs (`72.0%` of MCC corruption rejections inside published noise) and Fitch sovereign bond ratings (`n = 171`: V-Dem `v2x_polyarchy_sd` correlates at Spearman `rho = +0.461`, `p < 0.0001` with direct empirical Fitch credit-rating blur, alongside a `-0.962`-notch penalty per 100× population jump).
+
+### 4. One Country, Four Witnesses — Multi-Index Triangulation in Action
+
+![One Country, Four Witnesses](./figures/cross_audit/04_one_country_four_witnesses.jpg)
+
+* **Plain-English Explainer:** Instead of trusting a single uncalibrated lens, our three-study program triangulates India across four distinct institutional instruments: **V-Dem** (expert panels), **World Bank WGI** (multi-source composite), **WJP 2026** (`18/18` peer split screen: Audit `+0.0739`, Executive Corruption `+0.0676`, Civil Justice `+0.0296` vs. Criminal Justice `-0.0558`, Judicial Checks `-0.0596`), and **PWT 11.0 `rgdpna` / World Bank WDI** (`+81.5%` cumulative 2013–2025 real per-capita growth, `#4/19`, overtaking Bangladesh). *(Editorial note: India's verified V-Dem v16 LDI is `0.260`; WGI 2023 VA vintage shift is `-0.189` and WGI 2026 demeaned SCM VA is `-0.515`.)*
+<!-- CROSS_AUDIT_SYNTHESIS_END -->
