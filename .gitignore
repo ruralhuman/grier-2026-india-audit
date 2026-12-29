@@ -11,3 +11,6 @@ pwt110.xlsx
 *.dta
 *.xlsx
 releases/
+archive/**
+!archive/SOURCES.md
+!archive/CHECKSUMS.sha256
