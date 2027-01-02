@@ -12,6 +12,10 @@ Open-science replication repository and plain-English visual guide for the indep
 
 ---
 
+<!-- QUICK_NAV_START -->
+**Quick Navigation:** [Plain-English Visual Guide](#plain-english-visual-guide-auditing-grier-grier-2026) · [One-Glance Reader Cheat Sheet](#one-glance-reader-cheat-sheet) · [For Researchers: Six Verified Headline Findings](#for-researchers-six-verified-headline-findings) · [Anonymized Commentary Cross-Check & Rejoinder](#anonymized-commentary-cross-check-rejoinder) · [Quick Start Replication](#quick-start-replication) · [Repository Structure](#repository-structure) · [Cross-Study Context](#cross-study-context-connecting-grier-grier-2026-to-the-v-dem-wgi-2026-audits) · [AI Transparency & Citation](#ai-transparency-citation)
+<!-- QUICK_NAV_END -->
+
 ## Plain-English Visual Guide: Auditing Grier & Grier (2026)
 
 *(Published essay: [https://mutursprache.de/2026/grier-2026-india-audit-double-fail-illusion/](https://mutursprache.de/2026/grier-2026-india-audit-double-fail-illusion/) · Standalone copy in [`docs/PLAIN_ENGLISH_EXPLAINER.md`](./docs/PLAIN_ENGLISH_EXPLAINER.md); full econometric tables in [`docs/AUDIT_SUMMARY_TABLES.md`](./docs/AUDIT_SUMMARY_TABLES.md).)*
@@ -211,6 +215,8 @@ Full econometric specification tables (Tables 1–8) are documented in [`docs/AU
 
 > **Phase 6 Robustness Check (WJP LOO & PWT Wedge):** [`outputs/grier_audit_phase6_extensions.json`](./outputs/grier_audit_phase6_extensions.json) shows WJP 2015–2026 leave-one-out DiD stays positive across all 18 exclusions for both `rol_score` (+0.0052 to +0.0114) and `f_2` (+0.0300 to +0.0406), while the 19-country PWT wedge (mean +7.22 pp) correlates at r = 0.411 with terms-of-trade shifts.
 
+---
+
 ## Anonymized Commentary Cross-Check & Rejoinder
 
 Independent public threads raised methodological objections that align closely with our audit, alongside approximate figures that require empirical reconciliation before citation.
@@ -226,6 +232,8 @@ Independent public threads raised methodological objections that align closely w
 | **Governance category error / welfare vs. V-Dem** | Normative (keep empirical) | Delivery metrics (DBT, UPI, infrastructure) differ conceptually from liberal-democratic indices; anchor rebuttals on WGI, TI CPI, `rgdpna`, SDID, placebos, and explicit concessions. |
 
 > **Rejoinder Draft:** Valid concerns about parliamentary committee referrals and press freedom don't require overclaiming a macroeconomic or governance "double fail" — especially when the underlying data points the other way on key checks: India's 2013-2023 gap was already opening before 2014 (from `-$9.54` in 2011 to `-$197.52` in 2013), switching to PWT 11.0's prescribed `rgdpna/pop` flips the main nested-covariate specification to `+$431` (with `2013-2019` CAGRs of `5.13%` vs. `5.98%` for synthetic India), exact permutation floors (`1/N`, such as `1/19 = 0.053`) undercut `p = 0.00` rhetoric, and World Bank WGI plus Transparency International CPI (`36` to `39`) push back against a uniform corruption surge.
+
+---
 
 ## Quick Start Replication
 
@@ -318,7 +326,7 @@ grier-2026-india-audit/
     ├── fig_grier_phase5b_covariate_and_wedge.{png,svg}
     ├── fig_grier_wjp2026_18donor_did_and_loo.{png,svg}
     ├── fig_grier_phase5b_6_prism_and_placebo.{png,svg}
-    └── illustrations/
+    ├── illustrations/
         ├── 00_patchwork_body_double.jpg
         ├── 01_unfair_relay_race.jpg
         ├── 02_warped_scale_loaded_dice.jpg
@@ -332,33 +340,9 @@ grier-2026-india-audit/
 
 ---
 
-## AI Transparency & Citation
-
-This audit pipeline, econometric checks, visual explainers, and figures were directed, executed locally against official primary archives, and verified by **Ajay Kumar** (*mutursprache*, ISSN 3056-6541) with analytical and coding assistance from **Google Gemini** (December 2026).
-
-```bibtex
-@report{Kumar2026GrierReAudit,
-  author      = {Kumar, Ajay},
-  title       = {Beyond Level-Anchored Synthetics and Uncalibrated Expert Silos:
-                 A Forensic Methodological Re-Audit of Grier \& Grier (2026)
-                 on India's Growth and Governance (1984--2025)},
-  type        = {Open-Science Forensic Re-Audit},
-  institution = {mutursprache},
-  issn        = {3056-6541},
-  date        = {2026-12-29},
-  url         = {https://github.com/ruralhuman/grier-2026-india-audit},
-  note        = {Licensed under CC BY-SA 4.0}
-}
-```
-
-Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** (see [`LICENSE`](./LICENSE)).
-
-<!-- CROSS_AUDIT_SYNTHESIS_START -->
----
-
 ## Cross-Study Context: Connecting Grier & Grier (2026) to the V-Dem & WGI 2026 Audits
 
-Placing this re-audit alongside our companion **V-Dem Audit Trilogy** ([`ruralhuman/vdem-v16-audit-india`](https://github.com/ruralhuman/vdem-v16-audit-india)) and **WGI 2026 Sovereign Audit** ([`ruralhuman/wgi-sovereign-audit`](https://github.com/ruralhuman/wgi-sovereign-audit)) via [`scripts/meta_audit_tests_1_to_3.py`](./scripts/meta_audit_tests_1_to_3.py) (outputs in [`outputs/meta_cross_audit/`](./outputs/meta_cross_audit/)) reveals that the econometric flaws in Grier & Grier (2026) are part of a broader global measurement cascade.
+Placing this re-audit alongside our companion **V-Dem Audit Trilogy** ([`ruralhuman/vdem-v16-audit-india`](https://github.com/ruralhuman/vdem-v16-audit-india)) **WGI 2026 Sovereign Audit** ([`ruralhuman/wgi-sovereign-audit`](https://github.com/ruralhuman/wgi-sovereign-audit)), and **WJP 2026 Rule of Law Audit** ([`ruralhuman/wjp-2026-audit`](https://github.com/ruralhuman/wjp-2026-audit)) via [`scripts/meta_audit_tests_1_to_3.py`](./scripts/meta_audit_tests_1_to_3.py) (outputs in [`outputs/meta_cross_audit/`](./outputs/meta_cross_audit/)) reveals that the econometric flaws in Grier & Grier (2026) are part of a broader global measurement cascade.
 
 ### 1. The Wrong-Gauge Pair — PWT `rgdpe` vs. `rgdpna` & WGI's Sovereign Scale-Swap Shock
 
@@ -383,5 +367,27 @@ Placing this re-audit alongside our companion **V-Dem Audit Trilogy** ([`ruralhu
 
 ![One Country, Four Witnesses](./figures/cross_audit/04_one_country_four_witnesses.jpg)
 
-* **Plain-English Explainer:** Instead of trusting a single uncalibrated lens, our three-study program triangulates India across four distinct institutional instruments: **V-Dem** (expert panels), **World Bank WGI** (multi-source composite), **WJP 2026** (`18/18` peer split screen: Audit `+0.0739`, Executive Corruption `+0.0676`, Civil Justice `+0.0296` vs. Criminal Justice `-0.0558`, Judicial Checks `-0.0596`), and **PWT 11.0 `rgdpna` / World Bank WDI** (`+81.5%` cumulative 2013–2025 real per-capita growth, `#4/19`, overtaking Bangladesh).
-<!-- CROSS_AUDIT_SYNTHESIS_END -->
+* **Plain-English Explainer:** Instead of trusting a single uncalibrated lens, our four-repository audit program triangulates India across four distinct institutional instruments: **V-Dem** (expert panels), **World Bank WGI** (multi-source composite), **WJP 2026** (`18/18` peer split screen: Audit `+0.0739`, Executive Corruption `+0.0676`, Civil Justice `+0.0296` vs. Criminal Justice `-0.0558`, Judicial Checks `-0.0596`), and **PWT 11.0 `rgdpna` / World Bank WDI** (`+81.5%` cumulative 2013–2025 real per-capita growth, `#4/19`, overtaking Bangladesh).
+
+---
+
+## AI Transparency & Citation
+
+This audit pipeline, econometric checks, visual explainers, and figures were directed, executed locally against official primary archives, and verified by **Ajay Kumar** (*mutursprache*, ISSN 3056-6541) with analytical and coding assistance from **Google Gemini** (December 2026).
+
+```bibtex
+@report{Kumar2026GrierReAudit,
+  author      = {Kumar, Ajay},
+  title       = {Beyond Level-Anchored Synthetics and Uncalibrated Expert Silos:
+                 A Forensic Methodological Re-Audit of Grier \& Grier (2026)
+                 on India's Growth and Governance (1984--2025)},
+  type        = {Open-Science Forensic Re-Audit},
+  institution = {mutursprache},
+  issn        = {3056-6541},
+  date        = {2026-12-29},
+  url         = {https://github.com/ruralhuman/grier-2026-india-audit},
+  note        = {Licensed under CC BY-SA 4.0}
+}
+```
+
+Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** (see [`LICENSE`](./LICENSE)).
