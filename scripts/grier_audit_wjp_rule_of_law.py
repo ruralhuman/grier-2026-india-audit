@@ -9,8 +9,9 @@ from pathlib import Path
 import pandas as pd
 
 GOV_DONORS_18 = [
-    "ARG", "BGD", "BRA", "CHL", "COL", "EGY", "ETH", "GHA", "IDN",
-    "KEN", "MEX", "MMR", "PER", "PHL", "POL", "THA", "TUR", "VNM",
+    "ARG", "BEN", "BRA", "COL", "DOM", "GHA",
+    "GRC", "IDN", "LKA", "MEX", "MYS", "PER",
+    "PHL", "POL", "ROU", "THA", "ZAF", "ZMB",
 ]
 
 METRICS = {
