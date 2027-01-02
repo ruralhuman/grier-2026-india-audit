@@ -69,8 +69,8 @@ def main() -> None:
             ax1.text(v - 0.0022, bar.get_y() + bar.get_height() / 2, f"{v:.4f}", va="center", ha="right", fontsize=8.0, color="#0F172A")
 
     ax1.set_xlim(-0.112, 0.102)
-    ax1.set_title("A. 16-Metric Split Screen (2015–2026, 18/18 Donors)", fontsize=11.0, fontweight="bold", color="#0F172A", loc="left", pad=10)
-    ax1.set_xlabel("Difference-in-Differences: (India Δ 2015→2026) − (18-Donor Mean Δ)", fontsize=9.0, color="#334155")
+    ax1.set_title("A. 16-Metric Split Screen (2015–2026, 17/18 Donors; BEN missing pre-2017–18)", fontsize=11.0, fontweight="bold", color="#0F172A", loc="left", pad=10)
+    ax1.set_xlabel("Difference-in-Differences: (India Δ 2015→2026) − (17-Donor Mean Δ)", fontsize=9.0, color="#334155")
     ax1.tick_params(axis="y", labelsize=8.4)
     ax1.grid(axis="x", linestyle=":", alpha=0.55, color="#94A3B8")
     ax1.spines["top"].set_visible(False)
@@ -108,7 +108,7 @@ def main() -> None:
     bars2 = ax2.barh(y_pos, b_vals, color=b_colors, height=0.52, alpha=0.88, zorder=2)
 
     ax2.hlines(1, min(rol_loo), max(rol_loo), color="#0F172A", linewidth=2.2, zorder=4)
-    ax2.scatter(rol_loo, np.full(len(rol_loo), 1.0), color="#FFFFFF", edgecolor="#0F172A", s=22, zorder=5, label="18 Leave-One-Out DiDs (2015–2026)")
+    ax2.scatter(rol_loo, np.full(len(rol_loo), 1.0), color="#FFFFFF", edgecolor="#0F172A", s=22, zorder=5, label="LOO DiDs (17 donors in WJP) (2015–2026)")
     ax2.hlines(4, min(f2_loo), max(f2_loo), color="#0F172A", linewidth=2.2, zorder=4)
     ax2.scatter(f2_loo, np.full(len(f2_loo), 4.0), color="#FFFFFF", edgecolor="#0F172A", s=22, zorder=5)
 
@@ -142,7 +142,7 @@ def main() -> None:
     )
     fig.text(
         0.5, 0.012,
-        "Source: WJP Rule of Law Index 2026 Historical Data (18/18 donors matched; window 2015–2026 ≠ 2013–2023 WGI/CPI). Exact rank floor = 1/19 (0.0526).",
+        "Source: WJP Rule of Law Index 2026 Historical Data (17/18 matched in WJP; BEN absent pre-2017–18; window 2015–2026 ≠ 2013–2023 WGI/CPI). Exact rank floor = 1/19 (0.0526).",
         ha="center", fontsize=8.0, color="#475569",
     )
 
