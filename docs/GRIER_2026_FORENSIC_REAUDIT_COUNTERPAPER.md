@@ -184,7 +184,7 @@ A valid synthetic-control specification must remain quiet when tested on pre-tre
 
 ### 4.1 V-Dem Donor Concentration and the Greece Distortion
 
-Grier & Grier's governance conclusions rely exclusively on V-Dem expert-coded indices, optimizing separate donor weights for each indicator. In key judicial and rule-of-law synthetics, Eurozone-crisis **Greece** absorbs $74\%$–$90\%$ of total donor weight after temporarily qualifying under their pre-2014 cutoff. Dropping Greece alone flips V-Dem **Judicial Constraints** (`v2x_jucon`) from negative ($-0.069$) to **positive ($+0.034$)**. Similarly, $65.6\%$ of Grier & Grier's headline $+52\%$ V-Dem corruption gap is driven not by Indian deterioration, but by steep post-2014 V-Dem corruption drops in two synthetic donors (**Malaysia** and **Benin**).
+Grier & Grier's governance conclusions rely exclusively on V-Dem expert-coded indices, optimizing separate donor weights for each indicator. In key judicial and rule-of-law synthetics, Eurozone-crisis **Greece** absorbs $74\%$–$90\%$ of total donor weight after temporarily qualifying under their pre-2014 cutoff. Dropping Greece alone flips V-Dem **Judicial Constraints** (`v2x_jucon`) from negative ($-0.069$) to **positive ($+0.034$)**. Similarly, $65.6\%$ of the 2023 V-Dem corruption gap ($+0.1985$ of $+0.3025$) reflects the total non-Indian-change residual (the 2013 baseline offset plus all 18 donors' synthetic drift), rather than **Malaysia** and **Benin** alone—though Malaysia ($w = 0.2759$) and Benin ($w = 0.1622$) still account for a major share ($40.8\%$ of the 2023 gap; $44.1\%$ reduction in the leave-out SCM).
 
 ### 4.2 World Bank WGI (2024 & 2026) and Transparency International CPI
 
