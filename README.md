@@ -2,7 +2,8 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25905938.svg)](https://doi.org/10.5281/zenodo.25905938)
+[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.5281%2Fzenodo.25906015-00539B.svg)](https://doi.org/10.5281/zenodo.25906015)
+[![Archive DOI](https://img.shields.io/badge/Archive%20DOI-10.5281%2Fzenodo.25905938-2563EB.svg)](https://doi.org/10.5281/zenodo.25905938)
 [![Status](https://img.shields.io/badge/Audit-Phases%201--6%20%2B%20WJP%202026-00539B.svg)](#for-researchers-six-verified-headline-findings)
 
 Open-science replication repository and plain-English visual guide for the independent forensic methodological re-audit of **Grier & Grier (2026)**, *"Populism in Power: Governance and Income in Modi's India"* (formerly *"Promises, Promises"*, SSRN 7248338). Companion to the [V-Dem Forensic Methodological Audit Trilogy](https://github.com/ruralhuman/vdem-v16-audit-india) and the [WGI 2026 Sovereign Audit](https://github.com/ruralhuman/wgi-sovereign-audit).
@@ -387,9 +388,9 @@ This audit pipeline, econometric checks, visual explainers, and figures were dir
   institution = {mutursprache},
   issn        = {3056-6541},
   date        = {2027-01-02},
-  doi         = {10.5281/zenodo.25905938},
+  doi         = {10.5281/zenodo.25906015},
   url         = {https://github.com/ruralhuman/grier-2026-india-audit},
-  note        = {Licensed under CC BY-SA 4.0}
+  note        = {Replication archive DOI: 10.5281/zenodo.25905938; Licensed under CC BY-SA 4.0}
 }
 ```
 

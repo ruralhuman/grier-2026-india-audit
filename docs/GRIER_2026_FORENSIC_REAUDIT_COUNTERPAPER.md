@@ -8,7 +8,8 @@ By **Ajay Kumar** · Independent Researcher, Münster, Germany · `mutursprache.
 | :--- | :--- |
 | **Author & Series** | Ajay Kumar (Independent Researcher, Münster, Germany; *mutursprache*, ISSN 3056-6541); companion to the Open-Science V-Dem Audit Trilogy (Kumar, 2026a–c) and the WGI 2026 Sovereign Audit (Kumar, 2026d) |
 | **Release Version & Date** | Version 1.2.1 (Phases 1–6 + Pool-Matched WJP 2026 Edition) · January 2, 2027 |
-| **DOI (Zenodo Archive)** | [10.5281/zenodo.25905938](https://doi.org/10.5281/zenodo.25905938) |
+| **Paper DOI (Zenodo PDF)** | [10.5281/zenodo.25906015](https://doi.org/10.5281/zenodo.25906015) |
+| **Archive DOI (Replication Code)** | [10.5281/zenodo.25905938](https://doi.org/10.5281/zenodo.25905938) |
 | **Audited Specification** | Grier, K., & Grier, R. (2026), *"Populism in Power: Governance and Income in Modi's India"* (formerly *"Promises, Promises"*, SSRN 7248338; October 2026 rule-based 18-donor income & governance panels and Section 07 *The Wire* exchange) |
 | **Primary Archives** | Grier & Grier (2026) replication package (`income_panel.csv`, `governance_panel.csv`, `descriptive_figures_A11_A12.csv`, `paths_india_synthetic.csv`); Penn World Table 11.0 (Oct 2025, DOI `10.34894/fabvlr`, `pwt110.xlsx`, `pwt110_trade_detail.dta`); World Bank WDI (`NY.GDP.PCAP.PP.KD`, `NY.GDP.PCAP.KD`, through 2025); World Bank WGI 2024 (`wgidataset.dta`) & WGI 2026 (`wgidataset_with_sourcedata-2026.dta`); Transparency International CPI (2013–2023); World Justice Project (WJP) Rule of Law Index 2026 Historical Data (2014–2026, `17/18` governance donors matched pre-2017–18; `BEN` enters post-2017–18) |
 | **Analytical Scope** | Temporal gap decomposition, PWT 11.0 currency & variable audit, exact 10-predictor nested-V & LOO checks, 19-country valuation wedge & terms-of-trade attribution, Ferman–Pinto demeaned SCM, Arkhangelsky et al. SDID, exact $1/N$ permutation inference, 2004 & 2011–2013 in-time placebos, quadruple-index governance triangulation, and Section 4A measurement-break forensics |
@@ -400,8 +401,8 @@ python3 scripts/qa_check.py && shasum -a 256 -c SHA256SUMS.txt
   institution = {mutursprache},
   issn        = {3056-6541},
   date        = {2027-01-02},
-  doi         = {10.5281/zenodo.25905938},
+  doi         = {10.5281/zenodo.25906015},
   url         = {https://github.com/ruralhuman/grier-2026-india-audit},
-  note        = {Licensed under CC BY-SA 4.0}
+  note        = {Replication archive DOI: 10.5281/zenodo.25905938; Licensed under CC BY-SA 4.0}
 }
 ```

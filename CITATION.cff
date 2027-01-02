@@ -25,8 +25,11 @@ authors:
     country: "DE"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25906015"
+    description: "Zenodo DOI for the v1.2.1 Counter-Paper PDF (Report)"
+  - type: doi
     value: "10.5281/zenodo.25905938"
-    description: "Zenodo archive DOI for v1.2.1"
+    description: "Zenodo DOI for the v1.2.1 Replication Archive (Code & Data)"
   - type: other
     value: "ISSN 3056-6541"
     description: "mutursprache publication ISSN"
