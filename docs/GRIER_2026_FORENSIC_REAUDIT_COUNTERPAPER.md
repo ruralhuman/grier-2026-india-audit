@@ -2,16 +2,16 @@
 
 **Decomposing Penn World Table 11.0 Valuation Wedges (`rgdpe` vs. `rgdpna`), Exact 10-Predictor Nested-V Sensitivity, Two-Way Synthetic Difference-in-Differences (SDID), Exact Permutation Floors, Pre-Modi In-Time Placebos, and Quadruple-Index Governance Triangulation (V-Dem, WGI 2024/2026, TI CPI, and WJP 2026)**
 
-By **Ajay Kumar** · Independent Researcher, Münster, Germany · `mutursprache.de` (ISSN 3056-6541) · December 29, 2026 · Version 1.2.0 (Phases 1–6 + WJP 2026 Verified) · CC BY-SA 4.0
+By **Ajay Kumar** · Independent Researcher, Münster, Germany · `mutursprache.de` (ISSN 3056-6541) · January 2, 2027 · Version 1.2.1 (Phases 1–6 + Pool-Matched WJP 2026 Verified) · CC BY-SA 4.0
 
 | Audit Metadata | Details |
 | :--- | :--- |
 | **Author & Series** | Ajay Kumar (Independent Researcher, Münster, Germany; *mutursprache*, ISSN 3056-6541); companion to the Open-Science V-Dem Audit Trilogy (Kumar, 2026a–c) and the WGI 2026 Sovereign Audit (Kumar, 2026d) |
-| **Release Version & Date** | Version 1.2.0 (Phases 1–6 + WJP 2026 Edition) · December 29, 2026 |
+| **Release Version & Date** | Version 1.2.1 (Phases 1–6 + Pool-Matched WJP 2026 Edition) · January 2, 2027 |
 | **Audited Specification** | Grier, K., & Grier, R. (2026), *"Populism in Power: Governance and Income in Modi's India"* (formerly *"Promises, Promises"*, SSRN 7248338; October 2026 rule-based 18-donor income & governance panels and Section 07 *The Wire* exchange) |
-| **Primary Archives** | Grier & Grier (2026) replication package (`income_panel.csv`, `governance_panel.csv`, `descriptive_figures_A11_A12.csv`, `paths_india_synthetic.csv`); Penn World Table 11.0 (Oct 2025, DOI `10.34894/fabvlr`, `pwt110.xlsx`, `pwt110_trade_detail.dta`); World Bank WDI (`NY.GDP.PCAP.PP.KD`, `NY.GDP.PCAP.KD`, through 2025); World Bank WGI 2024 (`wgidataset.dta`) & WGI 2026 (`wgidataset_with_sourcedata-2026.dta`); Transparency International CPI (2013–2023); World Justice Project (WJP) Rule of Law Index 2026 Historical Data (2014–2026, `18/18` donors) |
+| **Primary Archives** | Grier & Grier (2026) replication package (`income_panel.csv`, `governance_panel.csv`, `descriptive_figures_A11_A12.csv`, `paths_india_synthetic.csv`); Penn World Table 11.0 (Oct 2025, DOI `10.34894/fabvlr`, `pwt110.xlsx`, `pwt110_trade_detail.dta`); World Bank WDI (`NY.GDP.PCAP.PP.KD`, `NY.GDP.PCAP.KD`, through 2025); World Bank WGI 2024 (`wgidataset.dta`) & WGI 2026 (`wgidataset_with_sourcedata-2026.dta`); Transparency International CPI (2013–2023); World Justice Project (WJP) Rule of Law Index 2026 Historical Data (2014–2026, `17/18` governance donors matched pre-2017–18; `BEN` enters post-2017–18) |
 | **Analytical Scope** | Temporal gap decomposition, PWT 11.0 currency & variable audit, exact 10-predictor nested-V & LOO checks, 19-country valuation wedge & terms-of-trade attribution, Ferman–Pinto demeaned SCM, Arkhangelsky et al. SDID, exact $1/N$ permutation inference, 2004 & 2011–2013 in-time placebos, quadruple-index governance triangulation, and Section 4A measurement-break forensics |
-| **Replication Repository** | `https://github.com/ruralhuman/grier-2026-india-audit` (`v1.2.0`; 15 open Python scripts under `scripts/`, 8 verified JSON/CSV outputs under `outputs/`, 7 vector/raster publication figures + 8 editorial illustrations (`00`–`07`) + 4 cross-study plates under `figures/`, cryptographic `SHA256SUMS.txt`) |
+| **Replication Repository** | `https://github.com/ruralhuman/grier-2026-india-audit` (`v1.2.1`; 15 open Python scripts under `scripts/`, 8 verified JSON/CSV outputs under `outputs/`, 7 vector/raster publication figures + 8 editorial illustrations (`00`–`07`) + 4 cross-study plates under `figures/`, cryptographic `SHA256SUMS.txt`) |
 | **Companion Essay** | [https://mutursprache.de/2026/grier-2026-india-audit-double-fail-illusion/](https://mutursprache.de/2026/grier-2026-india-audit-double-fail-illusion/) |
 | **Open License** | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
 
@@ -23,9 +23,9 @@ By **Ajay Kumar** · Independent Researcher, Münster, Germany · `mutursprache.
 
 ## Abstract
 
-Grier & Grier (2026) apply Synthetic Control Methods (SCM) to rule-based 18-country donor pools (1984–2023) and conclude that India under Prime Minister Narendra Modi suffered a "double fail": a per-capita income shortfall of $-\$1,095$ by 2023 (mislabeled as "2017 international dollars") and an across-the-board institutional collapse—including a $+52\%$ surge in political corruption—measured exclusively via Varieties of Democracy (V-Dem). Auditing their October 2026 18-donor replication package across six empirical phases against Penn World Table (PWT) 11.0, World Bank WDI (through 2025), World Bank WGI (2024 and 2026 vintages), Transparency International CPI, and the World Justice Project (WJP) Rule of Law Index 2026 overturns both halves of the "double fail" thesis.
+Grier & Grier (2026) apply Synthetic Control Methods (SCM) to rule-based 18-country donor pools (1984–2023) and conclude that India under Prime Minister Narendra Modi suffered a "double fail": a per-capita income shortfall of $-\$1,095$ by 2023 (mislabeled as "2017 international dollars") and an across-the-board institutional collapse—including a $+52\%$ surge in political corruption—measured exclusively via Varieties of Democracy (V-Dem). Auditing their October 2026 18-donor replication package across six empirical phases against Penn World Table (PWT) 11.0, World Bank WDI (through 2025), World Bank WGI (2024 and 2026 vintages), Transparency International CPI, and the World Justice Project (WJP) Rule of Law Index 2026 challenges the robustness of both halves of the "double fail" thesis.
 
-First, even on Grier & Grier's own `rgdpe/pop` series, $70.6\%$ ($-\$773.45$) of the $-\$1,095.49$ gap stems from a pre-Modi 2013 deficit ($-\$197.52$, $18.0\%$) plus a single asymmetric 2020 COVID-19 lockdown step ($-\$575.93$, $52.6\%$), while India outperformed Synthetic India in 2021, 2022, and 2023 ($+\$127.24$). Second, Grier & Grier use PWT's expenditure-PPP level variable (`rgdpe`, denominated in Constant 2021 USD, not 2017 USD) rather than Groningen's prescribed constant national-accounts growth variable (`rgdpna`). Switching strictly to `rgdpna/pop` inside the exact same PWT 11.0 file flips all-lags levels SCM to $+\$552$ (cutting pre-RMSPE $23\%$–$37\%$ to $36.32$) and flips Grier & Grier's exact 10-predictor nested-V specification from $-\$1,070$ ($\text{RMSPE} = 57.45$) to $+\$431$ ($\text{RMSPE} = 40.74$, $p_{\text{exact}} = 0.211$), with log nested-V at $+5.89\%$ ($p_{\text{exact}} = 0.474$). Decomposing all 19 countries shows why: `rgdpe` inflated 2013–2023 growth relative to `rgdpna` by $+60.3\text{ pp}$ in Ethiopia ($36.3\%$ donor weight) and $+20.6\text{ pp}$ in Bangladesh ($31.3\%$ weight), while leaving India nearly unchanged ($-0.4\text{ pp}$); across the 19-country pool, this valuation wedge correlates at $r = 0.411$ with terms-of-trade shifts (`pl_x/pl_m`). Third, modern two-way estimators—Ferman–Pinto demeaned SCM ($+3.3\%$) and Arkhangelsky et al. (2021) Synthetic Difference-in-Differences (SDID)—flip all five `rgdpe/pop` specifications positive ($+\$426$ ATT; $+\$970$ in 2023), place PWT Total Factor Productivity (`rtfpna`) at $+6.4\%$ ATT, and extend India's World Bank WDI lead through 2025 to $+81.5\%$ cumulative growth (rank #4 of 19, overtaking Bangladesh at $+79.9\%$; SDID ATT $+10.6\%$, $+23.1\%$ in 2025). Fourth, exact permutation inference ($p_{\text{exact}} = \text{rank}/N$) sets a mathematical floor of $1/19 = 0.0526$—meaning zero outcomes reach $p < 0.05$—while Grier & Grier's nested-V SCM fails pre-Modi in-time placebos in 2012–2013 (`Fake T = 2013`: $-\$194.8$, rank $1/19$) and triggers an identical rank $2/19$ false alarm ($-\$788$, $p_{\text{strict}} = 0.056$) on the 2004–2013 UPA decade. Fifth, triangulating governance across three external benchmarks on the matched governance donor pool (BEN missing in WJP before 2017–2018) reveals a split screen rather than a uniform collapse: World Bank WGI reverses state capacity (Government Effectiveness $+0.464$, Regulatory Quality $+0.240$, Political Stability $+0.020$ in WGI 2026; 5 of 6 positive in WGI 2024), TI CPI rises from $36$ to $39$ ($\text{SDID ATT} = +3.10$, $p = 0.474$), and WJP 2026 (`2015–2026`, `18/18` donors) shows India outperforming on Audit & Review ($+0.0739$ DiD), Executive Corruption ($+0.0676$), Civil Justice ($+0.0296$), and Overall Rule of Law ($+0.0082$, positive across all 18 leave-one-out exclusions), while trailing on Criminal System Corruption ($-0.0833$), Judicial Checks ($-0.0596$), Criminal Justice ($-0.0558$), and Fundamental Rights ($-0.0285$).
+First, even on Grier & Grier's own `rgdpe/pop` series, $70.6\%$ ($-\$773.45$) of the $-\$1,095.49$ gap stems from a pre-Modi 2013 deficit ($-\$197.52$, $18.0\%$) plus a single asymmetric 2020 COVID-19 lockdown step ($-\$575.93$, $52.6\%$), while India outperformed Synthetic India in 2021, 2022, and 2023 ($+\$127.24$). Second, Grier & Grier use PWT's expenditure-PPP level variable (`rgdpe`, denominated in Constant 2021 USD, not 2017 USD) rather than Groningen's constant national-accounts output-growth variable (`rgdpna`). Switching strictly to `rgdpna/pop` inside the exact same PWT 11.0 file flips all-lags levels SCM to $+\$552$ (cutting pre-RMSPE $23\%$–$37\%$ to $36.32$) and flips Grier & Grier's exact 10-predictor nested-V specification from $-\$1,070$ ($\text{RMSPE} = 57.45$) to $+\$431$ ($\text{RMSPE} = 40.74$, $p_{\text{exact}} = 0.211$), with log nested-V at $+5.89\%$ ($p_{\text{exact}} = 0.474$). Decomposing all 19 countries shows why: `rgdpe` inflated 2013–2023 growth relative to `rgdpna` by $+60.3\text{ pp}$ in Ethiopia ($36.3\%$ donor weight) and $+20.6\text{ pp}$ in Bangladesh ($31.3\%$ weight), while leaving India nearly unchanged ($-0.4\text{ pp}$); across the 19-country pool, this valuation wedge correlates at $r = 0.411$ with terms-of-trade shifts (`pl_x/pl_m`). Third, modern two-way estimators—Ferman–Pinto demeaned SCM ($+3.3\%$) and Arkhangelsky et al. (2021) Synthetic Difference-in-Differences (SDID)—flip all five `rgdpe/pop` specifications positive ($+\$426$ ATT; $+\$970$ in 2023), place PWT Total Factor Productivity (`rtfpna`) at $+6.4\%$ ATT, and extend India's World Bank WDI lead through 2025 to $+81.5\%$ cumulative growth (rank #4 of 19, overtaking Bangladesh at $+79.9\%$; SDID ATT $+10.6\%$, $+23.1\%$ in 2025). Fourth, exact permutation inference ($p_{\text{exact}} = \text{rank}/N$) sets a mathematical floor of $1/19 = 0.0526$—meaning zero outcomes reach $p < 0.05$—while Grier & Grier's nested-V SCM fails pre-Modi in-time placebos in 2012–2013 (`Fake T = 2013`: $-\$194.8$, rank $1/19$) and triggers an identical rank $2/19$ false alarm ($-\$788$, $p_{\text{strict}} = 0.056$) on the 2004–2013 UPA decade. Fifth, triangulating governance across three external benchmarks on the matched governance donor pool (BEN missing in WJP before 2017–2018) reveals a split screen rather than a uniform collapse: World Bank WGI reverses state capacity (Government Effectiveness $+0.464$, Regulatory Quality $+0.240$, Political Stability $+0.020$ in WGI 2026; 5 of 6 positive in WGI 2024), TI CPI rises from $36$ to $39$ ($\text{SDID ATT} = +3.10$, $p = 0.474$), and WJP 2026 (`2015–2026`, `17/18` governance donors matched; `BEN` absent pre-2017–18) shows a structural split screen—India outperforms on Executive Corruption ($+0.0487$ DiD), Audit & Review ($+0.0324$), Absence of Corruption ($+0.0287$, positive across all 17 active leave-one-out exclusions: $+0.0247$ to $+0.0339$), Judicial Corruption ($+0.0287$), and Civil Justice ($+0.0286$), while Overall Rule of Law is slightly negative ($-0.0050$ DiD; $+0.0177$ over `2014–2026`) and India trails on Judicial Checks ($-0.0954$), Criminal System Corruption ($-0.0791$), Criminal Justice ($-0.0616$), and Fundamental Rights ($-0.0517$).
 
 ---
 
@@ -38,7 +38,7 @@ Grier & Grier (2026), *"Populism in Power: Governance and Income in Modi's India
 This counter-paper audits **exclusively the October 2026 18-donor specification** using Grier & Grier's own replication package and six official primary archives. To establish a rigorous, non-polemical baseline, we state our epistemic boundary upfront:
 
 1. **No Fabrication or Fraud:** Grier & Grier's primary `rgdpe/pop` series matches official Penn World Table 11.0 to four decimal places ($\text{ratio} = 1.0000$), and their Stata logs reproduce their reported tables. Every critique in this paper is strictly methodological, econometric, and cross-index.
-2. **Explicit Empirical Concessions:** Rejecting an overclaimed macroeconomic and governance "double fail" does not deny genuine institutional concerns. Across our audit, we explicitly confirm post-2014 declines in Lok Sabha bills referred to parliamentary committees ($60\%$–$71\%$ down to $16\%$–$28\%$), declines in Voice & Accountability / Freedom of Expression indicators (V-Dem and WGI 2026 `VA = -0.515`, though statistically insignificant at $p_{\text{exact}} = 0.211$), and relative declines on WJP 2026 criminal-justice ($-0.0558$ DiD) and judicial-checks ($-0.0596$ DiD) sub-factors.
+2. **Explicit Empirical Concessions:** Rejecting an overclaimed macroeconomic and governance "double fail" does not deny genuine institutional concerns. Across our audit, we explicitly confirm post-2014 declines in Lok Sabha bills referred to parliamentary committees ($60\%$–$71\%$ down to $16\%$–$28\%$), declines in Voice & Accountability / Freedom of Expression indicators (V-Dem and WGI 2026 `VA = -0.515`, though statistically insignificant at $p_{\text{exact}} = 0.211$), and relative declines on WJP 2026 criminal-justice ($-0.0616$ DiD) and judicial-checks ($-0.0954$ DiD) sub-factors.
 
 Table 1.1 summarizes the six verified methodological flaws uncovered across Phases 1–6 of this re-audit.
 
@@ -46,11 +46,11 @@ Table 1.1 summarizes the six verified methodological flaws uncovered across Phas
 
 | # | Methodological Flaw | Audit Layer | Verified Quantitative Evidence | Substantive Consequence |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | **Wrong PWT 11.0 Variable & Currency Mislabel** | PWT 11.0 (`1984–2023`, 18 donors) | `rgdpe/pop` is Constant 2021 USD ($\text{ratio} = 1.0000$), mislabeled as "2017 PPP USD." Swapping to PWT's prescribed growth variable `rgdpna/pop` flips all-lags SCM to $+\$552$ ($\text{RMSPE} = 36.32$) and exact 10-predictor nested-V from $-\$1,070$ to $+\$431$ ($\text{RMSPE} = 40.74$). | Expenditure-PPP valuation wedges in ETH ($+60.3\text{ pp}$) and BGD ($+20.6\text{ pp}$) manufactured the negative income gap. |
+| **1** | **PWT 11.0 Concept Sensitivity (`rgdpe` vs. `rgdpna`) & Currency Mislabel** | PWT 11.0 (`1984–2023`, 18 donors) | `rgdpe/pop` is Constant 2021 USD ($\text{ratio} = 1.0000$), mislabeled as "2017 PPP USD." Swapping from `rgdpe/pop` to constant-price output-growth `rgdpna/pop` flips all-lags SCM to $+\$552$ ($\text{RMSPE} = 36.32$) and exact 10-predictor nested-V from $-\$1,070$ to $+\$431$ ($\text{RMSPE} = 40.74$). | Expenditure-PPP valuation wedges in ETH ($+60.3\text{ pp}$) and BGD ($+20.6\text{ pp}$) manufactured the negative income gap. |
 | **2** | **Pre-Modi Drift & 2020 COVID Asymmetry** | `income_panel.csv` (`2011–2023`) | $70.6\%$ ($-\$773.45$) of the $-\$1,095.49$ gap comes from pre-Modi 2013 ($-\$197.52$, $18.0\%$) + single-year 2020 COVID ($-\$575.93$, $52.6\%$); India beat Synthetic India in 2021–2023 ($+\$127.24$). | Headline decade-loss framing conflates late-UPA slowdown and asymmetric lockdown timing with post-2014 policy. |
 | **3** | **Estimator Reversal & Endpoint Trap** | SDID, Ferman–Pinto, WDI (`2013–2025`) | SDID flips all five `rgdpe/pop` specs positive ($+\$426$ ATT / $+\$970$ in 2023); `rtfpna` TFP SDID $= +6.4\%$ ATT. On WDI through 2025, India hits $+81.5\%$ (#4/19), overtaking BGD ($+79.9\%$); SDID ATT $= +10.6\%$ ($+23.1\%$ in 2025). | Stopping at 2023 under level-anchored SCM captures maximum post-COVID drag just before India overtakes Bangladesh. |
 | **4** | **Exact Permutation Floors & Pre-Modi Placebos** | Exact $1/N$ inference & 2004 / 2011–13 placebos | With $N = 19$, exact $p$-value floor is $1/19 = 0.0526$ (zero outcomes reach $p < 0.05$). Un-demeaned SCM fails 2013 placebo ($-\$194.8$, rank $1/19$) and triggers rank $2/19$ ($-\$788$, $p_{\text{strict}} = 0.056$) on the **2004–2013 UPA decade**. | Software $p = 0.00$ optics overstate precision; the estimator rings the same crisis alarm ten years before Modi took office. |
-| **5** | **Quadruple-Index Governance Split Screen** | V-Dem vs. WGI 2024/2026, TI CPI, WJP 2026 | WGI reverses state capacity (`GE +0.464`, `RQ +0.240`, `PV +0.020`; 5/6 positive in WGI 2024); TI CPI rises $36 \to 39$ ($\text{SDID ATT} = +3.10$); WJP 2026 (`18/18` donors) shows $+0.0739$ Audit & $+0.0676$ Exec. Corruption vs. $-0.0558$ Criminal Justice; dropping Greece flips V-Dem `jucon` to $+0.034$. | Single-index V-Dem reliance hides institutional divergence between rising administrative/audit capacity and lagging criminal justice/expression. |
+| **5** | **Quadruple-Index Governance Split Screen** | V-Dem vs. WGI 2024/2026, TI CPI, WJP 2026 | WGI reverses state capacity (`GE +0.464`, `RQ +0.240`, `PV +0.020`; 5/6 positive in WGI 2024); TI CPI rises $36 \to 39$ ($\text{SDID ATT} = +3.10$); WJP 2026 (`17/18` donors; `BEN` absent pre-2017–18) shows $+0.0487$ Exec. Corruption & $+0.0324$ Audit vs. $-0.0954$ Judicial Checks & $-0.0616$ Criminal Justice (Overall RoL $-0.0050$); dropping Greece flips V-Dem `jucon` to $+0.034$. | Single-index V-Dem reliance hides institutional divergence between rising administrative/audit capacity and lagging criminal justice/expression. |
 | **6** | **Section 4A Measurement Breaks** | `descriptive_figures_A11_A12.csv` | $22.7\%$ ($-5,933$) of FCRA's decline occurred on one statutory lapse day (Jan 1, 2022) under UPA-era FCRA 2010; Section 69A mixes *orders* (2013) with *URLs/accounts* (2014–23); Hate Crime Watch truncates in Dec 2018. | Administrative series discontinuities are presented as continuous regime deterioration without unit-break adjustments. |
 
 ---
@@ -59,7 +59,7 @@ Table 1.1 summarizes the six verified methodological flaws uncovered across Phas
 
 ### 2.1 Base-Year Currency Audit (`rgdpe/pop`)
 
-Grier & Grier (2026) and their companion website report India's income shortfall in *"2017 international dollars per person"* while citing Penn World Table 11.0. Direct programmatic verification against Groningen's official PWT 11.0 release (published October 7, 2025; Feenstra, Inklaar, & Timmer, 2015, *AER*; DOI `10.34894/fabvlr`) shows that PWT 11.0 is denominated in **Constant 2021 US dollars**, and the ratio of official PWT 11.0 `rgdpe/pop` (2021 USD) to Grier & Grier's `income_panel.csv` is identically $1.0000$ across the panel (India $= \$5,473.42$ in 2013 and $\$8,723.44$ in 2023). While a base-year label error does not alter percentage gaps, it signals a deeper variable-selection error inside PWT 11.0.
+Grier & Grier (2026) and their companion website report India's income shortfall in *"2017 international dollars per person"* while citing Penn World Table 11.0. Direct programmatic verification against Groningen's official PWT 11.0 release (published October 7, 2025; Feenstra, Inklaar, & Timmer, 2015, *AER*; DOI `10.34894/fabvlr`) shows that PWT 11.0 is denominated in **Constant 2021 US dollars**, and the ratio of official PWT 11.0 `rgdpe/pop` (2021 USD) to Grier & Grier's `income_panel.csv` is identically $1.0000$ across the panel (India $= \$5,473.42$ in 2013 and $\$8,723.44$ in 2023). While a base-year label error does not alter percentage gaps, it motivates a closer concept-sensitivity audit of PWT 11.0's GDP measures.
 
 ### 2.2 Temporal Decomposition of the $-\$1,095.49$ Headline Shortfall
 
@@ -83,7 +83,7 @@ Two empirical facts stand out. First, **70.6%** of the headline 2023 shortfall (
 
 ### 2.3 Same-Dataset PWT 11.0 Reversal (`rgdpe/pop` vs. `rgdpna/pop`) and Exact 10-Predictor Nested-V Check
 
-The decisive econometric flaw lies inside PWT 11.0 itself. Per Feenstra, Inklaar, & Timmer (2015, *AER*, p. 3151) and PWT 11.0 guidance, `cgdpe` targets single-year cross-sections, `rgdpe` targets living standards across countries and over time, and `rgdpna` tracks constant-price output growth; swapping `rgdpe` to `rgdpna` is therefore a concept-sensitivity check rather than a coding error.
+The decisive measure-sensitivity check lies inside PWT 11.0 itself. Per Feenstra, Inklaar, & Timmer (2015, *AER*, p. 3151) and PWT 11.0 guidance, `cgdpe` targets single-year cross-sections, `rgdpe` targets living standards across countries and over time, and `rgdpna` tracks constant-price output growth; swapping `rgdpe` to `rgdpna` is therefore a concept-sensitivity check rather than a coding error.
 
 Swapping strictly from `rgdpe/pop` to `rgdpna/pop` inside the **exact same PWT 11.0 file and 18-donor pool** overturns Grier & Grier's economic result across both all-lags SCM and Grier & Grier's exact 10-predictor nested-V specification (6 outcome lags: 1986, 1991, 1996, 2001, 2006, 2011; plus 4 macro covariates: `csh_g`, `hc`, `csh_x`, `csh_i`) (Tables 2.2 and 2.3; Figures 4, 5, and 7).
 
@@ -210,35 +210,36 @@ Evaluating Grier & Grier's exact 18-donor governance pool on World Bank **Worldw
 *Figure 3 — World Bank WGI (2024 & 2026) vs. Grier & Grier V-Dem counterfactuals on the exact 18-donor governance pool, plus the retroactive 2023 vintage revision shock.*
 
 ### 4.3 WJP Rule of Law Index 2026 & Phase 6 Multi-Window / Leave-One-Out Robustness
-> **Pool-Matched WJP Note (2015–2026):** Using Grier & Grier's actual 18-country governance donor pool (`BEN` is absent in WJP prior to 2017–2018, so $n = 17$), the overall Rule of Law DiD shifts from `+0.0082` to `−0.0050`, while the 4-up/4-down split-screen pattern across sub-factors remains.
 
+To test whether India's institutional record is a uniform collapse or a structural split screen, we audited the **World Justice Project (WJP) Rule of Law Index 2026** (`2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`) across Grier & Grier's exact 18-country governance donor pool (`governance_panel.csv`). Because **Benin (`BEN`)** is absent from WJP prior to 2017–2018, the matched donor pool contains **$n = 17/18$ donors** for `2014–2026` and `2015–2026` (and all $n = 18/18$ donors for `2021–2026`).
 
-To test whether India's institutional record is a uniform collapse or a structural split screen, we audited the **World Justice Project (WJP) Rule of Law Index 2026** (`2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`, `18/18` governance donors matched).
+> **Window, Vintage & Pool-Alignment Caveat:** The WJP 2026 balanced comparison window spans **`2015–2026`** (with `2014–2026` and `2021–2026` sensitivity windows in Phase 6). It must not be conflated with `2013–2023` WGI/TI CPI checks or Grier & Grier's `1984–2023` panel. WJP 2026 also documents a broad global rule-of-law recession (India overall score $0.48$, rank $88/143$). Aligning `GOV_DONORS_18` to `governance_panel.csv` in `v1.2.1` shifts overall Rule of Law DiD (`2015–2026`) from `+0.0082` to `−0.0050` while preserving the **5-up / 11-down split-screen** pattern across the 16 tracked metrics.
 
-> **Window & Vintage Caveat:** The WJP 2026 balanced comparison window spans **`2015–2026`** (with `2014–2026` and `2021–2026` sensitivity windows in Phase 6). It must not be conflated with `2013–2023` WGI/TI CPI checks or Grier & Grier's `1984–2023` panel. WJP 2026 also documents a broad global rule-of-law recession (India overall score $0.48$, rank $88/143$).
+#### Table 4.2 — WJP Rule of Law Index 2026 (Pool-Matched Split Screen, 2015–2026, `17/18` Donors) & Phase 6 Robustness
 
-#### Table 4.2 — WJP Rule of Law Index 2026 (18-Donor Split Screen, 2015–2026) & Phase 6 Robustness
-
-| WJP Metric (`18/18` Donors Matched) | India 2015 | India 2026 | $\Delta$ India | 18-Donor Mean $\Delta$ | Diff-in-Diff |
+| WJP Metric (`17/18` Donors Matched; `BEN` absent pre-2017–18) | India 2015 | India 2026 | $\Delta$ India | 17-Donor Mean $\Delta$ | Diff-in-Diff |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1.3 Audit & Review (`f_1_3`)** | $0.5072$ | $0.5084$ | $+0.0012$ | $-0.0727$ | **$+0.0739$** |
-| **2.1 Executive Corruption (`f_2_1`)** | $0.4095$ | $0.4222$ | $+0.0126$ | $-0.0549$ | **$+0.0676$** |
-| **Factor 2: Absence of Corruption (`f_2`)** | $0.4056$ | $0.4044$ | $-0.0012$ | $-0.0347$ | **$+0.0335$** |
-| **Factor 7: Civil Justice (`f_7`)** | $0.4121$ | $0.4163$ | $+0.0042$ | $-0.0254$ | **$+0.0296$** |
-| **2.2 Judicial Corruption (`f_2_2`)** | $0.4587$ | $0.4704$ | $+0.0117$ | $-0.0139$ | **$+0.0256$** |
-| **Overall Rule of Law Score (`rol_score`)** | $0.5142$ | $0.4828$ | $-0.0314$ | $-0.0397$ | **$+0.0082$** |
-| 1.1 Legislative Checks (`f_1_1`) | $0.6950$ | $0.6236$ | $-0.0714$ | $-0.0697$ | $-0.0017$ |
-| Factor 1: Gov. Constraints (`f_1`) | $0.6175$ | $0.5385$ | $-0.0791$ | $-0.0689$ | $-0.0102$ |
-| Factor 3: Open Government (`f_3`) | $0.6313$ | $0.5798$ | $-0.0516$ | $-0.0363$ | $-0.0153$ |
-| **Factor 4: Fundamental Rights (`f_4`)** | $0.5424$ | $0.4433$ | $-0.0991$ | $-0.0707$ | **$-0.0285$** |
-| **Factor 8: Criminal Justice (`f_8`)** | $0.4880$ | $0.3879$ | $-0.1001$ | $-0.0443$ | **$-0.0558$** |
-| **1.2 Judicial Checks (`f_1_2`)** | $0.7029$ | $0.5840$ | $-0.1189$ | $-0.0592$ | **$-0.0596$** |
-| **8.5 Criminal System Corruption (`f_8_5`)** | $0.5619$ | $0.4552$ | $-0.1066$ | $-0.0233$ | **$-0.0833$** |
+| **2.1 Executive Corruption (`f_2_1`)** | $0.4095$ | $0.4222$ | $+0.0126$ | $-0.0361$ | **$+0.0487$** |
+| **1.3 Audit & Review (`f_1_3`)** | $0.5072$ | $0.5084$ | $+0.0012$ | $-0.0312$ | **$+0.0324$** |
+| **Factor 2: Absence of Corruption (`f_2`)** | $0.4056$ | $0.4044$ | $-0.0012$ | $-0.0299$ | **$+0.0287$** |
+| **2.2 Judicial Corruption (`f_2_2`)** | $0.4587$ | $0.4704$ | $+0.0117$ | $-0.0170$ | **$+0.0287$** |
+| **Factor 7: Civil Justice (`f_7`)** | $0.4121$ | $0.4163$ | $+0.0042$ | $-0.0243$ | **$+0.0286$** |
+| **Overall Rule of Law Score (`rol_score`)** | $0.5142$ | $0.4828$ | $-0.0314$ | $-0.0264$ | **$-0.0050$** |
+| 7.3 Civil Justice Corruption (`f_7_3`) | $0.4680$ | $0.4678$ | $-0.0002$ | $+0.0136$ | $-0.0138$ |
+| 7.4 Civil: No Gov. Influence (`f_7_4`) | $0.6262$ | $0.5579$ | $-0.0683$ | $-0.0400$ | $-0.0283$ |
+| Factor 3: Open Government (`f_3`) | $0.6313$ | $0.5798$ | $-0.0516$ | $-0.0208$ | $-0.0307$ |
+| 1.1 Legislative Checks (`f_1_1`) | $0.6950$ | $0.6236$ | $-0.0714$ | $-0.0268$ | $-0.0446$ |
+| Factor 1: Gov. Constraints (`f_1`) | $0.6175$ | $0.5385$ | $-0.0791$ | $-0.0338$ | $-0.0453$ |
+| 8.6 Criminal: No Gov. Influence (`f_8_6`) | $0.6243$ | $0.5160$ | $-0.1083$ | $-0.0596$ | $-0.0487$ |
+| **Factor 4: Fundamental Rights (`f_4`)** | $0.5424$ | $0.4433$ | $-0.0991$ | $-0.0474$ | **$-0.0517$** |
+| **Factor 8: Criminal Justice (`f_8`)** | $0.4880$ | $0.3879$ | $-0.1001$ | $-0.0384$ | **$-0.0616$** |
+| **8.5 Criminal System Corruption (`f_8_5`)** | $0.5619$ | $0.4552$ | $-0.1066$ | $-0.0276$ | **$-0.0791$** |
+| **1.2 Judicial Checks (`f_1_2`)** | $0.7029$ | $0.5840$ | $-0.1189$ | $-0.0235$ | **$-0.0954$** |
 
-Phase 6 multi-window and leave-one-out checks confirm that India's relative WJP performance is not driven by any single donor: dropping any one of the 18 donors keeps `2015–2026` DiD strictly positive on both `rol_score` ($+0.0052$ dropping `MEX` to $+0.0114$ dropping `ARG`) and `f_2` ($+0.0300$ dropping `THA` to $+0.0406$ dropping `BGD`), while `2014–2026` DiD widens to $+0.0360$ (`rol_score`) and $+0.0542$ (`f_2`) (Figure 6). Exact $1/19 = 0.0526$ permutation floors apply throughout.
+Phase 6 multi-window and leave-one-out checks separate aggregate sensitivity from sub-factor stability: on `rol_score`, `2014–2026` DiD is positive ($+0.0177$), whereas `2015–2026` ($-0.0050$; 17-donor LOO range `-0.0090 (drop MEX) to -0.0020 (drop MYS)`) and `2021–2026` ($-0.0092$, $n = 18$) are slightly negative. By contrast, **Factor 2: Absence of Corruption (`f_2`)** remains strictly positive across every window (`2014–2026`: $+0.0492$; `2015–2026`: $+0.0287$; `2021–2026`: $+0.0059$) and across all 17 active leave-one-out exclusions (`+0.0247 (drop THA) to +0.0339 (drop IDN)`) (Figure 6). Exact permutation floors are $1/18 = 0.0556$ for `2014–2026` and `2015–2026` ($N = 18$) and $1/19 = 0.0526$ for `2021–2026` ($N = 19$).
 
-![Figure 6 — WJP Rule of Law Index 2026: 18-Donor Split Screen & Phase 6 Robustness](../figures/fig_grier_wjp2026_18donor_did_and_loo.png)
-*Figure 6 — WJP 2026 16-metric 18-donor difference-in-differences (`2015–2026`) alongside Phase 6 multi-window and 18-donor leave-one-out stability.*
+![Figure 6 — WJP Rule of Law Index 2026: Pool-Matched Split Screen & Phase 6 Robustness](../figures/fig_grier_wjp2026_18donor_did_and_loo.png)
+*Figure 6 — WJP 2026 16-metric pool-matched difference-in-differences (`2015–2026`, `17/18` governance donors; `BEN` absent pre-2017–18) alongside Phase 6 multi-window and 17-donor leave-one-out stability.*
 
 ### 4.4 Section 4A Descriptive Measurement Breaks & Explicit Concessions
 
@@ -293,7 +294,7 @@ Stand Grier & Grier's exact 10-predictor recipe in front of the expenditure-PPP 
 
 ![The Split-Screen Courthouse](../figures/illustrations/06_split_screen_courthouse.jpg)
 
-On WJP 2026 (`2015–2026`, `18/18` donors), India's justice system is a two-wing courthouse: the civil-justice, executive-corruption, and audit wing is sunlit and outperforms peers ($+0.0739$ Audit, $+0.0676$ Exec. Corruption, $+0.0296$ Civil Justice, $+0.0082$ Overall ROL—supported by an 18-donor arch where removing any single block keeps DiD positive), while the criminal-justice and judicial-checks wing is congested and trails ($-0.0558$ Criminal Justice, $-0.0596$ Judicial Checks, $-0.0833$ Criminal Corruption).
+On WJP 2026 (`2015–2026`, `17/18` governance donors matched; `BEN` absent pre-2017–18), India's justice system is a two-wing courthouse: the civil-justice, executive-corruption, and audit wing is sunlit and outperforms peers ($+0.0487$ Exec. Corruption, $+0.0324$ Audit & Review, $+0.0287$ Absence/Judicial Corruption—supported by a 17-donor arch where removing any single donor keeps Absence of Corruption DiD strictly positive at $+0.0247$ to $+0.0339$—and $+0.0286$ Civil Justice), while Overall Rule of Law sits slightly negative ($-0.0050$ DiD; $+0.0177$ over `2014–2026`) and the criminal-justice and judicial-checks wing trails ($-0.0954$ Judicial Checks, $-0.0791$ Criminal Corruption, $-0.0616$ Criminal Justice).
 
 ### 5.7 Figure 7 — The Valuation Prism & The False-Alarm Bell
 
@@ -310,7 +311,7 @@ Shine real national-accounts growth (`rgdpna`) through the `rgdpe` valuation pri
 | **Figure 3** | **Red Lens vs. Inspection Team** | Uniform collapse & $+52\%$ corruption | WGI `GE` ($+0.46$), `RQ` ($+0.24$), and TI CPI ($36 \to 39$) move opposite; Voice & committees genuinely declined |
 | **Figure 4** | **Wrong Gauge & Frozen Clock** | PWT 11.0 proves lag | `rgdpna` flips $-\$1,095 \to +\$552$; TFP $+6.4\%$; extending to 2025 puts India #4/19 ($+81.5\%$), overtaking BGD ($+79.9\%$) |
 | **Figure 5** | **Valuation Funhouse Mirror** | Exact 10-predictor lag ($-\$1,070$) | Exact 10 predictors on `rgdpna/pop` flip to $+\$431$ ($\text{RMSPE } 40.74$ vs. $57.45$); ETH/BGD wedges drive the gap |
-| **Figure 6** | **Split-Screen Courthouse** | Uniform institutional collapse | WJP 2026 (`2015–2026`): Audit $+0.0739$, Exec. Corr. $+0.0676$, Civil $+0.0296$ vs. Crim. $-0.0558$, Jud. Checks $-0.0596$; 18/18 LOO positive |
+| **Figure 6** | **Split-Screen Courthouse** | Uniform institutional collapse | WJP 2026 (`2015–2026`, `17/18` donors): Exec. Corr. $+0.0487$, Audit $+0.0324$, Civil $+0.0286$ vs. Jud. Checks $-0.0954$, Crim. $-0.0616$ (RoL $-0.0050$); `f_2` 17/17 LOO positive |
 | **Figure 7** | **Valuation Prism & False Alarm** | Macro covariates & placebos hold | $>99.9\%$ nested-V weight sits on GDP lags; India jumps #6→#4 (`+59.8%`); 2004 UPA placebo rings rank $2/19$ ($-\$788$) |
 
 ---
@@ -326,11 +327,11 @@ Shine real national-accounts growth (`rgdpna`) through the `rgdpe` valuation pri
 | **3. "The income gap was already opening before COVID-19."** | Confirmed transparently in Table 2.1—and it cuts against their thesis: $18.0\%$ ($-\$197.52$) opened *before Modi took office* in 2013, 2013–2019 CAGRs differed by just $-0.85\text{ pp}$ ($5.13\%$ vs. $5.98\%$), and $52.6\%$ occurred in 2020 alone before India beat Synthetic India three years straight (2021–2023). |
 | **4. "Equal-V or dropping Ethiopia on `rgdpna` still yields negative point estimates."** | Reported candidly in Table 2.3: `equal_v` fails pre-fit by $9\times$ ($\text{RMSPE} = 364.17$, starting $-\$1,112$ below Synthetic India in 2013), while `drop_ETH` ($-\$25$) starts at $-\$81$ in 2013—a **$+\$57$ net post-2014 gain**. |
 | **5. "V-Dem captures liberal-democratic erosion that administrative indicators miss."** | We explicitly concede declines in Voice/Expression and Lok Sabha committee referrals. The critique is that V-Dem alone cannot support a blanket "institutional collapse" or "$+52\%$ corruption surge" when WGI state capacity, TI CPI ($36 \to 39$), and WJP 2026 Audit/Executive Corruption/Civil Justice move in the opposite direction. |
-| **6. "WJP 2026 shows India's overall score fell from $0.5142$ to $0.4828$."** | Confirmed openly in Table 4.2. Because WJP 2026 documents a global rule-of-law recession (18-donor mean $\Delta = -0.0397$), India's relative difference-in-differences is positive ($+0.0082$, positive across all 18 LOO exclusions), while its sub-factors split sharply between Audit/Corruption/Civil Justice and Criminal Justice/Judicial Checks. |
+| **6. "WJP 2026 shows India's overall score fell from $0.5142$ to $0.4828$."** | Confirmed openly in Table 4.2. Because WJP 2026 documents a global rule-of-law recession (17-donor mean $\Delta = -0.0264$ across Grier & Grier's matched governance pool, with `BEN` absent pre-2017–18), India's overall Rule of Law DiD is slightly negative over `2015–2026` ($-0.0050$; positive at $+0.0177$ over `2014–2026`), while its sub-factors split sharply between Executive Corruption ($+0.0487$), Audit & Review ($+0.0324$), Absence of Corruption ($+0.0287$; strictly positive across all 17 active LOO exclusions), and Civil Justice ($+0.0286$) versus Judicial Checks ($-0.0954$), Criminal Corruption ($-0.0791$), and Criminal Justice ($-0.0616$). |
 
 ### Five Constructive Standards for Synthetic-Control Country Audits
 
-1. **Match PWT Variables to Research Questions:** Use `rgdpna` (not `rgdpe`) for cross-country growth comparisons over time, and verify base-year currency units directly against GGDC metadata.
+1. **Match PWT Variables to Research Questions:** Pair `rgdpna` with `rgdpe` for cross-country growth comparisons over time (distinguishing constant-price output growth from expenditure-PPP living standards), and verify base-year currency units directly against GGDC metadata.
 2. **Report Two-Way & Demeaned Estimators Alongside Level-Anchored SCM:** Pair classical SCM with Ferman–Pinto demeaned SCM and Arkhangelsky et al. SDID whenever donor pools span heterogeneous income levels.
 3. **Enforce Exact $1/N$ Permutation Inference & Pre-Treatment In-Time Placebos:** Never report $p = 0.00$ when $N = 19$ ($p_{\text{floor}} = 0.0526$), and run both short-horizon and full-regime pre-treatment placebos.
 4. **Triangulate Governance Across Independent Index Families:** Pair expert-coded panels (V-Dem) with multi-source composites (WGI), corruption surveys (TI CPI), and sub-factor rule-of-law audits (WJP), preserving explicit window boundaries.
@@ -338,7 +339,7 @@ Shine real national-accounts growth (`rgdpna`) through the `rgdpe` valuation pri
 
 ### Conclusion
 
-Healthy democracies require rigorous, independent scrutiny of both economic performance and institutional accountability. Auditing Grier & Grier (2026) on their own October 2026 18-donor panels demonstrates that their headline "double fail" narrative is an artifact of expenditure-PPP valuation wedges, pre-Modi baseline drift, asymmetric 2020 lockdown timing, level-anchored matching, and single-index governance reliance. Once Groningen's prescribed growth variable (`rgdpna/pop`), modern two-way estimators, 2024–2025 outturns, and quadruple-index governance benchmarks are applied, India's post-2014 record emerges not as a double collapse, but as resilient real macroeconomic and productivity growth paired with a split-screen institutional landscape—stronger administrative, audit, and civil-justice capacity alongside genuine, ongoing concerns over parliamentary oversight, criminal justice, and freedom of expression.
+Healthy democracies require rigorous, independent scrutiny of both economic performance and institutional accountability. Auditing Grier & Grier (2026) on their own October 2026 18-donor panels demonstrates that their headline "double fail" narrative is an artifact of expenditure-PPP valuation wedges, pre-Modi baseline drift, asymmetric 2020 lockdown timing, level-anchored matching, and single-index governance reliance. Once Groningen's constant-price output-growth variable (`rgdpna/pop`), modern two-way estimators, 2024–2025 outturns, and quadruple-index governance benchmarks are applied, India's post-2014 record emerges not as a double collapse, but as resilient real macroeconomic and productivity growth paired with a split-screen institutional landscape—stronger administrative, audit, and civil-justice capacity alongside genuine, ongoing concerns over parliamentary oversight, criminal justice, and freedom of expression.
 
 ---
 
@@ -346,18 +347,18 @@ Healthy democracies require rigorous, independent scrutiny of both economic perf
 
 ### A1. Formal Econometric Specifications
 
-1. **Nested-V Synthetic Control (Abadie et al., 2010):** Given treated unit $i = 0$ and $J = 18$ donors, donor weights $W^*(V) \in \Delta^{J-1}$ minimize $\|X_0 - X_1 W\|_V^2$ over the 10-predictor vector $X$, while outer diagonal matrix $V^*$ minimizes pre-treatment outcome MSPE $\sum_{t=1984}^{2013} (Y_{0t} - \sum_{j=1}^J w_j^*(V) Y_{jt})^2$.
+1. **Nested-V Synthetic Control (Abadie et al., 2010):** Given treated unit $i = 0$ and $J = 18$ donors, donor weights $W^*(V) \in \Delta^{J-1}$ minimize $‖X_0 - X_1 W‖_V^2$ over the 10-predictor vector $X$, while outer diagonal matrix $V^*$ minimizes pre-treatment outcome MSPE $\sum_{t=1984}^{2013} (Y_{0t} - \sum_{j=1}^J w_j^*(V) Y_{jt})^2$.
 2. **Demeaned SCM (Ferman & Pinto, 2021):** Replaces raw outcomes with pre-treatment demeaned series $\tilde{Y}_{it} = Y_{it} - \bar{Y}_{i,\text{pre}}$ prior to simplex optimization, eliminating level-interpolation bias.
 3. **Synthetic Difference-in-Differences (Arkhangelsky et al., 2021, *AER*):** Estimates the average treatment effect on the treated via weighted two-way fixed effects:
    $$(\hat{\tau}^{\text{sdid}}, \hat{\mu}, \hat{\alpha}, \hat{\beta}) = \arg\min_{\tau,\mu,\alpha,\beta} \sum_{i=0}^{J} \sum_{t=1}^{T} \left(Y_{it} - \mu - \alpha_i - \beta_t - \tau D_{it}\right)^2 \hat{\omega}_i \hat{\lambda}_t,$$
    with regularized unit weights $\hat{\omega}$ and time weights $\hat{\lambda}$.
 4. **WJP 2026 Difference-in-Differences & Leave-One-Out:** For each metric $m$ and window $[t_0, t_1] \in \{[2014, 2026], [2015, 2026], [2021, 2026]\}$,
    $$\text{DiD}_m = (Y_{\text{IND},t_1}^m - Y_{\text{IND},t_0}^m) - \frac{1}{|D|} \sum_{j \in D} (Y_{j,t_1}^m - Y_{j,t_0}^m),$$
-   recomputed across all 18 leave-one-out pools $D \setminus \{j\}$.
+   recomputed across all active leave-one-out pools $D \setminus \{j\}$ ($|D| = 17$ for `2014–2026` and `2015–2026` with `BEN` absent; $|D| = 18$ for `2021–2026`).
 
 ### A2. Open-Science Replication Protocol & Verified Checksums
 
-Every table, figure, and statistic in this manuscript is locally reproducible via `REPLICATION.md` (`v1.2.0`):
+Every table, figure, and statistic in this manuscript is locally reproducible via `REPLICATION.md` (`v1.2.1`):
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
@@ -394,10 +395,10 @@ python3 scripts/qa_check.py && shasum -a 256 -c SHA256SUMS.txt
   title       = {Beyond Level-Anchored Synthetics and Uncalibrated Expert Silos:
                  A Forensic Methodological Re-Audit of Grier \& Grier (2026)
                  on India's Growth and Governance (1984--2025)},
-  type        = {Open-Science Forensic Re-Audit Counter-Paper (v1.2.0)},
+  type        = {Open-Science Forensic Re-Audit Counter-Paper (v1.2.1)},
   institution = {mutursprache},
   issn        = {3056-6541},
-  date        = {2026-12-29},
+  date        = {2027-01-02},
   url         = {https://github.com/ruralhuman/grier-2026-india-audit},
   note        = {Licensed under CC BY-SA 4.0}
 }

@@ -58,7 +58,6 @@ python3 scripts/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/meta
 python3 scripts/qa_check.py
 
 # Refresh cryptographic SHA-256 manifest
-find scripts outputs figures docs LICENSE README.md REPLICATION.md CITATION.cff requirements.txt \
-  -type f ! -name '.DS_Store' ! -name '*.pyc' ! -path '*/__pycache__/*' | sort | xargs shasum -a 256 > SHA256SUMS.txt
+git ls-files | grep -v '^SHA256SUMS\.txt$' | sort | xargs shasum -a 256 > SHA256SUMS.txt
 shasum -a 256 -c SHA256SUMS.txt | tail -n 5
 ```

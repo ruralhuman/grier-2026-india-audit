@@ -104,40 +104,40 @@ Independent public threads raise several methodological objections that overlap 
 | **Exact donor lists & approximate weights** | Imprecise (do not quote) | Social posts mix donor pools and approximate weights (`25%`/`28%`); cite `outputs/` and the replication files for exact sets. |
 | **Governance category error / welfare vs. V-Dem** | Normative (keep empirical) | Delivery metrics (DBT, UPI, infrastructure) differ conceptually from liberal-democratic indices; anchor rebuttals on WGI, TI CPI, `rgdpna`, SDID, placebos, and explicit concessions. |
 
-> **Rejoinder Draft:** Valid concerns about parliamentary committee referrals and press freedom don't require overclaiming a macroeconomic or governance "double fail" — especially when the underlying data points the other way on key checks: India's 2013-2023 gap was already opening before 2014 (from `-$9.54` in 2011 to `-$197.52` in 2013), switching to PWT 11.0's prescribed `rgdpna/pop` flips the main nested-covariate specification to `+$431` (with `2013-2019` CAGRs of `5.13%` vs. `5.98%` for synthetic India), exact permutation floors (`1/N`, such as `1/19 = 0.053`) undercut `p = 0.00` rhetoric, and World Bank WGI plus Transparency International CPI (`36` to `39`) push back against a uniform corruption surge.
+> **Rejoinder Draft:** Valid concerns about parliamentary committee referrals and press freedom don't require overclaiming a macroeconomic or governance "double fail" — especially when the underlying data points the other way on key checks: India's 2013-2023 gap was already opening before 2014 (from `-$9.54` in 2011 to `-$197.52` in 2013), switching to PWT 11.0's constant-price output-growth series `rgdpna/pop` flips the main nested-covariate specification to `+$431` (with `2013-2019` CAGRs of `5.13%` vs. `5.98%` for synthetic India), exact permutation floors (`1/N`, such as `1/19 = 0.053`) undercut `p = 0.00` rhetoric, and World Bank WGI plus Transparency International CPI (`36` to `39`) push back against a uniform corruption surge.
 
-## Table 7 — WJP Rule of Law Index 2026 (18-Donor External Cross-Check)
+## Table 7 — WJP Rule of Law Index 2026 (Pool-Matched Governance Donors; `17/18` in WJP pre-2017–18)
 
-> **Window & Vintage Caveat:** The WJP 2026 `Historical Data` workbook (`2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`, `18/18` donors matched) spans `2014–2026` with `2015–2026` as the balanced comparison window here. Do **not** conflate these `2015–2026` deltas with `2013–2023` WGI/TI CPI checks or Grier & Grier's `1984–2023` panel; WJP 2026 also reflects a broad global rule-of-law recession (India overall score `0.48`, rank `88/143`).
+> **Window & Vintage Caveat:** The WJP 2026 `Historical Data` workbook (`2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`, `17/18` governance donors matched; `BEN` absent prior to 2017–2018) spans `2014–2026` with `2015–2026` as the balanced comparison window here. Do **not** conflate these `2015–2026` deltas with `2013–2023` WGI/TI CPI checks or Grier & Grier's `1984–2023` panel; WJP 2026 also reflects a broad global rule-of-law recession (India overall score `0.48`, rank `88/143`).
 
-| Metric | Donors | India 2015 | India 2026 | Δ India | 18-Donor Mean Δ | Diff-in-Diff |
+| Metric | Donors | India 2015 | India 2026 | Δ India | 17-Donor Mean Δ | Diff-in-Diff |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| WJP Rule of Law Index: Overall Score (`rol_score`) | 18/18 | 0.5142 | 0.4828 | -0.0314 | -0.0397 | +0.0082 |
-| Factor 1: Constraints on Government Powers (`f_1`) | 18/18 | 0.6175 | 0.5385 | -0.0791 | -0.0689 | -0.0102 |
-| 1.1 Legislative checks (`f_1_1`) | 18/18 | 0.6950 | 0.6236 | -0.0714 | -0.0697 | -0.0017 |
-| 1.2 Judicial checks (`f_1_2`) | 18/18 | 0.7029 | 0.5840 | -0.1189 | -0.0592 | -0.0596 |
-| 1.3 Audit & review (`f_1_3`) | 18/18 | 0.5072 | 0.5084 | +0.0012 | -0.0727 | +0.0739 |
-| Factor 2: Absence of Corruption (`f_2`) | 18/18 | 0.4056 | 0.4044 | -0.0012 | -0.0347 | +0.0335 |
-| 2.1 Executive corruption (`f_2_1`) | 18/18 | 0.4095 | 0.4222 | +0.0126 | -0.0549 | +0.0676 |
-| 2.2 Judicial corruption (`f_2_2`) | 18/18 | 0.4587 | 0.4704 | +0.0117 | -0.0139 | +0.0256 |
-| Factor 3: Open Government (`f_3`) | 18/18 | 0.6313 | 0.5798 | -0.0516 | -0.0363 | -0.0153 |
-| Factor 4: Fundamental Rights (`f_4`) | 18/18 | 0.5424 | 0.4433 | -0.0991 | -0.0707 | -0.0285 |
-| Factor 7: Civil Justice (`f_7`) | 18/18 | 0.4121 | 0.4163 | +0.0042 | -0.0254 | +0.0296 |
-| 7.3 Civil justice corruption (`f_7_3`) | 18/18 | 0.4680 | 0.4678 | -0.0002 | +0.0029 | -0.0031 |
-| 7.4 Civil no gov. influence (`f_7_4`) | 18/18 | 0.6262 | 0.5579 | -0.0683 | -0.0667 | -0.0016 |
-| Factor 8: Criminal Justice (`f_8`) | 18/18 | 0.4880 | 0.3879 | -0.1001 | -0.0443 | -0.0558 |
-| 8.5 Criminal system corruption (`f_8_5`) | 18/18 | 0.5619 | 0.4552 | -0.1066 | -0.0233 | -0.0833 |
-| 8.6 Criminal no gov. influence (`f_8_6`) | 18/18 | 0.6243 | 0.5160 | -0.1083 | -0.0841 | -0.0242 |
+| 2.1 Executive Corruption (`f_2_1`) | 17/18 | 0.4095 | 0.4222 | +0.0126 | -0.0361 | +0.0487 |
+| 1.3 Audit & Review (`f_1_3`) | 17/18 | 0.5072 | 0.5084 | +0.0012 | -0.0312 | +0.0324 |
+| Factor 2: Absence of Corruption (`f_2`) | 17/18 | 0.4056 | 0.4044 | -0.0012 | -0.0299 | +0.0287 |
+| 2.2 Judicial Corruption (`f_2_2`) | 17/18 | 0.4587 | 0.4704 | +0.0117 | -0.0170 | +0.0287 |
+| Factor 7: Civil Justice (`f_7`) | 17/18 | 0.4121 | 0.4163 | +0.0042 | -0.0243 | +0.0286 |
+| Overall Rule of Law Score (`rol_score`) | 17/18 | 0.5142 | 0.4828 | -0.0314 | -0.0264 | -0.0050 |
+| 7.3 Civil Justice Corruption (`f_7_3`) | 17/18 | 0.4680 | 0.4678 | -0.0002 | +0.0136 | -0.0138 |
+| 7.4 Civil: No Gov. Influence (`f_7_4`) | 17/18 | 0.6262 | 0.5579 | -0.0683 | -0.0400 | -0.0283 |
+| Factor 3: Open Government (`f_3`) | 17/18 | 0.6313 | 0.5798 | -0.0516 | -0.0208 | -0.0307 |
+| 1.1 Legislative Checks (`f_1_1`) | 17/18 | 0.6950 | 0.6236 | -0.0714 | -0.0268 | -0.0446 |
+| Factor 1: Gov. Constraints (`f_1`) | 17/18 | 0.6175 | 0.5385 | -0.0791 | -0.0338 | -0.0453 |
+| 8.6 Criminal: No Gov. Influence (`f_8_6`) | 17/18 | 0.6243 | 0.5160 | -0.1083 | -0.0596 | -0.0487 |
+| Factor 4: Fundamental Rights (`f_4`) | 17/18 | 0.5424 | 0.4433 | -0.0991 | -0.0474 | -0.0517 |
+| Factor 8: Criminal Justice (`f_8`) | 17/18 | 0.4880 | 0.3879 | -0.1001 | -0.0384 | -0.0616 |
+| 8.5 Criminal System Corruption (`f_8_5`) | 17/18 | 0.5619 | 0.4552 | -0.1066 | -0.0276 | -0.0791 |
+| 1.2 Judicial Checks (`f_1_2`) | 17/18 | 0.7029 | 0.5840 | -0.1189 | -0.0235 | -0.0954 |
 
 ## Table 8 — Phase 6 WJP Window/LOO Sensitivity & PWT 11.0 Wedge Diagnostics
 
-| Check / Window | India Δ | 18-Donor Mean Δ | Diff-in-Diff | Abs-Delta Rank (`1/N` Floor) | LOO 2015–2026 DiD Range |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| WJP `rol_score` (`2014–2026`) | +0.0057 | -0.0302 | +0.0360 | 18/19 (0.0526) | — |
-| WJP `rol_score` (`2015–2026`) | -0.0314 | -0.0397 | +0.0082 | 13/19 (0.0526) | +0.0052 (drop MEX) to +0.0114 (drop ARG) |
-| WJP `rol_score` (`2021–2026`) | -0.0162 | -0.0119 | -0.0043 | 7/19 (0.0526) | — |
-| WJP `f_2` (`2014–2026`) | +0.0185 | -0.0357 | +0.0542 | 18/19 (0.0526) | — |
-| WJP `f_2` (`2015–2026`) | -0.0012 | -0.0347 | +0.0335 | 19/19 (0.0526) | +0.0300 (drop THA) to +0.0406 (drop BGD) |
-| WJP `f_2` (`2021–2026`) | +0.0003 | -0.0103 | +0.0106 | 19/19 (0.0526) | — |
+| Check / Window | Matched Donors | India Δ | Donor Mean Δ | Diff-in-Diff | Abs-Delta Rank (`1/N` Floor) | LOO 2015–2026 DiD Range (17 Active Donors) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| WJP `rol_score` (`2014–2026`) | 17/18 | +0.0057 | -0.0119 | +0.0177 | 16/18 (0.0556) | — |
+| WJP `rol_score` (`2015–2026`) | 17/18 | -0.0314 | -0.0264 | -0.0050 | 8/18 (0.0556) | -0.0090 (drop MEX) to -0.0020 (drop MYS) |
+| WJP `rol_score` (`2021–2026`) | 18/18 | -0.0162 | -0.0070 | -0.0092 | 8/19 (0.0526) | — |
+| WJP `f_2` (`2014–2026`) | 17/18 | +0.0185 | -0.0307 | +0.0492 | 16/18 (0.0556) | — |
+| WJP `f_2` (`2015–2026`) | 17/18 | -0.0012 | -0.0299 | +0.0287 | 18/18 (0.0556) | +0.0247 (drop THA) to +0.0339 (drop IDN) |
+| WJP `f_2` (`2021–2026`) | 18/18 | +0.0003 | -0.0055 | +0.0059 | 19/19 (0.0526) | — |
 
 *PWT 11.0 19-country wedge (`2013–2023`, `n = 19`, `trade_detail` rows = `209`): mean `+7.22 pp`, median `+1.39 pp`, range `-10.71` to `+60.27 pp`; correlations with wedge: `tot_plx_plm_chg_13_23_pct` (`0.411`), `pl_gdpo_chg_13_23_pct` (`0.246`), `pl_c_chg_13_23_pct` (`0.173`), `pl_i_chg_13_23_pct` (`0.155`).*

@@ -596,7 +596,7 @@ def render_pdf(md_path: Path, out_pdf: Path, kicker: str, title: str, subtitle: 
       <div class="cover-meta">
         <strong>Author:</strong> Ajay Kumar (Independent Researcher, Münster, Germany) &nbsp;·&nbsp;
         <strong>Publication:</strong> mutursprache.de (ISSN 3056-6541) &nbsp;·&nbsp;
-        <strong>Release:</strong> v1.2.0 (December 29, 2026) &nbsp;·&nbsp;
+        <strong>Release:</strong> v1.2.1 (January 2, 2027) &nbsp;·&nbsp;
         <strong>License:</strong> CC BY-SA 4.0 &nbsp;·&nbsp;
         <strong>Archive:</strong> <a href="{GITHUB_REPO}">github.com/ruralhuman/grier-2026-india-audit</a>
       </div>
@@ -633,10 +633,10 @@ def main() -> None:
         render_pdf(
             args.explainer_md,
             args.out_dir / "Grier_2026_Plain_English_Explainer_mutursprache-v1.2.pdf",
-            kicker="OPEN-SCIENCE ILLUSTRATED VISUAL GUIDE · RELEASE v1.2.0 · DECEMBER 2026",
+            kicker="OPEN-SCIENCE ILLUSTRATED VISUAL GUIDE · RELEASE v1.2.1 · JANUARY 2027",
             title="Auditing Grier & Grier (2026): A Plain-English Illustrated Guide",
             subtitle="Seven forensic audit figures and seven editorial metaphors testing synthetic-control claims on India's growth and governance (1984–2025).",
-            edition="Plain-English Illustrated Guide v1.2",
+            edition="Plain-English Illustrated Guide v1.2.1",
         )
 
     if args.counterpaper_md.exists():
@@ -646,7 +646,7 @@ def main() -> None:
             kicker="COMPARATIVE POLITICAL ECONOMY & ECONOMETRIC METHODS · OPEN-SCIENCE COUNTER-PAPER",
             title="Beyond Level-Anchored Synthetics and Uncalibrated Expert Silos",
             subtitle="A Forensic Methodological Re-Audit of Grier & Grier (2026) on India's Growth and Governance (1984–2025) — Including Non-Expert Illustrated Guide & Technical Appendix.",
-            edition="Open-Science Counter-Paper v1.2",
+            edition="Open-Science Counter-Paper v1.2.1",
         )
 
 

@@ -1,157 +1,146 @@
 #!/usr/bin/env python3
-"""Generate Figure 6 (PNG + SVG): WJP 2026 18-Donor Split Screen & Phase 6 Window/LOO Robustness."""
-
-import argparse
+"""Figure 6: WJP 2026 Pool-Matched Split Screen (17/18 pre-2017-18) & Phase 6 Stability."""
 import json
 from pathlib import Path
-
 import matplotlib.pyplot as plt
 import numpy as np
 
-plt.rcParams["svg.fonttype"] = "path"
-plt.rcParams["text.parse_math"] = False
+REPO = Path(__file__).resolve().parent.parent
+WJP_JSON = REPO / "outputs" / "grier_audit_wjp_rule_of_law.json"
+P6_JSON = REPO / "outputs" / "grier_audit_phase6_extensions.json"
+OUT_PNG = REPO / "figures" / "fig_grier_wjp2026_18donor_did_and_loo.png"
+OUT_SVG = REPO / "figures" / "fig_grier_wjp2026_18donor_did_and_loo.svg"
+
+SHORT_LABELS = {
+    "executive_corr_f2_1": "2.1 Executive Corruption",
+    "audit_review_f1_3": "1.3 Audit & Review",
+    "judicial_corr_f2_2": "2.2 Judicial Corruption",
+    "corruption_f2": "Factor 2: Absence of Corruption",
+    "civil_justice_f7": "Factor 7: Civil Justice",
+    "overall_rol": "Overall Rule of Law Score",
+    "civil_corr_f7_3": "7.3 Civil Justice Corruption",
+    "civil_no_gov_inf_f7_4": "7.4 Civil: No Gov. Influence",
+    "open_gov_f3": "Factor 3: Open Government",
+    "legislative_checks_f1_1": "1.1 Legislative Checks",
+    "constraints_f1": "Factor 1: Gov. Constraints",
+    "crim_no_gov_inf_f8_6": "8.6 Criminal: No Gov. Influence",
+    "fundamental_rights_f4": "Factor 4: Fundamental Rights",
+    "criminal_justice_f8": "Factor 8: Criminal Justice",
+    "crim_corr_f8_5": "8.5 Criminal System Corruption",
+    "judicial_checks_f1_2": "1.2 Judicial Checks",
+}
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--wjp-json", type=Path, default=Path("outputs/grier_audit_wjp_rule_of_law.json"))
-    ap.add_argument("--p6-json", type=Path, default=Path("outputs/grier_audit_phase6_extensions.json"))
-    ap.add_argument("--out-dir", type=Path, default=Path("figures"))
-    ap.add_argument("--dpi", type=int, default=300)
-    args = ap.parse_args()
+def main():
+    wjp = json.loads(WJP_JSON.read_text(encoding="utf-8"))
+    p6 = json.loads(P6_JSON.read_text(encoding="utf-8"))
 
-    wjp = json.loads(args.wjp_json.read_text(encoding="utf-8"))["metrics"]
-    p6 = json.loads(args.p6_json.read_text(encoding="utf-8"))
+    metrics = wjp["metrics"]
+    items = sorted(
+        [(SHORT_LABELS.get(k, v["label"]), float(v["did_mean"])) for k, v in metrics.items()],
+        key=lambda x: x[1],
+    )
+    labels_a = [x[0] for x in items]
+    vals_a = [x[1] for x in items]
 
-    labels_map = {
-        "audit_review_f1_3": "1.3 Audit & Review",
-        "executive_corr_f2_1": "2.1 Executive Corruption",
-        "corruption_f2": "Factor 2: Absence of Corruption",
-        "civil_justice_f7": "Factor 7: Civil Justice",
-        "judicial_corr_f2_2": "2.2 Judicial Corruption",
-        "overall_rol": "Overall Rule of Law Score",
-        "civil_no_gov_inf_f7_4": "7.4 Civil: No Gov. Influence",
-        "legislative_checks_f1_1": "1.1 Legislative Checks",
-        "civil_corr_f7_3": "7.3 Civil Justice Corruption",
-        "constraints_f1": "Factor 1: Gov. Constraints",
-        "open_gov_f3": "Factor 3: Open Government",
-        "crim_no_gov_inf_f8_6": "8.6 Criminal: No Gov. Influence",
-        "fundamental_rights_f4": "Factor 4: Fundamental Rights",
-        "criminal_justice_f8": "Factor 8: Criminal Justice",
-        "judicial_checks_f1_2": "1.2 Judicial Checks",
-        "crim_corr_f8_5": "8.5 Criminal System Corruption",
-    }
+    plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": "#CBD5E1"})
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(15.5, 7.2), gridspec_kw={"width_ratios": [1.28, 1.0]}
+    )
+    fig.patch.set_facecolor("white")
 
-    keys = list(labels_map.keys())
-    dids = [wjp[k]["did_mean"] for k in keys]
-    order = np.argsort(dids)
-    names_s = [labels_map[keys[i]] for i in order]
-    dids_s = [dids[i] for i in order]
-    colors_a = ["#004C97" if v >= 0 else "#C0392B" for v in dids_s]
-
-    plt.rcParams["font.sans-serif"] = "DejaVu Sans"
-    plt.rcParams["axes.edgecolor"] = "#CBD5E1"
-    plt.rcParams["axes.linewidth"] = 0.8
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 6.6), gridspec_kw={"width_ratios": [1.25, 0.95]})
-    fig.patch.set_facecolor("#FFFFFF")
-
-    ax1.set_facecolor("#FFFFFF")
-    ax1.axvspan(0, 0.105, color="#EFF6FF", alpha=0.45, zorder=0)
-    ax1.axvspan(-0.115, 0, color="#FEF2F2", alpha=0.35, zorder=0)
-    bars = ax1.barh(names_s, dids_s, color=colors_a, height=0.68, zorder=2)
-    ax1.axvline(0, color="#0F172A", linewidth=0.95, zorder=3)
-
-    for bar, v in zip(bars, dids_s):
+    # Panel A: 16-metric split screen
+    y_a = np.arange(len(items))
+    colors_a = ["#0B4F93" if v >= 0 else "#C0392B" for v in vals_a]
+    ax1.axvspan(-0.115, 0, color="#FDF2F2", alpha=0.55, zorder=0)
+    ax1.axvspan(0, 0.085, color="#EFF6FF", alpha=0.55, zorder=0)
+    ax1.axvline(0, color="#1E293B", lw=1.1, zorder=2)
+    ax1.barh(y_a, vals_a, height=0.66, color=colors_a, zorder=3)
+    for y, v in zip(y_a, vals_a):
         if v >= 0:
-            ax1.text(v + 0.0022, bar.get_y() + bar.get_height() / 2, f"+{v:.4f}", va="center", ha="left", fontsize=8.0, color="#0F172A")
+            ax1.text(v + 0.0022, y, f"{v:+.4f}", va="center", ha="left", fontsize=8.5, color="#0F172A")
         else:
-            ax1.text(v - 0.0022, bar.get_y() + bar.get_height() / 2, f"{v:.4f}", va="center", ha="right", fontsize=8.0, color="#0F172A")
-
-    ax1.set_xlim(-0.112, 0.102)
-    ax1.set_title("A. 16-Metric Split Screen (2015–2026, 17/18 Donors; BEN missing pre-2017–18)", fontsize=11.0, fontweight="bold", color="#0F172A", loc="left", pad=10)
-    ax1.set_xlabel("Difference-in-Differences: (India Δ 2015→2026) − (17-Donor Mean Δ)", fontsize=9.0, color="#334155")
-    ax1.tick_params(axis="y", labelsize=8.4)
-    ax1.grid(axis="x", linestyle=":", alpha=0.55, color="#94A3B8")
+            ax1.text(v - 0.0022, y, f"{v:+.4f}", va="center", ha="right", fontsize=8.5, color="#0F172A")
+    ax1.set_yticks(y_a)
+    ax1.set_yticklabels(labels_a, fontsize=9)
+    ax1.set_xlim(-0.115, 0.085)
+    ax1.grid(axis="x", linestyle=":", alpha=0.5, zorder=1)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
+    ax1.set_xlabel("Difference-in-Differences: (India Δ 2015→2026) − (17-Donor Mean Δ)", fontsize=9.2, color="#334155")
+    ax1.set_title(
+        "A. 16-Metric Split Screen (2015–2026, 17/18 Donors; BEN missing pre-2017–18)",
+        fontsize=10.8, fontweight="bold", loc="left", pad=10, color="#0F172A",
+    )
 
-    ax2.set_facecolor("#FFFFFF")
-    ax2.axvspan(0, 0.088, color="#EFF6FF", alpha=0.45, zorder=0)
-    ax2.axvspan(-0.025, 0, color="#FEF2F2", alpha=0.35, zorder=0)
-    ax2.axvline(0, color="#0F172A", linewidth=0.95, zorder=3)
-
+    # Panel B: Multi-window & 17-donor active LOO
     rol_w = p6["wjp_rol_sensitivity"]["windows"]
     f2_w = p6["wjp_corruption_sensitivity"]["windows"]
-    rol_loo = list(p6["wjp_rol_sensitivity"]["loo_2015_2026_did"].values())
-    f2_loo = list(p6["wjp_corruption_sensitivity"]["loo_2015_2026_did"].values())
+    rol_loo = [v for k, v in p6["wjp_rol_sensitivity"]["loo_2015_2026_did"].items() if k != "drop_BEN"]
+    f2_loo = [v for k, v in p6["wjp_corruption_sensitivity"]["loo_2015_2026_did"].items() if k != "drop_BEN"]
 
-    b_labels = [
-        "Overall ROL\n(2021–2026)",
-        "Overall ROL\n(2015–2026 + 18 LOO)",
-        "Overall ROL\n(2014–2026)",
-        "Corruption F2\n(2021–2026)",
-        "Corruption F2\n(2015–2026 + 18 LOO)",
-        "Corruption F2\n(2014–2026)",
+    rows_b = [
+        ("Overall ROL\n(2021–2026; n=18)", rol_w["2021_2026"]["did_mean"], "#C0392B", None),
+        ("Overall ROL\n(2015–2026 + 17 LOO)", rol_w["2015_2026"]["did_mean"], "#C0392B", rol_loo),
+        ("Overall ROL\n(2014–2026; n=17)", rol_w["2014_2026"]["did_mean"], "#1D5B9B", None),
+        ("Corruption F2\n(2021–2026; n=18)", f2_w["2021_2026"]["did_mean"], "#268075", None),
+        ("Corruption F2\n(2015–2026 + 17 LOO)", f2_w["2015_2026"]["did_mean"], "#268075", f2_loo),
+        ("Corruption F2\n(2014–2026; n=17)", f2_w["2014_2026"]["did_mean"], "#268075", None),
     ]
-    b_vals = [
-        rol_w["2021_2026"]["did_mean"],
-        rol_w["2015_2026"]["did_mean"],
-        rol_w["2014_2026"]["did_mean"],
-        f2_w["2021_2026"]["did_mean"],
-        f2_w["2015_2026"]["did_mean"],
-        f2_w["2014_2026"]["did_mean"],
-    ]
-    b_colors = ["#C0392B" if v < 0 else ("#004C97" if i < 3 else "#0F766E") for i, v in enumerate(b_vals)]
-    y_pos = np.arange(len(b_labels))
+    y_b = np.arange(len(rows_b))
+    ax2.axvspan(-0.025, 0, color="#FDF2F2", alpha=0.55, zorder=0)
+    ax2.axvspan(0, 0.095, color="#EFF6FF", alpha=0.55, zorder=0)
+    ax2.axvline(0, color="#1E293B", lw=1.1, zorder=2)
 
-    bars2 = ax2.barh(y_pos, b_vals, color=b_colors, height=0.52, alpha=0.88, zorder=2)
-
-    ax2.hlines(1, min(rol_loo), max(rol_loo), color="#0F172A", linewidth=2.2, zorder=4)
-    ax2.scatter(rol_loo, np.full(len(rol_loo), 1.0), color="#FFFFFF", edgecolor="#0F172A", s=22, zorder=5, label="LOO DiDs (17 donors in WJP) (2015–2026)")
-    ax2.hlines(4, min(f2_loo), max(f2_loo), color="#0F172A", linewidth=2.2, zorder=4)
-    ax2.scatter(f2_loo, np.full(len(f2_loo), 4.0), color="#FFFFFF", edgecolor="#0F172A", s=22, zorder=5)
-
-    for i, (bar, v) in enumerate(zip(bars2, b_vals)):
-        extra = ""
-        if i == 1:
-            extra = f" [LOO: +{min(rol_loo):.4f}..+{max(rol_loo):.4f}]"
-        elif i == 4:
-            extra = f" [LOO: +{min(f2_loo):.4f}..+{max(f2_loo):.4f}]"
-        if v >= 0:
-            x_txt = max(v, max(rol_loo) if i == 1 else (max(f2_loo) if i == 4 else v)) + 0.002
-            ax2.text(x_txt, i, f"+{v:.4f}{extra}", va="center", ha="left", fontsize=7.6, color="#0F172A")
+    loo_plotted = False
+    for y, (_, val, col, loo_vals) in zip(y_b, rows_b):
+        ax2.barh(y, val, height=0.52, color=col, zorder=3)
+        if loo_vals is not None:
+            ax2.scatter(
+                loo_vals, [y] * len(loo_vals),
+                facecolors="white", edgecolors="#0F172A", s=24, lw=1.0, zorder=5,
+                label="17 Active Leave-One-Out DiDs (2015–2026)" if not loo_plotted else None,
+            )
+            loo_plotted = True
+            lo, hi = min(loo_vals), max(loo_vals)
+            # Place label cleanly to the right of zero/dots so it never collides with markers
+            x_txt = max(hi, val, 0.0) + 0.0032
+            ax2.text(x_txt, y, f"{val:+.4f} [LOO: {lo:+.4f}..{hi:+.4f}]", va="center", ha="left", fontsize=8.3, color="#0F172A")
         else:
-            ax2.text(v - 0.002, i, f"{v:.4f}", va="center", ha="right", fontsize=7.6, color="#0F172A")
+            if val >= 0:
+                ax2.text(val + 0.0022, y, f"{val:+.4f}", va="center", ha="left", fontsize=8.5, color="#0F172A")
+            else:
+                ax2.text(val - 0.0020, y, f"{val:+.4f}", va="center", ha="right", fontsize=8.5, color="#0F172A")
 
-    ax2.set_yticks(y_pos)
-    ax2.set_yticklabels(b_labels, fontsize=8.4)
-    ax2.set_xlim(-0.022, 0.088)
-    ax2.set_title("B. Phase 6 Window & Leave-One-Out Stability", fontsize=11.0, fontweight="bold", color="#0F172A", loc="left", pad=10)
-    ax2.set_xlabel("Difference-in-Differences (Positive = India Outperforms)", fontsize=9.0, color="#334155")
-    ax2.grid(axis="x", linestyle=":", alpha=0.55, color="#94A3B8")
+    ax2.set_yticks(y_b)
+    ax2.set_yticklabels([r[0] for r in rows_b], fontsize=8.8)
+    ax2.set_xlim(-0.025, 0.095)
+    ax2.grid(axis="x", linestyle=":", alpha=0.5, zorder=1)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", fontsize=8.0)
+    ax2.set_xlabel("Difference-in-Differences (Positive = India Outperforms)", fontsize=9.2, color="#334155")
+    ax2.set_title("B. Phase 6 Window & Leave-One-Out Stability", fontsize=10.8, fontweight="bold", loc="left", pad=10, color="#0F172A")
+    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.2)
 
-    fig.suptitle("WJP Rule of Law Index 2026: 18-Donor Split Screen & Phase 6 Robustness", fontsize=13.2, fontweight="bold", color="#0F172A", y=0.97)
-    fig.text(
-        0.5, 0.925,
-        "Across Grier & Grier's 18-donor governance pool, India outperforms on Audit/Review, Corruption & Civil Justice while trailing on Criminal Justice & Judicial Checks.",
-        ha="center", fontsize=8.8, style="italic", color="#475569",
+    fig.suptitle(
+        "WJP Rule of Law Index 2026: Pool-Matched Split Screen & Phase 6 Robustness",
+        fontsize=14, fontweight="bold", y=0.975, color="#0F172A",
     )
     fig.text(
-        0.5, 0.012,
-        "Source: WJP Rule of Law Index 2026 Historical Data (17/18 matched in WJP; BEN absent pre-2017–18; window 2015–2026 ≠ 2013–2023 WGI/CPI). Exact rank floor = 1/19 (0.0526).",
-        ha="center", fontsize=8.0, color="#475569",
+        0.5, 0.935,
+        "Across Grier & Grier's governance pool (17/18 in WJP pre-2017–18; BEN enters post-2017–18), India leads on Corruption, Audit & Civil Justice while trailing on Judicial Checks & Criminal Justice.",
+        ha="center", fontsize=9.2, style="italic", color="#475569",
     )
-
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    plt.tight_layout(rect=[0, 0.035, 1, 0.90])
-    plt.savefig(args.out_dir / "fig_grier_wjp2026_18donor_did_and_loo.png", dpi=args.dpi)
-    plt.savefig(args.out_dir / "fig_grier_wjp2026_18donor_did_and_loo.svg")
-    plt.close()
-    print("[SAVED] Figure 6 PNG + SVG")
+    fig.text(
+        0.5, 0.015,
+        "Source: WJP Rule of Law Index 2026 Historical Data (17/18 matched pre-2017–18; window 2015–2026 ≠ 2013–2023 WGI/CPI). Exact rank floor = 1/18 (0.0556) for 2014/2015–2026; 1/19 (0.0526) for 2021–2026.",
+        ha="center", fontsize=8.2, color="#475569",
+    )
+    plt.tight_layout(rect=[0.0, 0.04, 1.0, 0.905])
+    fig.savefig(OUT_PNG, dpi=300)
+    fig.savefig(OUT_SVG)
+    plt.close(fig)
+    print("[SAVED] Figure 6 PNG + SVG (pool-matched 17/18, clean Panel B labels)")
 
 
 if __name__ == "__main__":
